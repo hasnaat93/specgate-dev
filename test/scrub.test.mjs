@@ -139,7 +139,7 @@ test('structured values: gate action paths, config root, hook fields; input is n
   const original = {
     action: { tool: 'Write', paths: [`${ws}\\src\\main\\A.java`], content: 'class A {}' },
     gateConfig: { root: ws, planGlobs: ['specs/**'] },
-    hook: { cwd: ws, session_id: FAKE.sessionId, transcript_path: `${FAKE.homeWin}\\t.jsonl`, other: 1 },
+    hook: { cwd: ws, session_id: FAKE.sessionId, transcript_path: `${FAKE.homeWin}\\.claude\\projects\\C--Users-${FAKE.userName}-x\\t.jsonl`, other: 1 },
     outside: { cwd: FAKE.otherDir },
     [`${ws}\\key`]: true,
   };
@@ -150,7 +150,7 @@ test('structured values: gate action paths, config root, hook fields; input is n
   assert.equal(out.gateConfig.root, VIRTUAL_ROOT);
   assert.equal(out.hook.cwd, VIRTUAL_ROOT);
   assert.equal(out.hook.session_id, '<redacted>');
-  assert.equal(out.hook.transcript_path, '<home>\\t.jsonl');
+  assert.equal(out.hook.transcript_path, '<redacted>');
   assert.equal(out.hook.other, 1);
   assert.equal(out.outside.cwd, '<redacted>');
   assert.equal(out.action.content, 'class A {}');

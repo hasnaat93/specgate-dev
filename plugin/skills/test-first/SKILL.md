@@ -21,10 +21,10 @@ Every acceptance criterion gets a tagged test before any production code is writ
 
 ## Order of work
 
-The current gate mode is `all`. The first write to a Java file under `src/main` is denied until every approved AC has at least one tagged test. A later version may relax this. The denial reason names the rule (`tests-first`). Use Grep over `src/test` for `@Tag("AC-` to see which ACs still lack a test.
+The current gate mode is `all`. The first write to a Java file under `src/main` is denied until every approved AC has at least one tagged test. A later version may relax this. The denial reason names the rule (`tests-first`) and lists the AC ids that still have no tagged test, for example `AC-2, AC-3`. Those are the tests to write next. Use Grep over `src/test` for `@Tag("AC-` to check the list yourself.
 
 1. Write ALL the tagged tests first. One or more per AC. Cover the concrete values in the Given, When and Then lines, including boundaries.
-2. Give each test real assertions: `assertEquals`, `assertTrue`, `andExpect(...)`, `verify(...)`. A test with a tag and no assertion is counted and flagged in the trace.
+2. Give each test real assertions: `assertEquals`, `assertTrue`, `andExpect(...)`, `verify(...)`. A test with a tag and no assertion is counted and flagged in the trace. Keep the assertion call inside the tagged test method itself. A helper method that does the asserting hides it from the trace check, and the test is flagged as having none.
 3. Run `./mvnw -q test`. Expect red. A compile error because a class does not exist yet counts as red. Read the failures to confirm they fail for the reason you expect.
 4. Implement. Make the smallest change that turns the tests green. Follow `tasks.md`.
 5. Run `./mvnw -q test` again. Expect green, including the existing tests.

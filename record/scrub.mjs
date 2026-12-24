@@ -147,7 +147,10 @@ export function createScrubber(opts) {
         const key = text(k);
         if (SENSITIVE_KEYS.includes(k) && typeof val === 'string') {
           const clean = text(val);
-          if (clean.startsWith(VIRTUAL_ROOT) || clean.startsWith('<')) {
+          // Only a `cwd` that is now exactly the virtual root (or a plain sub-path of it) is kept. Every other value, and
+          // every value of the other sensitive keys, is replaced whole: a placeholder at the start does not prove the rest
+          // is clean (a transcript path kept an encoded user name after the home folder had been replaced).
+          if (k === 'cwd' && new RegExp(`^${escapeRe(VIRTUAL_ROOT)}(/[A-Za-z0-9_.@$+~-]+)*$`).test(clean)) {
             out[key] = clean;
           } else {
             hit();

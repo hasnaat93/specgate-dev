@@ -1,0 +1,24 @@
+{
+  "session_id": "<uuid>",
+  "transcript_path": "<redacted>",
+  "cwd": "/work/toollib",
+  "scratchpad_dir": "<redacted>",
+  "prompt_id": "<uuid>",
+  "permission_mode": "acceptEdits",
+  "effort": {
+    "level": "low"
+  },
+  "model": "claude-haiku-5-5",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "/work/toollib/specs/probe/spec.md",
+    "old_string": "probe",
+    "new_string": "probed",
+    "replace_all": false
+  },
+  "tool_use_id": "toolu_016f5b6fvoZJTqcccmxPS6Rf"
+}

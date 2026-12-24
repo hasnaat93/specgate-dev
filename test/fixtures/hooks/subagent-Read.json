@@ -1,0 +1,24 @@
+{
+  "session_id": "<uuid>",
+  "transcript_path": "<redacted>",
+  "cwd": "/work/toollib",
+  "scratchpad_dir": "<redacted>",
+  "prompt_id": "<uuid>",
+  "permission_mode": "acceptEdits",
+  "agent_id": "a4572fda440ab8b4f",
+  "agent_type": "specgate:reviewer",
+  "effort": {
+    "level": "medium"
+  },
+  "model": "claude-sonnet-5-5",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Read",
+  "tool_input": {
+    "file_path": "/work/toollib/specs/probe/spec.md",
+    "limit": 1
+  },
+  "tool_use_id": "toolu_018qhbx8xNLi9N4UuHXFHGhA"
+}

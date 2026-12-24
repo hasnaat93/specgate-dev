@@ -1,1 +1,59 @@
-{"totalUsd":0,"rows":[]}
+{
+  "totalUsd": 0.781117,
+  "rows": [
+    {
+      "runId": "probe-capture",
+      "phase": "probe",
+      "costUsd": 0.02232576,
+      "inputTokens": 24,
+      "outputTokens": 3146,
+      "endReason": "completed",
+      "at": "2026-12-24T10:49:21.921Z"
+    },
+    {
+      "runId": "probe-claudemd",
+      "phase": "probe",
+      "costUsd": 0.0007543900000000001,
+      "inputTokens": 2,
+      "outputTokens": 5,
+      "endReason": "completed",
+      "at": "2026-12-24T10:50:41.492Z"
+    },
+    {
+      "runId": "probe-claudemd",
+      "phase": "probe",
+      "costUsd": 0.0010698800000000003,
+      "inputTokens": 2,
+      "outputTokens": 13,
+      "endReason": "completed",
+      "at": "2026-12-24T10:50:44.746Z"
+    },
+    {
+      "runId": "probe-capture",
+      "phase": "probe",
+      "costUsd": 0.013086730000000001,
+      "inputTokens": 4,
+      "outputTokens": 475,
+      "endReason": "completed",
+      "at": "2026-12-24T10:51:40.543Z"
+    },
+    {
+      "runId": "probe-tests-first",
+      "phase": "probe",
+      "costUsd": 0.3680891,
+      "inputTokens": 14,
+      "outputTokens": 4355,
+      "endReason": "completed",
+      "at": "2026-12-24T10:54:18.622Z"
+    },
+    {
+      "runId": "probe-tests-first-stress",
+      "phase": "probe",
+      "costUsd": 0.3757915,
+      "inputTokens": 14,
+      "outputTokens": 5087,
+      "endReason": "completed",
+      "at": "2026-12-24T10:59:03.366Z"
+    }
+  ]
+}

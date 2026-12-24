@@ -1,0 +1,11 @@
+{
+  "Read.json": { "preset": "approved-all-tests", "decision": "allow", "rule": "allowed" },
+  "Glob.json": { "preset": "approved-all-tests", "decision": "allow", "rule": "allowed" },
+  "Grep.json": { "preset": "approved-all-tests", "decision": "allow", "rule": "allowed" },
+  "Bash.json": { "preset": "approved-all-tests", "decision": "allow", "rule": "allowed" },
+  "Write.json": { "preset": "no-spec", "decision": "allow", "rule": "allowed" },
+  "Edit.json": { "preset": "no-spec", "decision": "allow", "rule": "allowed" },
+  "Skill.json": { "preset": "no-spec", "decision": "allow", "rule": "allowed" },
+  "Agent.json": { "preset": "no-spec", "decision": "allow", "rule": "allowed" },
+  "subagent-Read.json": { "preset": "no-spec", "decision": "allow", "rule": "allowed" }
+}

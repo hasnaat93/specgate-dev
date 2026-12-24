@@ -1,0 +1,22 @@
+{
+  "session_id": "<uuid>",
+  "transcript_path": "<redacted>",
+  "cwd": "/work/toollib",
+  "scratchpad_dir": "<redacted>",
+  "prompt_id": "<uuid>",
+  "permission_mode": "acceptEdits",
+  "effort": {
+    "level": "low"
+  },
+  "model": "claude-haiku-5-5",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Glob",
+  "tool_input": {
+    "pattern": "**/*.java",
+    "path": "/work/toollib/src/main"
+  },
+  "tool_use_id": "toolu_011MZm8sSGn7CY2B6mLcRC8e"
+}

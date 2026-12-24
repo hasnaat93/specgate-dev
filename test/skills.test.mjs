@@ -152,6 +152,9 @@ test('reviewer agent: read-only tools, frontmatter and verdict format', () => {
   assert.ok(fm.meta.description.length > 40);
   assert.equal(fm.meta.tools, 'Read, Grep, Glob', 'tools line must be exactly Read, Grep, Glob');
   assert.equal(fm.lines.filter((l) => /^tools:/.test(l)).length, 1);
+  // Without this line the CLI picked its own subagent model (a probe saw sonnet under a haiku main session), so the
+  // manifest's single model name would not describe the reviewer's calls.
+  assert.equal(fm.meta.model, 'inherit');
   assert.match(text, /do not edit/i);
   for (const trap of [/closed day|Sunday/i, /slack/i, /list of loans against a list of members/i, /@Tag/, /assert/, /scope creep/i]) {
     assert.match(text, trap);

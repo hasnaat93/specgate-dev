@@ -172,10 +172,15 @@ test('trace: several features need a name; unreadable --baseline is a usage erro
   assert.equal(run(['trace', 'other', '--final', join(root, 'x.json'), '--root', root], parent).code, 2);
 });
 
-test('check is reported as not available yet, exit 2', () => {
-  const r = run(['check', '{}', '--root', parent], parent);
-  assert.equal(r.code, 2);
-  assert.match(r.err, /not available yet/);
+test('check: dry run through the gate, exit 1 for a deny, 0 for an allow, 2 for unreadable JSON', () => {
+  const denied = run(['check', '{"tool_name":"Bash","tool_input":{"command":"git push"}}', '--root', parent], parent);
+  assert.equal(denied.code, 1);
+  assert.equal(JSON.parse(denied.out).rule, 'bash-git-write');
+  const allowed = run(['check', '{"tool_name":"Bash","tool_input":{"command":"pwd"}}', '--root', parent], parent);
+  assert.equal(allowed.code, 0);
+  assert.equal(JSON.parse(allowed.out).decision, 'allow');
+  assert.equal(run(['check', '{', '--root', parent], parent).code, 2);
+  assert.equal(run(['check', '--root', parent], parent).code, 2);
 });
 
 test('no command and unknown command are usage errors, exit 2', () => {

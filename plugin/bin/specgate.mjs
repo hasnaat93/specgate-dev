@@ -4,7 +4,8 @@
 //   specgate status [--root <dir>]            one line per feature: name, approval clear|held|stale, AC count, open questions
 //   specgate lint [<feature>] [--root <dir>]  prints lint issues as JSON; exit 1 if any error
 //   specgate trace [<feature>] [--root <dir>] [--baseline <surefire.json>] [--final <surefire.json>]   prints TraceMatrix JSON
-//   specgate check '<json>' [--root <dir>]    dry-run: { tool_name, tool_input } through the gate, prints the decision JSON
+//   specgate check '<json>' [--root <dir>]    dry-run: { tool_name, tool_input } through the gate, prints { decision, rule, reason, action }
+//                                             exit 0 if allowed, 1 if denied, 2 if the JSON cannot be read (same code as the hook, no audit row)
 // `approve` refuses (exit 1, reasons on stderr) when lint has errors or any [OPEN] question remains; otherwise it writes
 // .specgate/approvals.json (merge, never drop other features) with specHash, acHash, by, mode, at.
 //
@@ -21,6 +22,7 @@ import { parseArgs } from 'node:util';
 import { approvalStatus, canApprove } from '../gate/approval.mjs';
 import { lintFeature } from '../gate/spec.mjs';
 import { buildTrace } from '../gate/trace.mjs';
+import { gateToolCall, resolveProject } from '../hooks/hook-core.mjs';
 import { hashText, isFeatureName, listFeatures, loadConfig, loadState, readApprovals, readFeatureTexts, readTestSources } from '../gate/state.mjs';
 
 const USAGE = [
@@ -152,13 +154,26 @@ function trace(root, feature, baselineFile, finalFile) {
 }
 
 /**
- * HOOKS WORKER: replace the body of this function. It needs the gate (plugin/gate/gate.mjs), which did not exist when
- * this CLI was written.
- * @param {string} _root @param {string | undefined} _json
+ * Dry run of one tool call through the same gate code as the hook (hook-core.mjs): real-path check included, no audit row.
+ * Exit 0 when the call would be allowed, 1 when it would be denied, 2 when the JSON cannot be read.
+ * @param {string} root @param {string | undefined} json
  */
-function check(_root, _json) {
-  process.stderr.write('specgate: "check" is not available yet (it needs the gate, which is added with the hooks)\n');
-  return 2;
+function check(root, json) {
+  if (json === undefined) return usageError('check needs a JSON argument: { "tool_name": ..., "tool_input": ... }');
+  /** @type {unknown} */
+  let parsed;
+  try {
+    parsed = JSON.parse(json);
+  } catch {
+    return usageError('check: the argument is not valid JSON');
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return usageError('check: the argument must be a JSON object');
+  const call = /** @type {Record<string, unknown>} */ (parsed);
+  const project = resolveProject({ CLAUDE_PROJECT_DIR: root }, null, root);
+  if (!project) return refuse(`check: the project directory ${root} does not exist`);
+  const out = gateToolCall({ toolName: call.tool_name, toolInput: call.tool_input, project, audit: false });
+  process.stdout.write(JSON.stringify({ decision: out.decision, rule: out.rule, reason: out.reason, action: out.action }, null, 2) + '\n');
+  return out.decision === 'allow' ? 0 : 1;
 }
 
 /** @param {string[]} argv @returns {number} */

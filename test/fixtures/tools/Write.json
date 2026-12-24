@@ -1,0 +1,22 @@
+{
+  "session_id": "<uuid>",
+  "transcript_path": "<redacted>",
+  "cwd": "/work/toollib",
+  "scratchpad_dir": "<redacted>",
+  "prompt_id": "<uuid>",
+  "permission_mode": "acceptEdits",
+  "effort": {
+    "level": "low"
+  },
+  "model": "claude-haiku-5-5",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "/work/toollib/specs/probe/spec.md",
+    "content": "# Spec: probe\nticket T-0\n"
+  },
+  "tool_use_id": "toolu_01Fm7YLyFHWsopFyy5M4GGUo"
+}
