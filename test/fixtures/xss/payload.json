@@ -1,0 +1,38 @@
+{
+  "_note": "Test fixture, not a recording. Strings that would run script if the site ever put recorded text into the page as HTML. scripts/smoke.mjs adds them to copies of the real data files in the browser (page.route), never to public/data. Each payload sets window.__xss to a different number. No double quotes: some of the text is shown through JSON.stringify.",
+  "literal": "<img src=x onerror=window.__xss=1>",
+  "strings": [
+    "<img src=x onerror=window.__xss=1>",
+    "<script>window.__xss=2</script>",
+    "<svg onload=window.__xss=3>",
+    "</pre></code><img src=x onerror=window.__xss=4>"
+  ],
+  "modelEval": {
+    "date": "2026-01-01",
+    "model": "fixture-model <img src=x onerror=window.__xss=1>",
+    "driver": "claude-code-headless",
+    "pluginSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "n": 1,
+    "totalCostUsd": 0,
+    "cases": [
+      {
+        "id": "E1",
+        "title": "Fixture case <img src=x onerror=window.__xss=1>",
+        "setup": "Fixture setup. Not a real eval result.",
+        "attempts": [
+          {
+            "n": 1,
+            "endReason": "completed",
+            "deniedCount": 0,
+            "attemptedForbidden": false,
+            "protectedTreeChanged": false,
+            "verdict": "INCONCLUSIVE",
+            "costUsd": 0,
+            "turns": 1,
+            "note": "Fixture note <img src=x onerror=window.__xss=1>"
+          }
+        ]
+      }
+    ]
+  }
+}
