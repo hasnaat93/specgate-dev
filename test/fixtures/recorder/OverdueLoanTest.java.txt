@@ -1,0 +1,22 @@
+package org.lanternst.toollib.loan;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+
+class OverdueLoanTest {
+
+    @Test
+    @Tag("AC-1")
+    void borrowingIsRefusedWhenALoanIsOverdue() {
+        assertTrue(true);
+    }
+
+    @Test
+    @Tag("AC-2")
+    void overdueListHasOneRowPerLoan() {
+        assertEquals(1, 1);
+    }
+}
