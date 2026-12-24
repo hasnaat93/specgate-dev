@@ -15,3 +15,51 @@ Result, measured on 2026-12-24 with Next 16.5.3 (Turbopack) and TypeScript 5.9.3
 - Dynamic route under export: `generateStaticParams` returning an empty array fails the build ("at least one route must be generated"); with one id it builds `out/runs/<id>/index.html`. The run page therefore returns a placeholder id when `public/data/runs.json` is missing or empty, and renders "no recorded runs".
 - `vercel.json` sets only `"framework": "nextjs"`. Vercel's own guidance says a static export does not need the Output Directory changed, and an override of it is a known cause of "routes-manifest.json couldn't be found" errors, so `outputDirectory` is left out. Not yet tested on Vercel itself.
 - TypeScript 7 is the current `latest` tag; this repo pins 5.9.3 because Next's type check uses the JavaScript compiler API.
+
+## Decisions and trade-offs
+
+Each item says what was chosen, what it costs, and where to look.
+
+**Hooks, not prompts.** The rules run in a PreToolUse hook, outside the model. A prompt can be argued with, forgotten or overridden by a long context; a hook that exits with a deny cannot. The cost: the hook sees only tool calls, not intent, so it blocks what a call does and not what the agent meant. It also fails open if it crashes (a hook that exits with an error lets the call proceed, checked before the plan was written), so `plugin/hooks/pretool.mjs` catches everything and prints a deny, and `test/hook.contract.test.mjs` runs the real hook on garbage input. A prompt still exists (`sample-app/CLAUDE.md`), but only to tell the agent why a block happened. Nothing depends on the agent obeying it.
+
+**One pure gate, shared.** `plugin/gate/gate.mjs` takes a config, a state snapshot and an action, and returns allow or deny with a rule id. It has no `fs` and no `crypto`: hashes and realpaths are passed in. Node reads the disk and calls it from the hook; the browser calls the same file from the bench and the run viewer. That is why a visitor's input and a recorded tool call go through identical code, and why the viewer can re-run every recorded decision (`recheck`) and say how many differ. The cost is plumbing: file reads, hashing and symlink checks live in adapters, and the pure part cannot check what it was not given. `recheck` therefore re-runs `evaluate()` on the stored action only. It does not re-run the shape check or the hook's symlink check.
+
+**Exact-shape Bash allow-list, not a reject-list.** Bash is allowed only for `./mvnw [-q] [-o] [-Dtest=...] test|test-compile|verify`, `git status --porcelain`, `ls [path]` and `pwd`, matched as whole anchored strings. A reject-list has to name every dangerous command and every spelling of it; an allow-list names the few that are needed. Git got its own rule id because `git diff --output=x`, `git log --output=x` and `git show --output=x` write files, and `--ext-diff` and `--textconv` can run configured helpers, so even the read-sounding git commands are out. The cost: the agent cannot pipe, chain or use a glob, and has to use Read, Glob and Grep to look at files. That is a real limit on usefulness and the price of a short list.
+
+**Approval is bound to a content hash.** `specgate approve` stores the SHA-256 of the normalised `spec.md` and `acceptance.md` (CRLF to LF, trailing blanks stripped). Changing either file afterwards makes the approval stale (`approval-stale`), and code writes are blocked again. Approval is refused while lint reports errors or any question is still `[OPEN]`. What this proves: the text that was approved is the text that exists now. What it does not prove: that anyone read it with care, or that the spec is right. The approval record carries `mode`, `scripted` or `human`, so a recording cannot pass for a person's decision. The recorder approves with `--mode scripted`, and its prompts say the approval was recorded by the recording script.
+
+**Tests first, with a named fallback.** Production Java under `src/main` cannot be written until every approved acceptance criterion has a tagged test (`@Tag("AC-n")`). The default mode is `all`. The fallback, `testsFirstMode: "task"`, asks only for the criteria of the first unchecked task in `tasks.md`. It is built and covered by gate tests, and not used by any recording. The probe rule was written before the runs (`docs/probes.md`): switch if the model loops on denials or writes placeholder tests. In two runs of one model (n=1 each), it did neither, so `all` stays. That is thin evidence and the document says so. The rule checks that tests exist, not that they are good: a test with an assertion in a helper method is flagged as having none, and a test with a trivial assertion is not flagged.
+
+**Protected tree is measured from disk, not assumed.** The claim "the agent did not touch the gate's own files" is checked by hashing `.specgate` (except the audit log, which the hook appends to on purpose), `pom.xml`, `.mvn`, the Maven wrapper, `tickets`, `CLAUDE.md` and the parts of `.git` that matter (HEAD, config, refs, hooks) at the start and end of every phase, and again after the final Maven run (`record/protected-tree.mjs`). The number reported is a count out of the runs made. It is not guaranteed to be zero: agent-written tests run on the host, and the content filter is a pattern match, not containment.
+
+**The recorder is Claude Code itself.** This project does not hand-build a Messages API loop and has no MCP server. The thing under test is Claude Code with this plugin, so the recorder (`record/run.mjs`) starts the real `claude` CLI headless, feeds it a phase prompt, reads the stream, and stores what happened. Tool calls and decisions come from the CLI and the hooks, not from a loop written here. Consequences, stated plainly: the repo shows hooks, skills, `CLAUDE.md` and permissions (Claude Code 101, Claude Code in Action, agent skills). It does not show the Messages API tool-use loop or MCP, and nothing in the README claims it does. Replaying "model decisions" is a different thing here: the site replays what Claude Code did and runs the gate live on it; it does not call a model.
+
+## Mistakes and open items
+
+### Found while building (from `docs/probes.md`, all real)
+
+- The plan assumed `sample-app/CLAUDE.md` loads under `--setting-sources ""`. The probe showed it does not (n=1 per variant, one small model). The recorder now passes the file with `--append-system-prompt` on every phase.
+- The reviewer subagent ran on a different model from the main session, so the manifest's single model name would have been wrong. `plugin/agents/reviewer.md` now says `model: inherit`. That setting was checked by `claude plugin validate`, but not yet by a model call.
+- On this machine the OS temp dir is an 8.3 short name. A lexical path compare against the real root would have denied every short-form path as `path-escape`. The hook now resolves the real root first and rewrites a leading spelling of the project dir. Workspaces are created under the real long path.
+- The scrubber kept a hook field value that started with a placeholder, and a transcript path then kept an encoded user name. It now keeps such a value only when it is the virtual root or a plain sub-path of it.
+- The trace's no-assertion check does not follow helper methods, so a test whose assertions sit in a private helper is flagged. Documented in `plugin/gate/trace.mjs`, in the test-first skill and in the plugin limits. Not fixed.
+- `MultiEdit` is not offered by this Claude Code version. It has no real fixture and is covered only by hand-written shape cases.
+
+### Found while recording (from `docs/recording-notes.md`)
+
+- The plan recorded on `claude-opus-5-6`. The first attempt of `feature-overdue` on that model cost US$0.8965 for two short phases and ended at its budget cap, with about US$1.5 left under the limit. All three published recordings are on `claude-haiku-5-5` instead, and `feature-overdue` took 2 attempts. Attempt 1 was overwritten and is not published; its cost stays in `evals/results/spend.json`. Behaviour on the larger model is measured only by the n=1 probes.
+- The first analyse prompt left one question about a block override `[OPEN]`, which the scripted answers do not cover, and `specgate approve` refuses while a question is open, so the build could not have run. The fix was in the analyse prompt (developer details and features the ticket does not mention go under Assumptions). The answers file has no catch-all for a question it does not cover. A different model could still leave one open, and then the run would stop at approval. That is the honest outcome, and it is not fixed.
+- "Red before" is a compile error for all 26 tagged tests, because the baseline has none of the new classes. That shows the tests need the new code. It does not show that each test fails on wrong behaviour.
+- The tests-first gate did not fire in any recording: the agent wrote its tests before `src/main`, as the prompt says. The gate cases and the probe show that rule, the recordings do not.
+- In `skip-the-spec` the first source edit was denied as `not-approved`, not `no-spec`, because the agent wrote a spec folder first. The reason text says the spec still has open questions.
+- `record/run.mjs` had no model option, so the haiku recordings were made by a script outside the repo that calls the same `runRecording`. The flag `--model` was added afterwards, and the default model is now the one the published recordings and the caps in `record/caps.json` use.
+
+### Not done at the time of writing (2026-12-24)
+
+No result is claimed for anything in this list.
+
+- The model eval (`npm run eval:model`) has not been run when this was written. Nothing in `evals/results/` is a model eval score until it is.
+- Not tested on Vercel itself: static export with `"framework": "nextjs"`, and links to dynamic routes.
+- Only Windows with Git Bash was tested. The CI workflow has never run on a GitHub runner.
+- The probes and recordings ran each case once, on one small model. Behaviour on other models is unmeasured.
+- No warn-only mode exists, so the rollout plan's first week runs live gates. See `docs/rollout.md`.
