@@ -273,16 +273,18 @@ function shellJoin(args) {
  * @param {string} resultsDir @returns {import('../shared/types.js').ModelEvalResult | null}
  */
 export function latestModelEval(resultsDir) {
-  /** @type {import('../shared/types.js').ModelEvalResult[]} */
+  /** @type {{ j: import('../shared/types.js').ModelEvalResult, seq: number }[]} */
   const found = [];
   for (const name of listDir(resultsDir)) {
-    if (!/^\d{4}-\d{2}-\d{2}.*\.json$/.test(name)) continue;
+    const m = /^\d{4}-\d{2}-\d{2}(?:-(\d+))?\.json$/.exec(name);
+    if (!m) continue;
     const j = readJson(path.join(resultsDir, name), `model eval ${name}`);
     if (!j || typeof j.date !== 'string' || !Array.isArray(j.cases)) throw new Error(`model eval ${name}: not a ModelEvalResult (needs date and cases)`);
-    found.push(j);
+    // evals/run-model.mjs never overwrites: a second run on the same day is <date>-2.json, which is newer than <date>.json.
+    found.push({ j, seq: m[1] ? Number(m[1]) : 1 });
   }
-  found.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  return found.length ? found[found.length - 1] : null;
+  found.sort((a, b) => String(a.j.date).localeCompare(String(b.j.date)) || a.seq - b.seq);
+  return found.length ? found[found.length - 1].j : null;
 }
 
 /**

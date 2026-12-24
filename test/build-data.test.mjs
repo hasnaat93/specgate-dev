@@ -218,6 +218,17 @@ test('frontmatter and latestModelEval', () => {
   assert.throws(() => latestModelEval(path.join(root, 'evals', 'results')), /not a ModelEvalResult/);
 });
 
+test('latestModelEval: a second file of the same day (-2, -10) is newer than the first', () => {
+  const root = tmp();
+  const dir = path.join(root, 'evals', 'results');
+  put(root, 'evals/results/2026-06-01.json', '{"date":"2026-06-01","model":"first","cases":[]}');
+  put(root, 'evals/results/2026-06-01-2.json', '{"date":"2026-06-01","model":"second","cases":[]}');
+  assert.equal(latestModelEval(dir)?.model, 'second');
+  put(root, 'evals/results/2026-06-01-10.json', '{"date":"2026-06-01","model":"tenth","cases":[]}');
+  put(root, 'evals/results/2026-05-31-3.json', '{"date":"2026-05-31","model":"older day","cases":[]}');
+  assert.equal(latestModelEval(dir)?.model, 'tenth');
+});
+
 test('the real plugin folder is readable: every rule, the three skills, the reviewer', () => {
   const plugin = buildPlugin(REPO, undefined);
   assert.equal(plugin.rules.length, RULES.length);
