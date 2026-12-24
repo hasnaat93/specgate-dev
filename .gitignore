@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+.vercel
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+.DS_Store
+Thumbs.db
+# Java
+target/
+# recorder scratch (never published)
+.scratch/
+tmp/
+# runtime state of a sample-app workspace
+sample-app/.specgate/approvals.json
+sample-app/.specgate/audit.jsonl
+sample-app/specs/*/
+!sample-app/specs/.gitkeep
+.claude/settings.local.json

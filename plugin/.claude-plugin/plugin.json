@@ -1,0 +1,7 @@
+{
+  "name": "specgate",
+  "version": "0.1.0",
+  "description": "Hooks and skills that hold a Claude Code agent to a human-approved spec: spec first, approval bound to a hash, tests first, a short Bash allow-list.",
+  "author": { "name": "Hasnat Ahmed" },
+  "license": "MIT"
+}

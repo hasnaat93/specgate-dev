@@ -1,0 +1,36 @@
+{
+  "name": "specgate-dev",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hooks that hold a Claude Code agent to a human-approved spec. Portfolio project, synthetic data.",
+  "license": "MIT",
+  "author": "Hasnat Ahmed",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json && tsc --noEmit -p tsconfig.json",
+    "test": "node --test --test-concurrency=2 \"test/*.test.mjs\"",
+    "eval:gate": "node scripts/eval-gate.mjs",
+    "eval:model": "node evals/run-model.mjs",
+    "verify:recordings": "node scripts/verify-recordings.mjs",
+    "build:data": "node scripts/build-data.mjs",
+    "seed": "node sample-app/scripts/gen-seed.mjs --seed 7",
+    "sample:test": "node scripts/sample-test.mjs",
+    "record": "node record/run.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

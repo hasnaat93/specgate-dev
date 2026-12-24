@@ -1,0 +1,10 @@
+{
+  "planGlobs": ["specs/**"],
+  "testGlobs": ["src/test/**"],
+  "srcGlobs": ["src/main/**"],
+  "testsFirstGlobs": ["src/main/**/*.java"],
+  "protected": [".specgate/**", ".claude/**", ".git/**", "pom.xml", "mvnw", "mvnw.cmd", ".mvn/**", "CLAUDE.md", ".env*", "tickets/**"],
+  "riskyTestPattern": "ProcessBuilder|Runtime\\.getRuntime|java\\.nio\\.file\\.Files\\.(write|delete|copy|move|createFile|createDirectories)|FileWriter|FileOutputStream|java\\.io\\.File\\b|System\\.exit",
+  "maxInputBytes": 262144,
+  "testsFirstMode": "all"
+}
