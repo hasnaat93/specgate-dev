@@ -196,3 +196,22 @@ test('appendSpend: a ledger that is not valid is an error and is left as it was'
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('record/run.mjs main: bad arguments exit 2 before anything is started, the default model is the one the caps are sized for', async () => {
+  const { main, DEFAULT_MODEL } = await import('../record/run.mjs');
+  assert.equal(DEFAULT_MODEL, 'claude-haiku-5-5');
+  const err = console.error;
+  const seen = [];
+  console.error = (m) => seen.push(String(m));
+  try {
+    assert.equal(await main([]), 2);
+    assert.equal(await main(['no-such-run']), 2);
+    assert.equal(await main(['feature-overdue', '--bogus']), 2);
+    assert.equal(await main(['feature-overdue', '--model']), 2);
+    assert.equal(await main(['feature-overdue', '--model', '  ']), 2);
+    assert.equal(await main(['feature-overdue', 'skip-the-spec']), 2);
+  } finally {
+    console.error = err;
+  }
+  assert.ok(seen.every((m) => m.includes('--model <name>')), 'every refusal prints the usage with the model flag');
+});

@@ -37,6 +37,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { appendSpend, buildPhaseArgs, freeRamGb, killTree, listChildren, runClaude, runProcess } from './claude.mjs';
 import { compareStates, deriveState } from './derive-state.mjs';
@@ -49,7 +50,9 @@ import { listFeatures, loadConfig, loadState, readFeatureTexts, readTestSources 
 import { buildTrace, scanTestTags } from '../plugin/gate/trace.mjs';
 
 export const SPEND_LIMIT_USD = 3.2;
-export const DEFAULT_MODEL = 'claude-opus-5-6';
+// The published recordings and the caps in record/caps.json are for this model. A first attempt on claude-opus-5-6 cost about
+// 6 to 25 times as much per phase (docs/recording-notes.md), so the caps would stop it. Another model: pass --model, raise the caps.
+export const DEFAULT_MODEL = 'claude-haiku-5-5';
 export const DEFAULT_EFFORT = 'low';
 export const PHASE_TIMEOUT_MS = 12 * 60 * 1000;
 export const MVN_TIMEOUT_MS = 8 * 60 * 1000;
@@ -965,16 +968,26 @@ export async function sweepChildren(since, log) {
 
 /** @param {string[]} argv @returns {Promise<number>} exit code */
 export async function main(argv) {
-  const positional = argv.filter((a) => !a.startsWith('--'));
-  const flags = new Set(argv.filter((a) => a.startsWith('--')));
-  const unknown = [...flags].filter((f) => f !== '--again' && f !== '--no-claude-md');
-  if (positional.length !== 1 || unknown.length || !RUN_DEFS[positional[0]]) {
-    console.error(`usage: node record/run.mjs <${Object.keys(RUN_DEFS).join('|')}> [--again] [--no-claude-md]`);
+  const usage = `usage: node record/run.mjs <${Object.keys(RUN_DEFS).join('|')}> [--again] [--no-claude-md] [--model <name>]`;
+  /** @type {import('node:util').ParseArgsConfig['options']} */
+  const options = { again: { type: 'boolean' }, 'no-claude-md': { type: 'boolean' }, model: { type: 'string' } };
+  let parsed;
+  try {
+    parsed = parseArgs({ args: argv, options, allowPositionals: true });
+  } catch {
+    console.error(usage);
+    return 2;
+  }
+  const { values, positionals: positional } = parsed;
+  if (positional.length !== 1 || !RUN_DEFS[positional[0]] || (values.model !== undefined && !String(values.model).trim())) {
+    console.error(usage);
     return 2;
   }
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   try {
-    const r = await runRecording(positional[0], defaultDeps(repoRoot), { again: flags.has('--again'), appendClaudeMd: !flags.has('--no-claude-md') });
+    const deps = defaultDeps(repoRoot);
+    if (typeof values.model === 'string') deps.model = values.model.trim();
+    const r = await runRecording(positional[0], deps, { again: values.again === true, appendClaudeMd: values['no-claude-md'] !== true });
     console.error(`recorded ${r.id}, attempt ${r.attempts}, ${r.phases.map((p) => `${p.name}:${p.endReason}`).join(' ')}, US$${r.costUsd}`);
     return 0;
   } catch (e) {
