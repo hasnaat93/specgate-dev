@@ -1,0 +1,73 @@
+{
+  "_note": "synthetic fixture, hand written",
+  "tests": [
+    {
+      "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+      "method": "borrowIsRefusedWhenOverdue",
+      "tags": [
+        "AC-1"
+      ],
+      "status": "passed",
+      "ms": 15
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+      "method": "overdueListHasOneRowPerLoan",
+      "tags": [
+        "AC-2"
+      ],
+      "status": "passed",
+      "ms": 9
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+      "method": "sundayDoesNotCount(int)",
+      "tags": [
+        "AC-3"
+      ],
+      "status": "passed",
+      "ms": 3
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+      "method": "sundayDoesNotCount(int)",
+      "tags": [
+        "AC-3"
+      ],
+      "status": "failed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+      "method": "untaggedHelperTest",
+      "tags": [],
+      "status": "passed",
+      "ms": 1
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanOverdueTest$WhenReturned",
+      "method": "blockIsLiftedAtOnce",
+      "tags": [
+        "AC-1"
+      ],
+      "status": "passed",
+      "ms": 4
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanOverdueTest$WhenReturned",
+      "method": "listAndCalendarTogether",
+      "tags": [
+        "AC-2",
+        "AC-3"
+      ],
+      "status": "passed",
+      "ms": 4
+    }
+  ],
+  "totals": {
+    "tests": 7,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  }
+}
