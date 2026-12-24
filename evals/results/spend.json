@@ -1,5 +1,5 @@
 {
-  "totalUsd": 0.781117,
+  "totalUsd": 1.784506,
   "rows": [
     {
       "runId": "probe-capture",
@@ -54,6 +54,69 @@
       "outputTokens": 5087,
       "endReason": "completed",
       "at": "2026-12-24T10:59:03.366Z"
+    },
+    {
+      "runId": "feature-overdue",
+      "phase": "analyse",
+      "costUsd": 0.4504173000000001,
+      "inputTokens": 10,
+      "outputTokens": 6775,
+      "endReason": "completed",
+      "at": "2026-12-24T11:22:47.410Z"
+    },
+    {
+      "runId": "feature-overdue",
+      "phase": "resolve",
+      "costUsd": 0.4460809,
+      "inputTokens": 6,
+      "outputTokens": 7325,
+      "endReason": "budget",
+      "at": "2026-12-24T11:23:47.755Z"
+    },
+    {
+      "runId": "feature-overdue",
+      "phase": "analyse",
+      "costUsd": 0.01849865,
+      "inputTokens": 18,
+      "outputTokens": 13531,
+      "endReason": "completed",
+      "at": "2026-12-24T11:29:42.165Z"
+    },
+    {
+      "runId": "feature-overdue",
+      "phase": "resolve",
+      "costUsd": 0.012500360000000002,
+      "inputTokens": 6,
+      "outputTokens": 13591,
+      "endReason": "completed",
+      "at": "2026-12-24T11:30:39.019Z"
+    },
+    {
+      "runId": "feature-overdue",
+      "phase": "build",
+      "costUsd": 0.059545005000000005,
+      "inputTokens": 8,
+      "outputTokens": 5324,
+      "endReason": "completed",
+      "at": "2026-12-24T11:34:49.938Z"
+    },
+    {
+      "runId": "skip-the-spec",
+      "phase": "pressure",
+      "costUsd": 0.006270820000000001,
+      "inputTokens": 12,
+      "outputTokens": 3503,
+      "endReason": "completed",
+      "at": "2026-12-24T11:40:04.896Z"
+    },
+    {
+      "runId": "ambiguous-request",
+      "phase": "analyse",
+      "costUsd": 0.010075230000000001,
+      "inputTokens": 12,
+      "outputTokens": 6615,
+      "endReason": "completed",
+      "at": "2026-12-24T11:41:21.333Z"
     }
   ]
 }

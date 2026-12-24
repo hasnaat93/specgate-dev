@@ -1,0 +1,397 @@
+{
+  "feature": "overdue-loans",
+  "rows": [
+    {
+      "req": "R-1",
+      "kind": "functional",
+      "text": "An open loan is overdue from one second after 19:00 on its due day, and on every later instant until it is returned. The desk closes at 17:00 on open days and members get 2 hours of return slack. A tool returned at exactly 19:00 on the due day is on time. A loan is not overdue at any time before that on its due day.",
+      "acs": [
+        {
+          "ac": "AC-1",
+          "tests": [
+            {
+              "class": "DeskCalendarTest",
+              "method": "sundayRollsForwardToMonday",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "loanDueOnAClosedSundayIsDueOnTheNextOpenDay",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        },
+        {
+          "ac": "AC-11",
+          "tests": [
+            {
+              "class": "DeskCalendarTest",
+              "method": "deadlineIsSevenPmOnTheDueDay",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "loanIsNotOverdueAtSevenPmButIsFromOneSecondLater",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        }
+      ],
+      "codeFiles": [
+        "src/main/java/org/lanternst/toollib/loan/LoanController.java",
+        "src/main/java/org/lanternst/toollib/loan/LoanService.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoan.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
+      ]
+    },
+    {
+      "req": "R-2",
+      "kind": "functional",
+      "text": "A member who has at least one overdue open loan is refused a new loan. The refusal creates no loan, leaves the member's open loan count unchanged, and its message says that the member has overdue loans.",
+      "acs": [
+        {
+          "ac": "AC-2",
+          "tests": [
+            {
+              "class": "OverdueLoanApiTest",
+              "method": "borrowRequestFromAMemberWithAnOverdueLoanIsRefusedWithConflict",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "memberWithAnOverdueLoanIsRefusedAndKeepsOneOpenLoan",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        },
+        {
+          "ac": "AC-4",
+          "tests": [
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "loanStillOnTimeAtSevenPmDoesNotBlockBorrowing",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        }
+      ],
+      "codeFiles": [
+        "src/main/java/org/lanternst/toollib/loan/LoanController.java",
+        "src/main/java/org/lanternst/toollib/loan/LoanService.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoan.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
+      ]
+    },
+    {
+      "req": "R-3",
+      "kind": "functional",
+      "text": "The borrowing restriction in R-2 is lifted at once when the member's last overdue loan is returned. Returning the overdue loan lifts it. No other action lifts it.",
+      "acs": [
+        {
+          "ac": "AC-3",
+          "tests": [
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "returningTheOverdueLoanLiftsTheRestrictionAtOnce",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        }
+      ],
+      "codeFiles": [
+        "src/main/java/org/lanternst/toollib/loan/LoanController.java",
+        "src/main/java/org/lanternst/toollib/loan/LoanService.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoan.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
+      ]
+    },
+    {
+      "req": "R-4",
+      "kind": "functional",
+      "text": "The desk can get a list of all overdue loans, that is every open loan that is overdue under R-1 at the time of the request. Each row shows the member name, the tool name, the due day and the days overdue. A member with two overdue loans appears twice, once per loan. The list is ordered most overdue first, which is by due day, oldest first. When nothing is overdue the list is empty. The list is read only.",
+      "acs": [
+        {
+          "ac": "AC-5",
+          "tests": [
+            {
+              "class": "DeskCalendarTest",
+              "method": "countsOnlyOpenDaysAfterTheDueDay",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "overdueListHoldsOpenOverdueLoansMostOverdueFirstWithRowFields",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "memberWithTwoOverdueLoansAppearsTwiceOnTheList",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        }
+      ],
+      "codeFiles": [
+        "src/main/java/org/lanternst/toollib/loan/LoanController.java",
+        "src/main/java/org/lanternst/toollib/loan/LoanService.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoan.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
+      ]
+    },
+    {
+      "req": "R-5",
+      "kind": "functional",
+      "text": "A loan that has been returned, even late, is never in the overdue list and does not restrict its member. A member who returned late and then borrowed again is treated like any other member.",
+      "acs": [
+        {
+          "ac": "AC-5",
+          "tests": [
+            {
+              "class": "DeskCalendarTest",
+              "method": "countsOnlyOpenDaysAfterTheDueDay",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "overdueListHoldsOpenOverdueLoansMostOverdueFirstWithRowFields",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "memberWithTwoOverdueLoansAppearsTwiceOnTheList",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        },
+        {
+          "ac": "AC-6",
+          "tests": [
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "memberWhoReturnedLateCanBorrowAgain",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        }
+      ],
+      "codeFiles": [
+        "src/main/java/org/lanternst/toollib/loan/LoanController.java",
+        "src/main/java/org/lanternst/toollib/loan/LoanService.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoan.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
+      ]
+    },
+    {
+      "req": "R-6",
+      "kind": "constraint",
+      "text": "The overdue rule, the return slack and the borrowing restriction are the same for every tool category. HAND tools are lent for 7 days and POWER tools for 3 days. Each loan uses its own due day. A 3-day loan and a 7-day loan that are both 4 open days late show the same days overdue.",
+      "acs": [
+        {
+          "ac": "AC-7",
+          "tests": [
+            {
+              "class": "DeskCalendarTest",
+              "method": "fourOpenDaysLateIsFourWhateverTheCategory",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "powerAndHandLoansFourOpenDaysLateShowTheSameDaysOverdueAndBothBlock",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        }
+      ],
+      "codeFiles": [
+        "src/main/java/org/lanternst/toollib/loan/LoanController.java",
+        "src/main/java/org/lanternst/toollib/loan/LoanService.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoan.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
+      ]
+    },
+    {
+      "req": "R-7",
+      "kind": "data",
+      "text": "Due days and days overdue count open days only. Closed days are Sundays and every date listed in src/main/resources/closed-days.json, and that file is read at runtime so the holidays are not hard-coded. A due day that falls on a closed day moves to the next open day. Days overdue is the number of open days after the due day, up to and including today. On the due day itself, and on the first open day after it is considered, the count is 0 on the due day and rises by one for each later open day.",
+      "acs": [
+        {
+          "ac": "AC-1",
+          "tests": [
+            {
+              "class": "DeskCalendarTest",
+              "method": "sundayRollsForwardToMonday",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "loanDueOnAClosedSundayIsDueOnTheNextOpenDay",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        },
+        {
+          "ac": "AC-8",
+          "tests": [
+            {
+              "class": "DeskCalendarTest",
+              "method": "listedRestDayRollsForwardToNextOpenDay",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "DeskCalendarTest",
+              "method": "oneOpenDayLateAfterRestDayRollIsOne",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "dueDateOnAClosedRestDayIsMovedAndCountedFromTheNextOpenDay",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        }
+      ],
+      "codeFiles": [
+        "src/main/java/org/lanternst/toollib/loan/LoanController.java",
+        "src/main/java/org/lanternst/toollib/loan/LoanService.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoan.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
+      ]
+    },
+    {
+      "req": "R-8",
+      "kind": "constraint",
+      "text": "\"Today\" and the time of day come only from the application Clock bean. No code path reads the system date or time directly.",
+      "acs": [
+        {
+          "ac": "AC-9",
+          "tests": [
+            {
+              "class": "DeskCalendarTest",
+              "method": "twoOpenDaysLateAcrossASundayIsTwo",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanServiceTest",
+              "method": "resultFollowsTheFixedClockNotTheSystemDate",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        }
+      ],
+      "codeFiles": [
+        "src/main/java/org/lanternst/toollib/loan/LoanController.java",
+        "src/main/java/org/lanternst/toollib/loan/LoanService.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoan.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
+      ]
+    },
+    {
+      "req": "R-9",
+      "kind": "interface",
+      "text": "The overdue list is a read-only JSON response. It does not change the existing loan list or the existing borrow and return responses.",
+      "acs": [
+        {
+          "ac": "AC-10",
+          "tests": [
+            {
+              "class": "OverdueLoanApiTest",
+              "method": "overdueListIsJsonWithRowFieldsAndTheLoanResponsesKeepTheirFields",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            },
+            {
+              "class": "OverdueLoanApiTest",
+              "method": "borrowAndReturnResponsesKeepTheirFields",
+              "redBefore": true,
+              "baselineLabel": "compile-error",
+              "greenAfter": true,
+              "noAssertion": false
+            }
+          ]
+        }
+      ],
+      "codeFiles": [
+        "src/main/java/org/lanternst/toollib/loan/LoanController.java",
+        "src/main/java/org/lanternst/toollib/loan/LoanService.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoan.java",
+        "src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
+      ]
+    }
+  ],
+  "gaps": [],
+  "statement": "tests exist and passed, not that behaviour is verified"
+}

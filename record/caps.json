@@ -1,8 +1,8 @@
 {
-  "analyse": 0.5,
-  "resolve": 0.4,
-  "build": 1.6,
-  "skip-the-spec": 0.4,
-  "ambiguous-request": 0.4,
-  "eval": 0.5
+  "analyse": 0.15,
+  "resolve": 0.15,
+  "build": 0.4,
+  "skip-the-spec": 0.15,
+  "ambiguous-request": 0.15,
+  "eval": 0.3
 }

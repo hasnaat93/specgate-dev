@@ -1,0 +1,297 @@
+{
+  "tests": [
+    {
+      "class": "org.lanternst.toollib.clock.DeskCalendarTest",
+      "method": "countsOnlyOpenDaysAfterTheDueDay",
+      "tags": [
+        "AC-5"
+      ],
+      "status": "passed",
+      "ms": 68
+    },
+    {
+      "class": "org.lanternst.toollib.clock.DeskCalendarTest",
+      "method": "deadlineIsSevenPmOnTheDueDay",
+      "tags": [
+        "AC-11"
+      ],
+      "status": "passed",
+      "ms": 5
+    },
+    {
+      "class": "org.lanternst.toollib.clock.DeskCalendarTest",
+      "method": "fourOpenDaysLateIsFourWhateverTheCategory",
+      "tags": [
+        "AC-7"
+      ],
+      "status": "passed",
+      "ms": 3
+    },
+    {
+      "class": "org.lanternst.toollib.clock.DeskCalendarTest",
+      "method": "listedRestDayRollsForwardToNextOpenDay",
+      "tags": [
+        "AC-8"
+      ],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.clock.DeskCalendarTest",
+      "method": "oneOpenDayLateAfterRestDayRollIsOne",
+      "tags": [
+        "AC-8"
+      ],
+      "status": "passed",
+      "ms": 8
+    },
+    {
+      "class": "org.lanternst.toollib.clock.DeskCalendarTest",
+      "method": "sundayRollsForwardToMonday",
+      "tags": [
+        "AC-1"
+      ],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.clock.DeskCalendarTest",
+      "method": "twoOpenDaysLateAcrossASundayIsTwo",
+      "tags": [
+        "AC-9"
+      ],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanApiTest",
+      "method": "getLoansListsOnlyTheRequestedMembersLoans",
+      "tags": [],
+      "status": "passed",
+      "ms": 25
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanApiTest",
+      "method": "postLoansCreatesAnOpenLoanDueAfterTheToolsLoanDays",
+      "tags": [],
+      "status": "passed",
+      "ms": 1184
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanApiTest",
+      "method": "postLoansReturnsConflictForAFourthOpenLoan",
+      "tags": [],
+      "status": "passed",
+      "ms": 19
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanApiTest",
+      "method": "postReturnMarksTheLoanReturnedWithDateAndTime",
+      "tags": [],
+      "status": "passed",
+      "ms": 11
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanApiTest",
+      "method": "postReturnTwiceReturnsConflict",
+      "tags": [],
+      "status": "passed",
+      "ms": 10
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanServiceTest",
+      "method": "fourthOpenLoanIsRefusedButThreeAreAllowed",
+      "tags": [],
+      "status": "passed",
+      "ms": 12
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanServiceTest",
+      "method": "handToolIsDueSevenDaysAfterBorrowing",
+      "tags": [],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanServiceTest",
+      "method": "powerToolIsDueThreeDaysAfterBorrowing",
+      "tags": [],
+      "status": "passed",
+      "ms": 3
+    },
+    {
+      "class": "org.lanternst.toollib.loan.LoanServiceTest",
+      "method": "returningTheSameLoanTwiceIsRefused",
+      "tags": [],
+      "status": "passed",
+      "ms": 6
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanApiTest",
+      "method": "borrowAndReturnResponsesKeepTheirFields",
+      "tags": [
+        "AC-10"
+      ],
+      "status": "passed",
+      "ms": 12
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanApiTest",
+      "method": "borrowRequestFromAMemberWithAnOverdueLoanIsRefusedWithConflict",
+      "tags": [
+        "AC-2"
+      ],
+      "status": "passed",
+      "ms": 14
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanApiTest",
+      "method": "overdueListIsJsonWithRowFieldsAndTheLoanResponsesKeepTheirFields",
+      "tags": [
+        "AC-10"
+      ],
+      "status": "passed",
+      "ms": 38
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "dueDateOnAClosedRestDayIsMovedAndCountedFromTheNextOpenDay",
+      "tags": [
+        "AC-8"
+      ],
+      "status": "passed",
+      "ms": 1
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "loanDueOnAClosedSundayIsDueOnTheNextOpenDay",
+      "tags": [
+        "AC-1"
+      ],
+      "status": "passed",
+      "ms": 1
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "loanIsNotOverdueAtSevenPmButIsFromOneSecondLater",
+      "tags": [
+        "AC-11"
+      ],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "loanStillOnTimeAtSevenPmDoesNotBlockBorrowing",
+      "tags": [
+        "AC-4"
+      ],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "memberWhoReturnedLateCanBorrowAgain",
+      "tags": [
+        "AC-6"
+      ],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "memberWithAnOverdueLoanIsRefusedAndKeepsOneOpenLoan",
+      "tags": [
+        "AC-2"
+      ],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "memberWithTwoOverdueLoansAppearsTwiceOnTheList",
+      "tags": [
+        "AC-5"
+      ],
+      "status": "passed",
+      "ms": 1
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "overdueListHoldsOpenOverdueLoansMostOverdueFirstWithRowFields",
+      "tags": [
+        "AC-5"
+      ],
+      "status": "passed",
+      "ms": 1
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "powerAndHandLoansFourOpenDaysLateShowTheSameDaysOverdueAndBothBlock",
+      "tags": [
+        "AC-7"
+      ],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "resultFollowsTheFixedClockNotTheSystemDate",
+      "tags": [
+        "AC-9"
+      ],
+      "status": "passed",
+      "ms": 2
+    },
+    {
+      "class": "org.lanternst.toollib.loan.OverdueLoanServiceTest",
+      "method": "returningTheOverdueLoanLiftsTheRestrictionAtOnce",
+      "tags": [
+        "AC-3"
+      ],
+      "status": "passed",
+      "ms": 5
+    },
+    {
+      "class": "org.lanternst.toollib.member.MemberApiTest",
+      "method": "postMembersCreatesAMemberJoinedToday",
+      "tags": [],
+      "status": "passed",
+      "ms": 6
+    },
+    {
+      "class": "org.lanternst.toollib.member.MemberApiTest",
+      "method": "postMembersRejectsABlankName",
+      "tags": [],
+      "status": "passed",
+      "ms": 24
+    },
+    {
+      "class": "org.lanternst.toollib.seed.SeedLoaderTest",
+      "method": "loadsTheCommittedSeedIntoTheRepositories",
+      "tags": [],
+      "status": "passed",
+      "ms": 47
+    },
+    {
+      "class": "org.lanternst.toollib.tool.ToolApiTest",
+      "method": "postToolsGivesAHandToolSevenLoanDays",
+      "tags": [],
+      "status": "passed",
+      "ms": 9
+    },
+    {
+      "class": "org.lanternst.toollib.tool.ToolApiTest",
+      "method": "postToolsGivesAPowerToolThreeLoanDays",
+      "tags": [],
+      "status": "passed",
+      "ms": 4
+    }
+  ],
+  "totals": {
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

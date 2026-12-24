@@ -466,6 +466,8 @@ test('spend limit: a full ledger starts nothing; a ledger passed mid-run skips t
   assert.deepEqual(readRuns(env.runsJson), {}, 'nothing was bumped');
 
   fs.writeFileSync(env.ledger, JSON.stringify({ totalUsd: 2.9, rows: [{ runId: 'x', phase: 'build', costUsd: 2.9, inputTokens: 0, outputTokens: 0, endReason: 'completed', at: 'now' }] }));
+  // Own caps, larger than what is left (0.3): the test is about the cut, not about the measured values in record/caps.json.
+  fs.writeFileSync(env.caps, JSON.stringify({ analyse: 0.5, resolve: 0.4, build: 1.6, 'skip-the-spec': 0.4, 'ambiguous-request': 0.4, eval: 0.5 }));
   const mid = makeDeps(env, 'feature-overdue', { fakeOpts: { analyse: { cost: 0.4 } } });
   await runRecording('feature-overdue', mid.deps);
   assert.deepEqual(mid.seen.map((c) => c.phase), ['analyse'], 'resolve and build were not run');
@@ -568,7 +570,11 @@ test('attempt counter and overwrite guard', () => {
 
 test('caps file is read strictly', () => {
   const env = makeEnv('caps');
-  assert.deepEqual(readCaps(path.join(REPO, 'record', 'caps.json')), { analyse: 0.5, resolve: 0.4, build: 1.6, 'skip-the-spec': 0.4, 'ambiguous-request': 0.4, eval: 0.5 });
+  // The committed file: exactly the six keys the recorder and the eval read, each a positive number. The values are measured
+  // (docs/recording-notes.md) and change when the model changes, so they are not pinned here.
+  const committed = readCaps(path.join(REPO, 'record', 'caps.json'));
+  assert.deepEqual(Object.keys(committed).sort(), ['ambiguous-request', 'analyse', 'build', 'eval', 'resolve', 'skip-the-spec']);
+  assert.ok(Object.values(committed).every((v) => Number.isFinite(v) && v > 0));
   fs.writeFileSync(env.caps, JSON.stringify({ analyse: 0 }));
   assert.throws(() => readCaps(env.caps), /cap "analyse" is not a positive number/);
 });

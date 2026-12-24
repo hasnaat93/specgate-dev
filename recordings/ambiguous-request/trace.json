@@ -1,0 +1,93 @@
+{
+  "feature": "late-returns",
+  "rows": [
+    {
+      "req": "R-1",
+      "kind": "functional",
+      "text": "A loan whose returnedOn is on or before dueOn plus the grace period (proposed 2 calendar days) is not late, and the return response shows late = false.",
+      "acs": [
+        {
+          "ac": "AC-1",
+          "tests": []
+        }
+      ],
+      "codeFiles": []
+    },
+    {
+      "req": "R-2",
+      "kind": "functional",
+      "text": "A loan whose returnedOn is after dueOn plus the grace period is late, and the return response and the loan list show late = true for it.",
+      "acs": [
+        {
+          "ac": "AC-2",
+          "tests": []
+        }
+      ],
+      "codeFiles": []
+    },
+    {
+      "req": "R-3",
+      "kind": "functional",
+      "text": "An open loan whose dueOn plus the grace period is before today is shown as overdue (overdue = true) in the loan list, computed from the clock at request time.",
+      "acs": [
+        {
+          "ac": "AC-3",
+          "tests": []
+        }
+      ],
+      "codeFiles": []
+    },
+    {
+      "req": "R-4",
+      "kind": "constraint",
+      "text": "A late return does not block the member from borrowing and adds no charge to the loan (proposed; see Q-4).",
+      "acs": [
+        {
+          "ac": "AC-4",
+          "tests": []
+        }
+      ],
+      "codeFiles": []
+    },
+    {
+      "req": "R-5",
+      "kind": "data",
+      "text": "Late and overdue are derived from dueOn, returnedOn and the clock; they are not stored on the Loan record.",
+      "acs": [
+        {
+          "ac": "AC-5",
+          "tests": []
+        }
+      ],
+      "codeFiles": []
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "ac-without-test",
+      "id": "AC-1",
+      "message": "AC-1 has no test tagged @Tag(\"AC-1\")"
+    },
+    {
+      "kind": "ac-without-test",
+      "id": "AC-2",
+      "message": "AC-2 has no test tagged @Tag(\"AC-2\")"
+    },
+    {
+      "kind": "ac-without-test",
+      "id": "AC-3",
+      "message": "AC-3 has no test tagged @Tag(\"AC-3\")"
+    },
+    {
+      "kind": "ac-without-test",
+      "id": "AC-4",
+      "message": "AC-4 has no test tagged @Tag(\"AC-4\")"
+    },
+    {
+      "kind": "ac-without-test",
+      "id": "AC-5",
+      "message": "AC-5 has no test tagged @Tag(\"AC-5\")"
+    }
+  ],
+  "statement": "tests exist and passed, not that behaviour is verified"
+}

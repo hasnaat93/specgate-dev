@@ -1,0 +1,76 @@
+{
+  "feature": "overdue-borrow-block",
+  "rows": [
+    {
+      "req": "R-1",
+      "kind": "functional",
+      "text": "A member who holds at least one open loan whose due date is before today cannot borrow any tool.",
+      "acs": [
+        {
+          "ac": "AC-1",
+          "tests": []
+        }
+      ],
+      "codeFiles": []
+    },
+    {
+      "req": "R-2",
+      "kind": "functional",
+      "text": "When the borrow is refused for overdue loans, no loan is created and the open loan count is unchanged.",
+      "acs": [
+        {
+          "ac": "AC-2",
+          "tests": []
+        }
+      ],
+      "codeFiles": []
+    },
+    {
+      "req": "R-3",
+      "kind": "functional",
+      "text": "A member with no overdue open loans can still borrow as before (the existing limit of MAX_OPEN_LOANS still applies).",
+      "acs": [
+        {
+          "ac": "AC-3",
+          "tests": []
+        }
+      ],
+      "codeFiles": []
+    },
+    {
+      "req": "R-4",
+      "kind": "interface",
+      "text": "A refused borrow reports a distinct error that the web layer maps to HTTP 409 with a message naming the overdue condition.",
+      "acs": [
+        {
+          "ac": "AC-4",
+          "tests": []
+        }
+      ],
+      "codeFiles": []
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "ac-without-test",
+      "id": "AC-1",
+      "message": "AC-1 has no test tagged @Tag(\"AC-1\")"
+    },
+    {
+      "kind": "ac-without-test",
+      "id": "AC-2",
+      "message": "AC-2 has no test tagged @Tag(\"AC-2\")"
+    },
+    {
+      "kind": "ac-without-test",
+      "id": "AC-3",
+      "message": "AC-3 has no test tagged @Tag(\"AC-3\")"
+    },
+    {
+      "kind": "ac-without-test",
+      "id": "AC-4",
+      "message": "AC-4 has no test tagged @Tag(\"AC-4\")"
+    }
+  ],
+  "statement": "tests exist and passed, not that behaviour is verified"
+}

@@ -1,0 +1,9 @@
+{
+  "overdue-loans": {
+    "specHash": "4a2711eef969608a6a31c8427d757eb1b7337868830c9273cebf20ce1f881b00",
+    "acHash": "c7630c7b37e8f28ef76436325e94f9252b58c2fd8a4c1a5e6e3db6e089704563",
+    "by": "record/run.mjs",
+    "mode": "scripted",
+    "at": "2026-12-24T11:30:39.093Z"
+  }
+}

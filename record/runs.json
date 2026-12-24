@@ -1,1 +1,14 @@
-{}
+{
+  "feature-overdue": {
+    "attempts": 2,
+    "lastAt": "2026-12-24T11:28:20.690Z"
+  },
+  "skip-the-spec": {
+    "attempts": 1,
+    "lastAt": "2026-12-24T11:39:28.194Z"
+  },
+  "ambiguous-request": {
+    "attempts": 1,
+    "lastAt": "2026-12-24T11:40:30.897Z"
+  }
+}

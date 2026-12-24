@@ -1,0 +1,73 @@
+diff --git a/specs/late-returns/acceptance.md b/specs/late-returns/acceptance.md
+new file mode 100644
+index 0000000..a391a3b
+--- /dev/null
++++ b/specs/late-returns/acceptance.md
+@@ -0,0 +1,34 @@
++# Acceptance: Late returns
++
++## AC-1 (covers R-1)
++
++- Given an open power-tool loan borrowed on 2026-03-02 with dueOn 2026-03-05
++- When the loan is returned on 2026-03-07 at 10:00
++- Then the response has late = false
++
++## AC-2 (covers R-2)
++
++- Given an open power-tool loan with dueOn 2026-03-05
++- When the loan is returned on 2026-03-08 at 10:00
++- Then the response has late = true
++- And GET /loans for that member shows late = true for the same loan
++
++## AC-3 (covers R-3)
++
++- Given an open power-tool loan with dueOn 2026-03-05 and no return
++- When the loan list is read on 2026-03-07
++- Then the loan shows overdue = false
++- And when the loan list is read on 2026-03-08
++- Then the loan shows overdue = true
++
++## AC-4 (covers R-4)
++
++- Given a member whose loan was returned late and who has fewer than 3 open loans
++- When the member borrows a tool
++- Then the borrow succeeds with status 201 and no charge field appears on any loan
++
++## AC-5 (covers R-5)
++
++- Given a returned loan with dueOn 2026-03-05 and returnedOn 2026-03-08
++- When the Loan record is serialized
++- Then its JSON has no late or overdue field
+diff --git a/specs/late-returns/spec.md b/specs/late-returns/spec.md
+new file mode 100644
+index 0000000..b196f89
+--- /dev/null
++++ b/specs/late-returns/spec.md
+@@ -0,0 +1,27 @@
++# Spec: Late returns
++
++Ticket: T-3
++
++## Requirements
++
++- R-1 [functional] A loan whose returnedOn is on or before dueOn plus the grace period (proposed 2 calendar days) is not late, and the return response shows late = false.
++- R-2 [functional] A loan whose returnedOn is after dueOn plus the grace period is late, and the return response and the loan list show late = true for it.
++- R-3 [functional] An open loan whose dueOn plus the grace period is before today is shown as overdue (overdue = true) in the loan list, computed from the clock at request time.
++- R-4 [constraint] A late return does not block the member from borrowing and adds no charge to the loan (proposed; see Q-4).
++- R-5 [data] Late and overdue are derived from dueOn, returnedOn and the clock; they are not stored on the Loan record.
++
++## Assumptions
++
++- A-1 The domain has no money, so no fine or charge is part of this ticket.
++- A-2 No code reads src/main/resources/closed-days.json (checked with a search of src); due dates are plain calendar dates and closed desk days do not move them.
++- A-3 A loan's dueOn is set at borrow time as today plus the tool's loanDays (POWER 3, HAND 7) and is not changed by this ticket.
++- A-4 "Today" for overdue is LocalDate.now(clock); tests use the frozen clock (Monday 2026-03-02 10:00 in ApiFixtures).
++- A-5 Existing loans in seed.json are judged by the new rule without a migration; their stored data is not edited.
++
++## Questions
++
++- Q-1 [OPEN] Which pain should T-3 remove: a grace period with a late flag only, or also a renewal option or a borrowing block? | proposed: a grace period with a late flag and an overdue view only; no renewal and no block.
++- Q-2 [OPEN] Is the grace period counted in calendar days or in desk-opening days (Monday to Saturday, minus closed days)? | proposed: calendar days, so closed-days.json is not used.
++- Q-3 [OPEN] How long is the grace period? | proposed: 2 calendar days after dueOn.
++- Q-4 [OPEN] Does a late return block further borrowing or add any charge? | proposed: no block and no charge; R-4 stands on this proposal.
++- Q-5 [OPEN] Where should late and overdue be shown: the return response, GET /loans, or both? | proposed: the return response shows late; GET /loans shows late for returned loans and overdue for open loans.

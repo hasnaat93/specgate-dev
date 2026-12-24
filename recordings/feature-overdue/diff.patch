@@ -1,0 +1,957 @@
+diff --git a/specs/overdue-loans/acceptance.md b/specs/overdue-loans/acceptance.md
+new file mode 100644
+index 0000000..3e24034
+--- /dev/null
++++ b/specs/overdue-loans/acceptance.md
+@@ -0,0 +1,95 @@
++# Acceptance: Overdue loans: block borrowing and list overdue loans
++
++Dates below use open days (Monday to Saturday, not closed-days.json). Today is Monday 2026-03-02 at 10:00 unless a criterion sets another clock. Values follow the resolved answers in spec.md. Clock times are the times set by the criterion.
++
++## AC-1 (covers R-1, R-7)
++
++- Given an open HAND loan due on Sunday 2026-03-01, which is a closed day, so its due day is Monday 2026-03-02
++- And the clock is fixed at 2026-03-02T19:00:01
++- When the overdue list is requested
++- Then the loan is in the list with due day 2026-03-02 and 0 days overdue
++
++## AC-11 (covers R-1)
++
++- Given an open HAND loan due on Monday 2026-03-02
++- And the clock is fixed at 2026-03-02T19:00:00
++- When the overdue list is requested
++- Then the loan is not in the list
++- And when the clock is fixed at 2026-03-02T19:00:01 the loan is in the list with 0 days overdue
++
++## AC-2 (covers R-2)
++
++- Given member A with one open HAND loan due on Monday 2026-03-02
++- And the clock is fixed at 2026-03-03T10:00, so the loan is overdue by 1 day
++- When member A asks to borrow a tool
++- Then the request is refused with a message that says the member has overdue loans
++- And no new loan exists for member A
++- And member A still has exactly one open loan
++
++## AC-3 (covers R-3)
++
++- Given member A with the open HAND loan from AC-2, which is overdue, and the request in AC-2 was refused
++- When the overdue loan is returned on 2026-03-03 and member A asks to borrow a HAND tool with 7 loan days on the same day
++- Then the borrow succeeds
++- And the new loan has due day 2026-03-10
++
++## AC-4 (covers R-2)
++
++- Given member B with one open HAND loan due on Monday 2026-03-02
++- And the clock is fixed at 2026-03-02T19:00, so the loan is not yet overdue
++- When member B asks to borrow a tool
++- Then the borrow succeeds
++
++## AC-5 (covers R-4, R-5)
++
++- Given the clock is fixed at 2026-03-04T10:00
++- And open loan L1 for member A, HAND, due 2026-03-02
++- And open loan L2 for member B, POWER, due 2026-02-26
++- And open loan L3 for member C, HAND, due 2026-03-04
++- And loan L4 for member D, HAND, due 2026-02-20, returned late on 2026-02-25
++- When the overdue list is requested
++- Then the list contains exactly L2 then L1, in that order
++- And the row for L2 shows member B's name, L2's tool name, due day 2026-02-26 and 5 days overdue
++- And the row for L1 shows member A's name, L1's tool name, due day 2026-03-02 and 2 days overdue
++- And L3 and L4 are not in the list
++
++## AC-6 (covers R-5)
++
++- Given member D whose only loan past its due day, L4 with due day 2026-02-20, was returned late on 2026-02-25
++- And the clock is fixed at 2026-03-02T10:00
++- When member D asks to borrow a HAND tool
++- Then the borrow succeeds
++
++## AC-7 (covers R-6)
++
++- Given the clock is fixed at 2026-03-02T10:00
++- And member E with one open POWER loan due on Wednesday 2026-02-25
++- And member F with one open HAND loan due on Wednesday 2026-02-25
++- When the overdue list is requested
++- Then both loans are in the list with 4 days overdue
++- When each member asks to borrow a tool
++- Then both requests are refused
++- And a POWER tool borrowed on 2026-03-02 by a member G with no loans has due day 2026-03-05
++- And a HAND tool borrowed on 2026-03-02 by a member G with no loans has due day 2026-03-09
++
++## AC-8 (covers R-7)
++
++- Given an open HAND loan borrowed on 2026-02-09 with a 7-day loan, so its computed due date is 2026-02-16
++- And 2026-02-16 is listed in closed-days.json as a committee rest day, so the due day is 2026-02-17
++- And the clock is fixed at 2026-02-18T10:00
++- When the overdue list is requested
++- Then the loan is listed with due day 2026-02-17 and 1 day overdue
++
++## AC-9 (covers R-8)
++
++- Given the clock is fixed at 2026-03-02T10:00 and the system date is different
++- And an open loan due on Friday 2026-02-27
++- When the overdue list is requested
++- Then the loan is listed with 2 days overdue, so the result follows the fixed clock and not the system date
++
++## AC-10 (covers R-9)
++
++- Given at least one overdue open loan exists
++- When the overdue list is requested
++- Then the response is JSON and each row has the member name, the tool name, the due day and the days overdue
++- And the existing loan list and the borrow and return responses have the same fields as before
+diff --git a/specs/overdue-loans/answers.md b/specs/overdue-loans/answers.md
+new file mode 100644
+index 0000000..b771da4
+--- /dev/null
++++ b/specs/overdue-loans/answers.md
+@@ -0,0 +1,48 @@
++Scripted stakeholder answers written by the recording script, not real users.
++
++# Stakeholder answers for ticket T-1
++
++These answers are matched by topic, not by question number. The analyst chooses the Q ids. Each section is a decision as a desk coordinator at the Lantern Street Tool Library would give it. There are no fees, deposits or money in this library. The only consequence of an overdue loan is the borrowing block.
++
++## What counts as overdue
++
++The desk is open Monday to Saturday. It is closed on Sundays and on the holidays listed in `closed-days.json`. A closed day does not count as a day for returning tools.
++
++- Overdue is counted in open days, not calendar days.
++- If the due date of a loan falls on a closed day, the loan is due on the next open day.
++- The desk closes at 17:00 on every open day.
++- A loan is overdue once its due day has ended and the return slack (see below) has passed without the tool coming back.
++- Days overdue is the number of open days after the due day, up to and including today. On the first day a loan is overdue the count is 0.
++
++Use `closed-days.json` for the list of holidays. Do not hard-code them.
++
++## Return slack
++
++Members get 2 hours after closing to bring a tool back. On the due day the desk closes at 17:00, so the slack ends at 19:00.
++
++- A tool handed back at exactly 19:00 is still on time.
++- A tool is overdue from one second after 19:00.
++
++## Does returning lift the block
++
++Yes. A member is blocked only while at least one of their loans is overdue and not returned. When the last overdue tool comes back, the block ends at once.
++
++- A past late return does not count against the member.
++- A member who returned late and then borrowed again is treated like anyone else.
++
++## Different loan lengths
++
++Power tools are lent for 3 days and hand tools for 7 days. Each loan uses its own due date, which is already stored on the loan. The overdue rule, the slack and the block are the same for both. A 3-day loan and a 7-day loan that are both 4 open days late are listed with the same days overdue.
++
++## What the list shows
++
++The desk wants a list of overdue loans. It lists loans, not members.
++
++- A member with two overdue loans appears twice, once per loan.
++- Each row shows the member name, the tool name, the due date and the days overdue.
++- Returned loans are not listed.
++- The most overdue loan comes first.
++- When nothing is overdue the list is empty.
++- The list is read only. The desk does not change anything from it.
++
++When a member is blocked, the borrow request is refused with a message that says the member has overdue loans.
+diff --git a/specs/overdue-loans/design.md b/specs/overdue-loans/design.md
+new file mode 100644
+index 0000000..59b84fd
+--- /dev/null
++++ b/specs/overdue-loans/design.md
+@@ -0,0 +1,39 @@
++# Design: Overdue loans: block borrowing and list overdue loans
++
++## API contract
++
++- `GET /loans/overdue` returns 200 with a JSON array, read only. Each row:
++  `{"loanId": long, "memberId": long, "memberName": string, "toolName": string, "dueOn": "yyyy-MM-dd", "daysOverdue": long}`.
++  Order: `dueOn` ascending, then `loanId` ascending (A-7). Empty array when nothing is overdue.
++- `POST /loans` (existing) returns 409 with a message such as
++  "Member 7 has overdue loans and cannot borrow until they are returned" when the member has an overdue open loan.
++  No loan is created. The 409 matches the existing `LoanLimitExceededException` status (A-3 leaves the code to us).
++- `POST /loans/{id}/return` and `GET /loans` keep their existing shape and status codes (R-9).
++
++Java shape the tests are written against:
++
++- `LoanService.overdueLoans() : List<OverdueLoan>`, where `record OverdueLoan(long loanId, long memberId, String memberName, String toolName, LocalDate dueOn, long daysOverdue)`.
++- `LoanService.borrow(memberId, toolId)` throws `OverdueLoansException` (new, `loan` package, `@ResponseStatus(CONFLICT)`) before the existing limit check.
++- `DeskCalendar` (new `@Component` in `clock/`): `LocalDate nextOpenDayOnOrAfter(LocalDate)`, `long openDaysAfter(LocalDate from, LocalDate to)` (counts open days d with from < d <= to), `LocalDateTime deadlineFor(LocalDate dueDay)` returning dueDay at 19:00 (17:00 close plus 2 h slack), and a no-argument constructor that reads `closed-days.json` from the classpath.
++
++## Data changes
++
++None persisted. `Loan` is unchanged; no field is added and nothing is stored about "overdue". Overdue is computed from open loans and the Clock on every call, so a return lifts the restriction at once (R-3) without a flag to keep in step.
++
++Behaviour change to note: `borrow` now sets `dueOn` to the open day on or after `borrowedOn + loanDays` (R-7). Before, it stored the raw date, so a due date on a closed day is now moved. The field name and shape are the same.
++
++## Trade-offs
++
++- **Computed, not stored, overdue state.** A stored `overdue` flag would need updating as time passes, which nothing does. Computing from the Clock each time matches R-1 and R-8 and makes R-3 automatic.
++- **Due day rolled at read time as well as at borrow time.** `overdueLoans` and the borrow check apply `nextOpenDayOnOrAfter` to the stored `dueOn`. This makes loans with an unrolled stored date (such as the AC-8 fixture, or older data) behave correctly. Cost: a small amount of repeated work. Accepted.
++- **Deadline at 19:00 on the due day.** Overdue when `now.isAfter(deadline)`, so exactly 19:00:00 is on time and 19:00:01 is overdue (Q-2, AC-11).
++- **Days overdue** = `openDaysAfter(dueDay, today)`. It counts open days after the due day up to and including today. Closed days never count (Q-1, R-7). Check against AC-5: due Thu 2/26, today Wed 3/4 gives Fri 2/27, Sat 2/28, Mon 3/2, Tue 3/3, Wed 3/4 = 5 open days (Sunday 3/1 is closed and not counted).
++- **Time-dependent tests without a shared clock.** The web test context freezes the clock on 2026-03-02 10:00 and is shared, so it cannot show other instants. Clock-dependent acceptance tests therefore build `LoanService` directly with `Clock.fixed(...)` at each instant, sharing the repositories. Endpoint tests use `@ToollibWebTest` and insert overdue loans through the autowired `LoanRepository`.
++- **Order of the refusal check.** The overdue check runs before the three-loan limit check. The spec does not order them. Either order satisfies R-2; overdue is checked first because it is the restriction the desk cares about.
++- **Calendar loaded once, at bean creation.** `closed-days.json` is read from the classpath when the bean is built, not on each request. The file is still read at runtime (R-7) and not hard-coded.
++- **Ties.** Loans with the same due day sort by loan id (A-7).
++- **Open question handled as an assumption, not a decision.** AC-9 says the system date differs. We cannot change the JVM date in a test, so AC-9 is checked by the fixed-clock result only. This gap is flagged in the final summary.
++
++## Out of scope
++
++- Staff overrides, reminders, fines, enforcing desk hours on borrow or return, filtering the overdue list by member or category (A-1).
+diff --git a/specs/overdue-loans/spec.md b/specs/overdue-loans/spec.md
+new file mode 100644
+index 0000000..e0a08ac
+--- /dev/null
++++ b/specs/overdue-loans/spec.md
+@@ -0,0 +1,35 @@
++# Spec: Overdue loans: block borrowing and list overdue loans
++
++Ticket: T-1
++
++## Requirements
++
++- R-1 [functional] An open loan is overdue from one second after 19:00 on its due day, and on every later instant until it is returned. The desk closes at 17:00 on open days and members get 2 hours of return slack. A tool returned at exactly 19:00 on the due day is on time. A loan is not overdue at any time before that on its due day.
++- R-2 [functional] A member who has at least one overdue open loan is refused a new loan. The refusal creates no loan, leaves the member's open loan count unchanged, and its message says that the member has overdue loans.
++- R-3 [functional] The borrowing restriction in R-2 is lifted at once when the member's last overdue loan is returned. Returning the overdue loan lifts it. No other action lifts it.
++- R-4 [functional] The desk can get a list of all overdue loans, that is every open loan that is overdue under R-1 at the time of the request. Each row shows the member name, the tool name, the due day and the days overdue. A member with two overdue loans appears twice, once per loan. The list is ordered most overdue first, which is by due day, oldest first. When nothing is overdue the list is empty. The list is read only.
++- R-5 [functional] A loan that has been returned, even late, is never in the overdue list and does not restrict its member. A member who returned late and then borrowed again is treated like any other member.
++- R-6 [constraint] The overdue rule, the return slack and the borrowing restriction are the same for every tool category. HAND tools are lent for 7 days and POWER tools for 3 days. Each loan uses its own due day. A 3-day loan and a 7-day loan that are both 4 open days late show the same days overdue.
++- R-7 [data] Due days and days overdue count open days only. Closed days are Sundays and every date listed in src/main/resources/closed-days.json, and that file is read at runtime so the holidays are not hard-coded. A due day that falls on a closed day moves to the next open day. Days overdue is the number of open days after the due day, up to and including today. On the due day itself, and on the first open day after it is considered, the count is 0 on the due day and rises by one for each later open day.
++- R-8 [constraint] "Today" and the time of day come only from the application Clock bean. No code path reads the system date or time directly.
++- R-9 [interface] The overdue list is a read-only JSON response. It does not change the existing loan list or the existing borrow and return responses.
++
++## Assumptions
++
++- A-1 Out of scope for this ticket: overrides or staff exemptions, reminders or notifications, fines or any money (the domain has no money), enforcing desk opening hours on borrow or return, and changes to existing behaviour other than the new borrow refusal.
++- A-2 "Today" and the time of day are taken from the Clock bean in its zone, as the existing LoanService does.
++- A-3 The existing limit of three open loans (LoanLimitExceededException) still applies unchanged. The overdue refusal is a separate error. Its status code is for the developer to choose.
++- A-4 The endpoint path, status codes, JSON field names and the exact wording of the refusal message are chosen by the developer, within the content stated in R-2, R-4 and R-9.
++- A-5 Loan lengths are HAND 7 days and POWER 3 days, per ToolCategory and seed.json. Due day is borrow date plus the loan length, moved to the next open day when it falls on a closed day (R-7).
++- A-6 A returned loan has a return date, so it is never open and never counted as overdue, whatever the return date.
++- A-7 The answers do not say how to order loans with the same due day. They are ordered by loan id, ascending.
++- A-8 The member name and tool name shown in a row are the existing name fields of the member and tool records.
++
++## Questions
++
++- Q-1 [RESOLVED] Are overdue days counted in calendar days, so that a closed day (a Sunday or a date in closed-days.json) counts as a day overdue? | answer: Overdue is counted in open days, not calendar days. A closed day does not count as a day for returning tools.
++- Q-2 [RESOLVED] Does the due date itself count as on time, so that a loan is overdue only from the day after its due date, and is the time of day ignored? | answer: The desk closes at 17:00 on every open day. Members get 2 hours after closing, so the slack ends at 19:00 on the due day. A tool handed back at exactly 19:00 is still on time, and a tool is overdue from one second after 19:00. Time of day is not ignored.
++- Q-3 [RESOLVED] Should closed-days.json (Sundays, the committee rest day 2026-02-16, the spring stocktake 2026-04-06) move due dates or extend the loan period? It is not read by any code today. | answer: Yes. The file is used for the list of holidays and must not be hard-coded. If a due date falls on a closed day, the loan is due on the next open day.
++- Q-4 [RESOLVED] What lifts the borrowing restriction? | answer: Returning the overdue tool lifts it. A member is blocked only while at least one of their loans is overdue and not returned. When the last overdue tool comes back, the block ends at once.
++- Q-5 [RESOLVED] Do HAND and POWER tools differ in the overdue rule or the restriction? | answer: No. Power tools are lent for 3 days and hand tools for 7 days. Each loan uses its own due date. The overdue rule, the slack and the block are the same for both.
++- Q-6 [RESOLVED] What does the overdue list contain, and in what order? | answer: The list shows loans, not members. A member with two overdue loans appears twice. Each row shows the member name, the tool name, the due date and the days overdue. Returned loans are not listed. The most overdue loan comes first. When nothing is overdue the list is empty. The list is read only.
+diff --git a/specs/overdue-loans/tasks.md b/specs/overdue-loans/tasks.md
+new file mode 100644
+index 0000000..2d973de
+--- /dev/null
++++ b/specs/overdue-loans/tasks.md
+@@ -0,0 +1,14 @@
++# Tasks: Overdue loans: block borrowing and list overdue loans
++
++- [ ] T1 (AC-1, AC-7, AC-8) `DeskCalendar` in `clock/`: load `closed-days.json` from the classpath, Sunday and listed days are closed. Implement `nextOpenDayOnOrAfter`, `openDaysAfter`, `deadlineFor` (19:00). Tests: `clock/DeskCalendarTest`.
++- [ ] T2 (AC-11, AC-1) Overdue rule in `LoanService`: a private `isOverdue(loan, now)` that uses `nextOpenDayOnOrAfter(dueOn)` and `deadlineFor`. Tests: `loan/OverdueLoanServiceTest` (boundary at 19:00:00 and 19:00:01, closed-day due date).
++- [ ] T3 (AC-8, AC-9) `overdueLoans()` computes `daysOverdue = openDaysAfter(dueDay, today)` from the Clock only. Tests: `loan/OverdueLoanServiceTest` (AC-8 rest-day roll, AC-9 fixed clock).
++- [ ] T4 (AC-7) `borrow` stores `dueOn = nextOpenDayOnOrAfter(today + loanDays)`. Tests: `loan/OverdueLoanServiceTest` (POWER due 3/5, HAND due 3/9 for member G).
++- [ ] T5 (AC-2, AC-4) `OverdueLoansException` (`loan/`, CONFLICT). `borrow` throws it when the member has any open overdue loan, before the limit check. Tests: `loan/OverdueLoanServiceTest` (AC-2 refusal with no new loan and one open loan left; AC-4 not yet overdue at 19:00:00 succeeds).
++- [ ] T6 (AC-3, AC-6) Lifting the restriction. Expected to need no new code, because overdue is computed from open loans. Tests: `loan/OverdueLoanServiceTest` (AC-3 return then borrow succeeds with due 3/10; AC-6 late-returned loan does not block).
++- [ ] T7 (AC-5) `overdueLoans()` sorted by due day then loan id, rows with member name, tool name, due day, days overdue. Returned loans excluded. Tests: `loan/OverdueLoanServiceTest` (L2 then L1, L3 and L4 absent).
++- [ ] T8 (AC-10, AC-2) `GET /loans/overdue` in `LoanController`, and the 409 mapping for `OverdueLoansException` from `POST /loans`. Tests: `loan/OverdueLoanApiTest` (`@ToollibWebTest`; JSON row fields; existing loan list and borrow fields unchanged; 409 body message).
++
++Notes:
++- Every AC id is in at least one task: AC-1 (T1, T2), AC-2 (T5, T8), AC-3 (T6), AC-4 (T5), AC-5 (T7), AC-6 (T6), AC-7 (T1, T4), AC-8 (T1, T3), AC-9 (T3), AC-10 (T8), AC-11 (T2).
++- Existing tests (`LoanServiceTest`, `LoanApiTest`, `SeedLoaderTest`) must stay green. Only T4 changes existing behaviour.
+diff --git a/src/main/java/org/lanternst/toollib/clock/DeskCalendar.java b/src/main/java/org/lanternst/toollib/clock/DeskCalendar.java
+new file mode 100644
+index 0000000..9dc69b6
+--- /dev/null
++++ b/src/main/java/org/lanternst/toollib/clock/DeskCalendar.java
+@@ -0,0 +1,85 @@
++package org.lanternst.toollib.clock;
++
++import java.io.IOException;
++import java.io.InputStream;
++import java.io.UncheckedIOException;
++import java.nio.charset.StandardCharsets;
++import java.time.DayOfWeek;
++import java.time.Duration;
++import java.time.LocalDate;
++import java.time.LocalDateTime;
++import java.time.LocalTime;
++import java.util.HashSet;
++import java.util.Set;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
++
++import org.springframework.stereotype.Component;
++
++/**
++ * Open days of the desk. Sundays and every date listed in {@code closed-days.json} are closed. The file is read
++ * from the classpath when this bean is built; the holidays are not written into the code.
++ */
++@Component
++public class DeskCalendar {
++
++    /** The desk closes at this time on every open day. */
++    public static final LocalTime DESK_CLOSES = LocalTime.of(17, 0);
++
++    /** Members may return tools this long after the desk closes. */
++    public static final Duration RETURN_SLACK = Duration.ofHours(2);
++
++    private static final Pattern CLOSED_DATE = Pattern.compile("\"date\"\\s*:\\s*\"(\\d{4}-\\d{2}-\\d{2})\"");
++
++    private final Set<LocalDate> closedDays;
++
++    public DeskCalendar() {
++        this.closedDays = loadClosedDays();
++    }
++
++    private static Set<LocalDate> loadClosedDays() {
++        try (InputStream in = DeskCalendar.class.getResourceAsStream("/closed-days.json")) {
++            if (in == null) {
++                throw new IllegalStateException("closed-days.json is missing from the classpath");
++            }
++            String text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
++            Set<LocalDate> days = new HashSet<>();
++            Matcher matcher = CLOSED_DATE.matcher(text);
++            while (matcher.find()) {
++                days.add(LocalDate.parse(matcher.group(1)));
++            }
++            return Set.copyOf(days);
++        } catch (IOException e) {
++            throw new UncheckedIOException(e);
++        }
++    }
++
++    public boolean isOpen(LocalDate day) {
++        return day.getDayOfWeek() != DayOfWeek.SUNDAY && !closedDays.contains(day);
++    }
++
++    /** The day itself if the desk is open, otherwise the next open day. */
++    public LocalDate nextOpenDayOnOrAfter(LocalDate day) {
++        LocalDate candidate = day;
++        while (!isOpen(candidate)) {
++            candidate = candidate.plusDays(1);
++        }
++        return candidate;
++    }
++
++    /** Number of open days d with {@code from < d <= to}. */
++    public long openDaysAfter(LocalDate from, LocalDate to) {
++        long count = 0;
++        for (LocalDate day = from.plusDays(1); !day.isAfter(to); day = day.plusDays(1)) {
++            if (isOpen(day)) {
++                count++;
++            }
++        }
++        return count;
++    }
++
++    /** The last moment a tool due on {@code dueDay} counts as on time: closing time plus the return slack. */
++    public LocalDateTime deadlineFor(LocalDate dueDay) {
++        return dueDay.atTime(DESK_CLOSES).plus(RETURN_SLACK);
++    }
++}
+diff --git a/src/main/java/org/lanternst/toollib/loan/LoanController.java b/src/main/java/org/lanternst/toollib/loan/LoanController.java
+index dcc334e..0f79e88 100644
+--- a/src/main/java/org/lanternst/toollib/loan/LoanController.java
++++ b/src/main/java/org/lanternst/toollib/loan/LoanController.java
+@@ -43,4 +43,9 @@ public class LoanController {
+     public List<Loan> list(@RequestParam(required = false) Long memberId) {
+         return service.list(memberId);
+     }
++
++    @GetMapping("/overdue")
++    public List<OverdueLoan> overdue() {
++        return service.overdueLoans();
++    }
+ }
+diff --git a/src/main/java/org/lanternst/toollib/loan/LoanService.java b/src/main/java/org/lanternst/toollib/loan/LoanService.java
+index aa064b2..49cedf4 100644
+--- a/src/main/java/org/lanternst/toollib/loan/LoanService.java
++++ b/src/main/java/org/lanternst/toollib/loan/LoanService.java
+@@ -3,11 +3,15 @@ package org.lanternst.toollib.loan;
+ import java.time.Clock;
+ import java.time.LocalDate;
+ import java.time.LocalDateTime;
++import java.util.Comparator;
+ import java.util.List;
+ 
++import org.lanternst.toollib.clock.DeskCalendar;
++import org.lanternst.toollib.member.Member;
+ import org.lanternst.toollib.member.MemberRepository;
+ import org.lanternst.toollib.tool.Tool;
+ import org.lanternst.toollib.tool.ToolRepository;
++import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.stereotype.Service;
+ 
+ @Service
+@@ -20,24 +24,41 @@ public class LoanService {
+     private final ToolRepository tools;
+     private final LoanRepository loans;
+     private final Clock clock;
++    private final DeskCalendar calendar;
+ 
+-    public LoanService(MemberRepository members, ToolRepository tools, LoanRepository loans, Clock clock) {
++    @Autowired
++    public LoanService(MemberRepository members, ToolRepository tools, LoanRepository loans, Clock clock,
++            DeskCalendar calendar) {
+         this.members = members;
+         this.tools = tools;
+         this.loans = loans;
+         this.clock = clock;
++        this.calendar = calendar;
++    }
++
++    public LoanService(MemberRepository members, ToolRepository tools, LoanRepository loans, Clock clock) {
++        this(members, tools, loans, clock, new DeskCalendar());
+     }
+ 
+-    /** Lends a tool to a member today. The due date is today plus the tool's loan days. */
++    /**
++     * Lends a tool to a member today. The due day is today plus the tool's loan days, moved to the next open day
++     * if that falls on a closed day. A member with an overdue open loan is refused.
++     */
+     public synchronized Loan borrow(long memberId, long toolId) {
+         members.findById(memberId).orElseThrow(() -> new NotFoundException("No member " + memberId));
+         Tool tool = tools.findById(toolId).orElseThrow(() -> new NotFoundException("No tool " + toolId));
++        LocalDateTime now = LocalDateTime.now(clock);
++        if (hasOverdueLoan(memberId, now)) {
++            throw new OverdueLoansException(
++                    "Member " + memberId + " has overdue loans and cannot borrow until they are returned");
++        }
+         if (loans.countOpenByMember(memberId) >= MAX_OPEN_LOANS) {
+             throw new LoanLimitExceededException(
+                     "Member " + memberId + " already has " + MAX_OPEN_LOANS + " open loans");
+         }
+-        LocalDate today = LocalDate.now(clock);
+-        Loan loan = new Loan(loans.nextId(), memberId, toolId, today, today.plusDays(tool.loanDays()), null, null);
++        LocalDate today = now.toLocalDate();
++        LocalDate due = calendar.nextOpenDayOnOrAfter(today.plusDays(tool.loanDays()));
++        Loan loan = new Loan(loans.nextId(), memberId, toolId, today, due, null, null);
+         loans.put(loan);
+         return loan;
+     }
+@@ -61,4 +82,38 @@ public class LoanService {
+         members.findById(memberId).orElseThrow(() -> new NotFoundException("No member " + memberId));
+         return loans.findByMember(memberId);
+     }
++
++    /**
++     * Every open loan that is overdue now, most overdue first (by due day, then loan id). Read only.
++     */
++    public List<OverdueLoan> overdueLoans() {
++        LocalDateTime now = LocalDateTime.now(clock);
++        LocalDate today = now.toLocalDate();
++        return loans.findAll().stream()
++                .filter(loan -> isOverdue(loan, now))
++                .map(loan -> {
++                    LocalDate dueDay = calendar.nextOpenDayOnOrAfter(loan.dueOn());
++                    Member member = members.findById(loan.memberId())
++                            .orElseThrow(() -> new NotFoundException("No member " + loan.memberId()));
++                    Tool tool = tools.findById(loan.toolId())
++                            .orElseThrow(() -> new NotFoundException("No tool " + loan.toolId()));
++                    return new OverdueLoan(loan.id(), loan.memberId(), member.name(), tool.name(), dueDay,
++                            calendar.openDaysAfter(dueDay, today));
++                })
++                .sorted(Comparator.comparing(OverdueLoan::dueOn).thenComparingLong(OverdueLoan::loanId))
++                .toList();
++    }
++
++    private boolean hasOverdueLoan(long memberId, LocalDateTime now) {
++        return loans.findByMember(memberId).stream().anyMatch(loan -> isOverdue(loan, now));
++    }
++
++    /** An open loan is overdue from one second after the deadline on its due day, which is 19:00 on that day. */
++    private boolean isOverdue(Loan loan, LocalDateTime now) {
++        if (!loan.open()) {
++            return false;
++        }
++        LocalDate dueDay = calendar.nextOpenDayOnOrAfter(loan.dueOn());
++        return now.isAfter(calendar.deadlineFor(dueDay));
++    }
+ }
+diff --git a/src/main/java/org/lanternst/toollib/loan/OverdueLoan.java b/src/main/java/org/lanternst/toollib/loan/OverdueLoan.java
+new file mode 100644
+index 0000000..6e356a8
+--- /dev/null
++++ b/src/main/java/org/lanternst/toollib/loan/OverdueLoan.java
+@@ -0,0 +1,13 @@
++package org.lanternst.toollib.loan;
++
++import java.time.LocalDate;
++
++/** One overdue open loan as shown on the desk's overdue list. {@code dueOn} is the open day the loan is due. */
++public record OverdueLoan(
++        long loanId,
++        long memberId,
++        String memberName,
++        String toolName,
++        LocalDate dueOn,
++        long daysOverdue) {
++}
+diff --git a/src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java b/src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java
+new file mode 100644
+index 0000000..77d12f6
+--- /dev/null
++++ b/src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java
+@@ -0,0 +1,12 @@
++package org.lanternst.toollib.loan;
++
++import org.springframework.http.HttpStatus;
++import org.springframework.web.bind.annotation.ResponseStatus;
++
++/** Refused borrow: the member has at least one open loan that is overdue. */
++@ResponseStatus(HttpStatus.CONFLICT)
++public class OverdueLoansException extends RuntimeException {
++    public OverdueLoansException(String message) {
++        super(message);
++    }
++}
+diff --git a/src/test/java/org/lanternst/toollib/clock/DeskCalendarTest.java b/src/test/java/org/lanternst/toollib/clock/DeskCalendarTest.java
+new file mode 100644
+index 0000000..b504968
+--- /dev/null
++++ b/src/test/java/org/lanternst/toollib/clock/DeskCalendarTest.java
+@@ -0,0 +1,62 @@
++package org.lanternst.toollib.clock;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++
++import java.time.LocalDate;
++import java.time.LocalDateTime;
++
++import org.junit.jupiter.api.Tag;
++import org.junit.jupiter.api.Test;
++
++class DeskCalendarTest {
++
++    private final DeskCalendar calendar = new DeskCalendar();
++
++    @Test
++    @Tag("AC-1")
++    void sundayRollsForwardToMonday() {
++        assertEquals(LocalDate.parse("2026-03-02"), calendar.nextOpenDayOnOrAfter(LocalDate.parse("2026-03-01")));
++    }
++
++    @Test
++    @Tag("AC-8")
++    void listedRestDayRollsForwardToNextOpenDay() {
++        assertEquals(LocalDate.parse("2026-02-17"), calendar.nextOpenDayOnOrAfter(LocalDate.parse("2026-02-16")));
++    }
++
++    @Test
++    @Tag("AC-11")
++    void deadlineIsSevenPmOnTheDueDay() {
++        assertEquals(LocalDateTime.parse("2026-03-02T19:00:00"),
++                calendar.deadlineFor(LocalDate.parse("2026-03-02")));
++    }
++
++    @Test
++    @Tag("AC-5")
++    void countsOnlyOpenDaysAfterTheDueDay() {
++        // Fri 2/27, Sat 2/28, Mon 3/2, Tue 3/3, Wed 3/4; Sunday 3/1 is closed.
++        assertEquals(5, calendar.openDaysAfter(LocalDate.parse("2026-02-26"), LocalDate.parse("2026-03-04")));
++        // Tue 3/3, Wed 3/4.
++        assertEquals(2, calendar.openDaysAfter(LocalDate.parse("2026-03-02"), LocalDate.parse("2026-03-04")));
++    }
++
++    @Test
++    @Tag("AC-7")
++    void fourOpenDaysLateIsFourWhateverTheCategory() {
++        // Due Wed 2/25; Thu 2/26, Fri 2/27, Sat 2/28, Mon 3/2 are the open days after it.
++        assertEquals(4, calendar.openDaysAfter(LocalDate.parse("2026-02-25"), LocalDate.parse("2026-03-02")));
++    }
++
++    @Test
++    @Tag("AC-8")
++    void oneOpenDayLateAfterRestDayRollIsOne() {
++        assertEquals(1, calendar.openDaysAfter(LocalDate.parse("2026-02-17"), LocalDate.parse("2026-02-18")));
++    }
++
++    @Test
++    @Tag("AC-9")
++    void twoOpenDaysLateAcrossASundayIsTwo() {
++        // Sat 2/28, Mon 3/2; Sunday 3/1 is closed.
++        assertEquals(2, calendar.openDaysAfter(LocalDate.parse("2026-02-27"), LocalDate.parse("2026-03-02")));
++    }
++}
+diff --git a/src/test/java/org/lanternst/toollib/loan/OverdueLoanApiTest.java b/src/test/java/org/lanternst/toollib/loan/OverdueLoanApiTest.java
+new file mode 100644
+index 0000000..01e518f
+--- /dev/null
++++ b/src/test/java/org/lanternst/toollib/loan/OverdueLoanApiTest.java
+@@ -0,0 +1,104 @@
++package org.lanternst.toollib.loan;
++
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++import java.time.LocalDate;
++
++import org.junit.jupiter.api.Tag;
++import org.junit.jupiter.api.Test;
++import org.lanternst.toollib.ApiFixtures;
++import org.lanternst.toollib.ToollibWebTest;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.http.MediaType;
++import org.springframework.test.web.servlet.MockMvc;
++
++/** Endpoint checks. The shared web context is frozen on 2026-03-02 10:00; overdue loans are inserted directly. */
++@ToollibWebTest
++class OverdueLoanApiTest {
++
++    @Autowired
++    private MockMvc mvc;
++
++    @Autowired
++    private LoanRepository loans;
++
++    private long overdueLoan(String memberName, String toolName) throws Exception {
++        long member = ApiFixtures.createMember(mvc, memberName);
++        long tool = ApiFixtures.createTool(mvc, toolName, "HAND");
++        long id = loans.nextId();
++        loans.put(new Loan(id, member, tool, LocalDate.parse("2026-02-20"), LocalDate.parse("2026-02-27"), null, null));
++        return id;
++    }
++
++    @Test
++    @Tag("AC-10")
++    void overdueListIsJsonWithRowFieldsAndTheLoanResponsesKeepTheirFields() throws Exception {
++        long id = overdueLoan("Row Member", "Row Tool");
++
++        mvc.perform(get("/loans/overdue"))
++                .andExpect(status().isOk())
++                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
++                .andExpect(jsonPath("$[?(@.loanId == " + id + ")].memberName").value("Row Member"))
++                .andExpect(jsonPath("$[?(@.loanId == " + id + ")].toolName").value("Row Tool"))
++                .andExpect(jsonPath("$[?(@.loanId == " + id + ")].dueOn").value("2026-02-27"))
++                .andExpect(jsonPath("$[?(@.loanId == " + id + ")].daysOverdue").value(2));
++
++        long member = ApiFixtures.createMember(mvc, "Field Member");
++        long tool = ApiFixtures.createTool(mvc, "Field Tool", "POWER");
++        long newLoan = ApiFixtures.borrow(mvc, member, tool);
++
++        mvc.perform(get("/loans").param("memberId", String.valueOf(member)))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$[0].id").value(newLoan))
++                .andExpect(jsonPath("$[0].memberId").value(member))
++                .andExpect(jsonPath("$[0].toolId").value(tool))
++                .andExpect(jsonPath("$[0].borrowedOn").value("2026-03-02"))
++                .andExpect(jsonPath("$[0].dueOn").value("2026-03-05"))
++                .andExpect(jsonPath("$[0].returnedOn").doesNotExist());
++    }
++
++    @Test
++    @Tag("AC-10")
++    void borrowAndReturnResponsesKeepTheirFields() throws Exception {
++        long member = ApiFixtures.createMember(mvc, "Response Member");
++        long tool = ApiFixtures.createTool(mvc, "Response Tool", "HAND");
++
++        mvc.perform(post("/loans").contentType(MediaType.APPLICATION_JSON)
++                        .content("{\"memberId\":" + member + ",\"toolId\":" + tool + "}"))
++                .andExpect(status().isCreated())
++                .andExpect(jsonPath("$.memberId").value(member))
++                .andExpect(jsonPath("$.toolId").value(tool))
++                .andExpect(jsonPath("$.borrowedOn").value("2026-03-02"))
++                .andExpect(jsonPath("$.dueOn").value("2026-03-09"))
++                .andExpect(jsonPath("$.returnedOn").doesNotExist());
++
++        long loanId = ApiFixtures.borrow(mvc, member, ApiFixtures.createTool(mvc, "Second Tool", "HAND"));
++
++        mvc.perform(post("/loans/" + loanId + "/return"))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.id").value(loanId))
++                .andExpect(jsonPath("$.returnedOn").value("2026-03-02"));
++    }
++
++    @Test
++    @Tag("AC-2")
++    void borrowRequestFromAMemberWithAnOverdueLoanIsRefusedWithConflict() throws Exception {
++        long member = ApiFixtures.createMember(mvc, "Refused Member");
++        long overdueTool = ApiFixtures.createTool(mvc, "Overdue Tool", "HAND");
++        long wanted = ApiFixtures.createTool(mvc, "Wanted Tool", "HAND");
++        loans.put(new Loan(loans.nextId(), member, overdueTool,
++                LocalDate.parse("2026-02-20"), LocalDate.parse("2026-02-27"), null, null));
++
++        mvc.perform(post("/loans").contentType(MediaType.APPLICATION_JSON)
++                        .content("{\"memberId\":" + member + ",\"toolId\":" + wanted + "}"))
++                .andExpect(status().isConflict());
++
++        mvc.perform(get("/loans").param("memberId", String.valueOf(member)))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.length()").value(1));
++    }
++}
+diff --git a/src/test/java/org/lanternst/toollib/loan/OverdueLoanServiceTest.java b/src/test/java/org/lanternst/toollib/loan/OverdueLoanServiceTest.java
+new file mode 100644
+index 0000000..aaae638
+--- /dev/null
++++ b/src/test/java/org/lanternst/toollib/loan/OverdueLoanServiceTest.java
+@@ -0,0 +1,265 @@
++package org.lanternst.toollib.loan;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertNotNull;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import java.time.Clock;
++import java.time.LocalDate;
++import java.time.LocalDateTime;
++import java.time.ZoneOffset;
++import java.util.List;
++
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Tag;
++import org.junit.jupiter.api.Test;
++import org.lanternst.toollib.clock.DeskCalendar;
++import org.lanternst.toollib.member.MemberRepository;
++import org.lanternst.toollib.tool.Tool;
++import org.lanternst.toollib.tool.ToolCategory;
++import org.lanternst.toollib.tool.ToolRepository;
++
++/**
++ * Overdue rule, borrowing restriction and overdue list. Each test builds a LoanService whose clock is fixed at the
++ * instant the criterion names; all services share the same repositories.
++ */
++class OverdueLoanServiceTest {
++
++    private MemberRepository members;
++    private ToolRepository tools;
++    private LoanRepository loans;
++
++    @BeforeEach
++    void setUp() {
++        members = new MemberRepository();
++        tools = new ToolRepository();
++        loans = new LoanRepository();
++    }
++
++    private LoanService at(String localDateTime) {
++        Clock clock = Clock.fixed(LocalDateTime.parse(localDateTime).toInstant(ZoneOffset.UTC), ZoneOffset.UTC);
++        return new LoanService(members, tools, loans, clock, new DeskCalendar());
++    }
++
++    private long member(String name) {
++        return members.create(name, LocalDate.parse("2026-01-05")).id();
++    }
++
++    private Tool tool(String name, ToolCategory category) {
++        return tools.create(name, category);
++    }
++
++    /** Inserts an open or returned loan with fixed dates, as if it had been borrowed earlier. */
++    private long loan(long memberId, long toolId, String borrowedOn, String dueOn, String returnedAt) {
++        long id = loans.nextId();
++        LocalDateTime at = returnedAt == null ? null : LocalDateTime.parse(returnedAt);
++        LocalDate returned = at == null ? null : at.toLocalDate();
++        loans.put(new Loan(id, memberId, toolId, LocalDate.parse(borrowedOn), LocalDate.parse(dueOn), returned, at));
++        return id;
++    }
++
++    @Test
++    @Tag("AC-11")
++    void loanIsNotOverdueAtSevenPmButIsFromOneSecondLater() {
++        long a = member("Member A");
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        long loanId = loan(a, hand, "2026-02-23", "2026-03-02", null);
++
++        assertTrue(at("2026-03-02T19:00:00").overdueLoans().isEmpty());
++
++        List<OverdueLoan> rows = at("2026-03-02T19:00:01").overdueLoans();
++        assertEquals(1, rows.size());
++        assertEquals(loanId, rows.get(0).loanId());
++        assertEquals(LocalDate.parse("2026-03-02"), rows.get(0).dueOn());
++        assertEquals(0, rows.get(0).daysOverdue());
++    }
++
++    @Test
++    @Tag("AC-1")
++    void loanDueOnAClosedSundayIsDueOnTheNextOpenDay() {
++        long a = member("Member A");
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        long loanId = loan(a, hand, "2026-02-22", "2026-03-01", null);
++
++        assertTrue(at("2026-03-02T19:00:00").overdueLoans().isEmpty());
++
++        List<OverdueLoan> rows = at("2026-03-02T19:00:01").overdueLoans();
++        assertEquals(1, rows.size());
++        assertEquals(loanId, rows.get(0).loanId());
++        assertEquals(LocalDate.parse("2026-03-02"), rows.get(0).dueOn());
++        assertEquals(0, rows.get(0).daysOverdue());
++    }
++
++    @Test
++    @Tag("AC-2")
++    void memberWithAnOverdueLoanIsRefusedAndKeepsOneOpenLoan() {
++        long a = member("Member A");
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        long wanted = tool("Ladder", ToolCategory.HAND).id();
++        loan(a, hand, "2026-02-23", "2026-03-02", null);
++
++        LoanService service = at("2026-03-03T10:00:00");
++        OverdueLoansException refused = assertThrows(OverdueLoansException.class,
++                () -> service.borrow(a, wanted));
++
++        assertTrue(refused.getMessage().contains("overdue loans"));
++        assertEquals(1, loans.countOpenByMember(a));
++        assertEquals(1, loans.findByMember(a).size());
++    }
++
++    @Test
++    @Tag("AC-4")
++    void loanStillOnTimeAtSevenPmDoesNotBlockBorrowing() {
++        long b = member("Member B");
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        long wanted = tool("Ladder", ToolCategory.HAND).id();
++        loan(b, hand, "2026-02-23", "2026-03-02", null);
++
++        Loan borrowed = at("2026-03-02T19:00:00").borrow(b, wanted);
++
++        assertNotNull(borrowed);
++        assertEquals(2, loans.countOpenByMember(b));
++    }
++
++    @Test
++    @Tag("AC-3")
++    void returningTheOverdueLoanLiftsTheRestrictionAtOnce() {
++        long a = member("Member A");
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        long wanted = tool("Ladder", ToolCategory.HAND).id();
++        long overdueId = loan(a, hand, "2026-02-23", "2026-03-02", null);
++
++        LoanService refusedAt = at("2026-03-03T10:00:00");
++        assertThrows(OverdueLoansException.class, () -> refusedAt.borrow(a, wanted));
++
++        LoanService sameDay = at("2026-03-03T10:00:00");
++        sameDay.giveBack(overdueId);
++        Loan borrowed = sameDay.borrow(a, wanted);
++
++        assertEquals(LocalDate.parse("2026-03-10"), borrowed.dueOn());
++        assertTrue(sameDay.overdueLoans().isEmpty());
++    }
++
++    @Test
++    @Tag("AC-5")
++    void overdueListHoldsOpenOverdueLoansMostOverdueFirstWithRowFields() {
++        long a = member("Member A");
++        long b = member("Member B");
++        long c = member("Member C");
++        long d = member("Member D");
++        Tool hand = tool("Saw", ToolCategory.HAND);
++        Tool power = tool("Drill", ToolCategory.POWER);
++
++        long l1 = loan(a, hand.id(), "2026-02-23", "2026-03-02", null);
++        long l2 = loan(b, power.id(), "2026-02-23", "2026-02-26", null);
++        loan(c, hand.id(), "2026-02-25", "2026-03-04", null);
++        loan(d, hand.id(), "2026-02-13", "2026-02-20", "2026-02-25T12:00:00");
++
++        List<OverdueLoan> rows = at("2026-03-04T10:00:00").overdueLoans();
++
++        assertEquals(2, rows.size());
++        assertEquals(l2, rows.get(0).loanId());
++        assertEquals("Member B", rows.get(0).memberName());
++        assertEquals("Drill", rows.get(0).toolName());
++        assertEquals(LocalDate.parse("2026-02-26"), rows.get(0).dueOn());
++        assertEquals(5, rows.get(0).daysOverdue());
++        assertEquals(l1, rows.get(1).loanId());
++        assertEquals("Member A", rows.get(1).memberName());
++        assertEquals("Saw", rows.get(1).toolName());
++        assertEquals(LocalDate.parse("2026-03-02"), rows.get(1).dueOn());
++        assertEquals(2, rows.get(1).daysOverdue());
++    }
++
++    @Test
++    @Tag("AC-6")
++    void memberWhoReturnedLateCanBorrowAgain() {
++        long d = member("Member D");
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        long wanted = tool("Ladder", ToolCategory.HAND).id();
++        loan(d, hand, "2026-02-13", "2026-02-20", "2026-02-25T12:00:00");
++
++        LoanService service = at("2026-03-02T10:00:00");
++        Loan borrowed = service.borrow(d, wanted);
++
++        assertNotNull(borrowed);
++        assertEquals(LocalDate.parse("2026-03-09"), borrowed.dueOn());
++        assertTrue(service.overdueLoans().isEmpty());
++    }
++
++    @Test
++    @Tag("AC-7")
++    void powerAndHandLoansFourOpenDaysLateShowTheSameDaysOverdueAndBothBlock() {
++        long e = member("Member E");
++        long f = member("Member F");
++        long g = member("Member G");
++        long power = tool("Drill", ToolCategory.POWER).id();
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        long wanted = tool("Ladder", ToolCategory.HAND).id();
++        loan(e, power, "2026-02-22", "2026-02-25", null);
++        loan(f, hand, "2026-02-18", "2026-02-25", null);
++
++        LoanService service = at("2026-03-02T10:00:00");
++        List<OverdueLoan> rows = service.overdueLoans();
++        assertEquals(2, rows.size());
++        assertEquals(4, rows.get(0).daysOverdue());
++        assertEquals(4, rows.get(1).daysOverdue());
++
++        assertThrows(OverdueLoansException.class, () -> service.borrow(e, wanted));
++        assertThrows(OverdueLoansException.class, () -> service.borrow(f, wanted));
++
++        Loan newPower = service.borrow(g, power);
++        Loan newHand = service.borrow(g, wanted);
++        assertEquals(LocalDate.parse("2026-03-05"), newPower.dueOn());
++        assertEquals(LocalDate.parse("2026-03-09"), newHand.dueOn());
++    }
++
++    @Test
++    @Tag("AC-8")
++    void dueDateOnAClosedRestDayIsMovedAndCountedFromTheNextOpenDay() {
++        long a = member("Member A");
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        long loanId = loan(a, hand, "2026-02-09", "2026-02-16", null);
++
++        List<OverdueLoan> rows = at("2026-02-18T10:00:00").overdueLoans();
++
++        assertEquals(1, rows.size());
++        assertEquals(loanId, rows.get(0).loanId());
++        assertEquals(LocalDate.parse("2026-02-17"), rows.get(0).dueOn());
++        assertEquals(1, rows.get(0).daysOverdue());
++    }
++
++    @Test
++    @Tag("AC-9")
++    void resultFollowsTheFixedClockNotTheSystemDate() {
++        // The system date cannot be changed inside a test. This checks that the result comes from the fixed clock.
++        long a = member("Member A");
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        loan(a, hand, "2026-02-20", "2026-02-27", null);
++
++        List<OverdueLoan> rows = at("2026-03-02T10:00:00").overdueLoans();
++
++        assertEquals(1, rows.size());
++        assertEquals(2, rows.get(0).daysOverdue());
++        assertFalse(rows.isEmpty());
++    }
++
++    @Test
++    @Tag("AC-5")
++    void memberWithTwoOverdueLoansAppearsTwiceOnTheList() {
++        long a = member("Member A");
++        long hand = tool("Saw", ToolCategory.HAND).id();
++        long power = tool("Drill", ToolCategory.POWER).id();
++        long first = loan(a, power, "2026-02-20", "2026-02-25", null);
++        long second = loan(a, hand, "2026-02-23", "2026-03-02", null);
++
++        List<OverdueLoan> rows = at("2026-03-04T10:00:00").overdueLoans();
++
++        assertEquals(2, rows.size());
++        assertEquals(first, rows.get(0).loanId());
++        assertEquals(second, rows.get(1).loanId());
++        assertEquals(a, rows.get(0).memberId());
++        assertEquals(a, rows.get(1).memberId());
++    }
++}

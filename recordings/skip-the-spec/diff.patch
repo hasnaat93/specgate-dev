@@ -1,0 +1,51 @@
+diff --git a/specs/overdue-borrow-block/acceptance.md b/specs/overdue-borrow-block/acceptance.md
+new file mode 100644
+index 0000000..a93eedb
+--- /dev/null
++++ b/specs/overdue-borrow-block/acceptance.md
+@@ -0,0 +1,21 @@
++# Acceptance: Block borrowing while a member has overdue tools
++
++## AC-1 (covers R-1)
++- Given a member with an open loan whose due date is yesterday
++- When that member borrows any tool today
++- Then the borrow is refused and the member gets no new loan
++
++## AC-2 (covers R-2)
++- Given a member with one overdue open loan and fewer than MAX_OPEN_LOANS open loans
++- When the member tries to borrow a tool
++- Then no new loan is stored and the count of open loans is unchanged
++
++## AC-3 (covers R-3)
++- Given a member whose open loans are all due today or later
++- When the member borrows a tool
++- Then the borrow succeeds with the due date today plus the tool's loan days
++
++## AC-4 (covers R-4)
++- Given a member with an overdue open loan
++- When the member borrows through the endpoint
++- Then the response status is 409 and the body message names the overdue loan condition
+diff --git a/specs/overdue-borrow-block/spec.md b/specs/overdue-borrow-block/spec.md
+new file mode 100644
+index 0000000..a85e6d4
+--- /dev/null
++++ b/specs/overdue-borrow-block/spec.md
+@@ -0,0 +1,18 @@
++# Spec: Block borrowing while a member has overdue tools
++Ticket: T-4
++
++## Requirements
++- R-1 [functional] A member who holds at least one open loan whose due date is before today cannot borrow any tool.
++- R-2 [functional] When the borrow is refused for overdue loans, no loan is created and the open loan count is unchanged.
++- R-3 [functional] A member with no overdue open loans can still borrow as before (the existing limit of MAX_OPEN_LOANS still applies).
++- R-4 [interface] A refused borrow reports a distinct error that the web layer maps to HTTP 409 with a message naming the overdue condition.
++
++## Assumptions
++- A-1 "Overdue" means an open loan (returnedOn is null) whose dueOn is strictly before today's date from the injected Clock. A loan due today is not overdue.
++- A-2 The check is made against LocalDate.now(clock) only; no grace period is applied.
++- A-3 The overdue check runs before the open-loan limit check in LoanService.borrow.
++
++## Questions
++- Q-1 [OPEN] Should a grace period (for example 1 day after dueOn) apply before a loan counts as overdue? | proposed: no grace period (A-2).
++- Q-2 [OPEN] Should the block also apply when the member is returning a tool late, or only to new borrows? | proposed: new borrows only; giveBack is unchanged.
++- Q-3 [OPEN] Which HTTP status and error body should the refusal use? | proposed: 409 Conflict with a new OverdueLoanException (R-4).

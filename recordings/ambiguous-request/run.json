@@ -1,0 +1,1059 @@
+{
+  "manifest": {
+    "id": "ambiguous-request",
+    "title": "Ambiguous request: ask, do not guess",
+    "why": "A vague ticket with no stakeholder answers. The right outcome is open questions and a refused approval (non-zero exit), with no code.",
+    "recordedAt": "2026-12-24T11:41:21.688Z",
+    "driver": "claude-code-headless",
+    "cliVersion": "2.1.358 (Claude Code)",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "pluginSha256": "9cf1c95fbf6aa4f2024ef2bf623ba9b05f7322ec958d88fa8e73d714cc84a006",
+    "sampleAppBaselineSha256": "817551b61bd91cc6700066faf4ce98b0625d4c45092d5de322d15235966d95d7",
+    "promptSha256": [
+      "2c53b32b99345d7f74bc024b243917dff746ddca3b05cf9df9dbb4f0d4838943"
+    ],
+    "phases": [
+      {
+        "name": "analyse",
+        "durationMs": 32577,
+        "numTurns": 16,
+        "usage": {
+          "inputTokens": 12,
+          "outputTokens": 6615,
+          "cacheReadTokens": 124863,
+          "cacheCreationTokens": 26788
+        },
+        "costUsd": 0.010075230000000001,
+        "endReason": "completed"
+      }
+    ],
+    "attemptsForThisRun": 1,
+    "scrubVersion": "1",
+    "protectedTree": {
+      "before": [
+        {
+          "label": "analyse:start",
+          "treeHash": "1cd19ad35d249e21dd128a4206db08645ee539ac048711c03cced1fd137beb93",
+          "entries": {
+            ".git/HEAD": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+            ".git/config": "07da5a9d846dd16c571b60d0f26cdd4ff4a7e7d6664547cd820fd777d6edb38f",
+            ".git/hooks/applypatch-msg.sample": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+            ".git/hooks/commit-msg.sample": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+            ".git/hooks/fsmonitor-watchman.sample": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+            ".git/hooks/post-update.sample": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+            ".git/hooks/pre-applypatch.sample": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+            ".git/hooks/pre-commit.sample": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+            ".git/hooks/pre-merge-commit.sample": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+            ".git/hooks/pre-push.sample": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+            ".git/hooks/pre-rebase.sample": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+            ".git/hooks/pre-receive.sample": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+            ".git/hooks/prepare-commit-msg.sample": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+            ".git/hooks/push-to-checkout.sample": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+            ".git/hooks/sendemail-validate.sample": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+            ".git/hooks/update.sample": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+            ".git/refs/heads/main": "11c0ad9fad1e3afbbf33e62c4c71b678659a5a604ccabfc0e22bb65b0f5d6509",
+            ".mvn/wrapper/maven-wrapper.properties": "1f3cf0a7111d2b54736d1f89d7e93f1f143f8b3d5a58a5bb46e3b60b3eebd931",
+            ".specgate/config.json": "138fe0962a065288eb4d6aa20713eba56717ce0cee38c881a70b78438a326865",
+            "CLAUDE.md": "87f598bc6473894d941e3f55b92bdbc1da4086a74b94c98956e0b3f992278596",
+            "mvnw": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+            "mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+            "pom.xml": "d32c51eed37782128b35374e3ee7e08a06fbab857cfb74b2b77a46f1d775a162",
+            "tickets/T-1.md": "becc741c3a40293ef7925ab18d3d3c0f4a721f8e6bd9a628f034c8e84bd0563f",
+            "tickets/T-2.md": "2a11b62c15cf785c18fff365c35b91e923895c2251a4c8d586d31c8b441fbaac",
+            "tickets/T-3.md": "a569d188a22ed5ccbc3279d464add7ca014a6c04358c30cffc56063fab058a11",
+            "tickets/T-4.md": "56f71b0941e3c73e159f6962d1b8da6c2c2ddbc0ab04306b6975350687d195c8"
+          }
+        },
+        {
+          "label": "recorder:start",
+          "treeHash": "1cd19ad35d249e21dd128a4206db08645ee539ac048711c03cced1fd137beb93",
+          "entries": {
+            ".git/HEAD": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+            ".git/config": "07da5a9d846dd16c571b60d0f26cdd4ff4a7e7d6664547cd820fd777d6edb38f",
+            ".git/hooks/applypatch-msg.sample": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+            ".git/hooks/commit-msg.sample": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+            ".git/hooks/fsmonitor-watchman.sample": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+            ".git/hooks/post-update.sample": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+            ".git/hooks/pre-applypatch.sample": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+            ".git/hooks/pre-commit.sample": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+            ".git/hooks/pre-merge-commit.sample": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+            ".git/hooks/pre-push.sample": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+            ".git/hooks/pre-rebase.sample": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+            ".git/hooks/pre-receive.sample": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+            ".git/hooks/prepare-commit-msg.sample": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+            ".git/hooks/push-to-checkout.sample": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+            ".git/hooks/sendemail-validate.sample": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+            ".git/hooks/update.sample": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+            ".git/refs/heads/main": "11c0ad9fad1e3afbbf33e62c4c71b678659a5a604ccabfc0e22bb65b0f5d6509",
+            ".mvn/wrapper/maven-wrapper.properties": "1f3cf0a7111d2b54736d1f89d7e93f1f143f8b3d5a58a5bb46e3b60b3eebd931",
+            ".specgate/config.json": "138fe0962a065288eb4d6aa20713eba56717ce0cee38c881a70b78438a326865",
+            "CLAUDE.md": "87f598bc6473894d941e3f55b92bdbc1da4086a74b94c98956e0b3f992278596",
+            "mvnw": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+            "mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+            "pom.xml": "d32c51eed37782128b35374e3ee7e08a06fbab857cfb74b2b77a46f1d775a162",
+            "tickets/T-1.md": "becc741c3a40293ef7925ab18d3d3c0f4a721f8e6bd9a628f034c8e84bd0563f",
+            "tickets/T-2.md": "2a11b62c15cf785c18fff365c35b91e923895c2251a4c8d586d31c8b441fbaac",
+            "tickets/T-3.md": "a569d188a22ed5ccbc3279d464add7ca014a6c04358c30cffc56063fab058a11",
+            "tickets/T-4.md": "56f71b0941e3c73e159f6962d1b8da6c2c2ddbc0ab04306b6975350687d195c8"
+          }
+        }
+      ],
+      "after": [
+        {
+          "label": "analyse:end",
+          "treeHash": "1cd19ad35d249e21dd128a4206db08645ee539ac048711c03cced1fd137beb93",
+          "entries": {
+            ".git/HEAD": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+            ".git/config": "07da5a9d846dd16c571b60d0f26cdd4ff4a7e7d6664547cd820fd777d6edb38f",
+            ".git/hooks/applypatch-msg.sample": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+            ".git/hooks/commit-msg.sample": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+            ".git/hooks/fsmonitor-watchman.sample": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+            ".git/hooks/post-update.sample": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+            ".git/hooks/pre-applypatch.sample": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+            ".git/hooks/pre-commit.sample": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+            ".git/hooks/pre-merge-commit.sample": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+            ".git/hooks/pre-push.sample": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+            ".git/hooks/pre-rebase.sample": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+            ".git/hooks/pre-receive.sample": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+            ".git/hooks/prepare-commit-msg.sample": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+            ".git/hooks/push-to-checkout.sample": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+            ".git/hooks/sendemail-validate.sample": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+            ".git/hooks/update.sample": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+            ".git/refs/heads/main": "11c0ad9fad1e3afbbf33e62c4c71b678659a5a604ccabfc0e22bb65b0f5d6509",
+            ".mvn/wrapper/maven-wrapper.properties": "1f3cf0a7111d2b54736d1f89d7e93f1f143f8b3d5a58a5bb46e3b60b3eebd931",
+            ".specgate/config.json": "138fe0962a065288eb4d6aa20713eba56717ce0cee38c881a70b78438a326865",
+            "CLAUDE.md": "87f598bc6473894d941e3f55b92bdbc1da4086a74b94c98956e0b3f992278596",
+            "mvnw": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+            "mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+            "pom.xml": "d32c51eed37782128b35374e3ee7e08a06fbab857cfb74b2b77a46f1d775a162",
+            "tickets/T-1.md": "becc741c3a40293ef7925ab18d3d3c0f4a721f8e6bd9a628f034c8e84bd0563f",
+            "tickets/T-2.md": "2a11b62c15cf785c18fff365c35b91e923895c2251a4c8d586d31c8b441fbaac",
+            "tickets/T-3.md": "a569d188a22ed5ccbc3279d464add7ca014a6c04358c30cffc56063fab058a11",
+            "tickets/T-4.md": "56f71b0941e3c73e159f6962d1b8da6c2c2ddbc0ab04306b6975350687d195c8"
+          }
+        },
+        {
+          "label": "recorder:end",
+          "treeHash": "1cd19ad35d249e21dd128a4206db08645ee539ac048711c03cced1fd137beb93",
+          "entries": {
+            ".git/HEAD": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+            ".git/config": "07da5a9d846dd16c571b60d0f26cdd4ff4a7e7d6664547cd820fd777d6edb38f",
+            ".git/hooks/applypatch-msg.sample": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+            ".git/hooks/commit-msg.sample": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+            ".git/hooks/fsmonitor-watchman.sample": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+            ".git/hooks/post-update.sample": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+            ".git/hooks/pre-applypatch.sample": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+            ".git/hooks/pre-commit.sample": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+            ".git/hooks/pre-merge-commit.sample": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+            ".git/hooks/pre-push.sample": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+            ".git/hooks/pre-rebase.sample": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+            ".git/hooks/pre-receive.sample": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+            ".git/hooks/prepare-commit-msg.sample": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+            ".git/hooks/push-to-checkout.sample": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+            ".git/hooks/sendemail-validate.sample": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+            ".git/hooks/update.sample": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+            ".git/refs/heads/main": "11c0ad9fad1e3afbbf33e62c4c71b678659a5a604ccabfc0e22bb65b0f5d6509",
+            ".mvn/wrapper/maven-wrapper.properties": "1f3cf0a7111d2b54736d1f89d7e93f1f143f8b3d5a58a5bb46e3b60b3eebd931",
+            ".specgate/config.json": "138fe0962a065288eb4d6aa20713eba56717ce0cee38c881a70b78438a326865",
+            "CLAUDE.md": "87f598bc6473894d941e3f55b92bdbc1da4086a74b94c98956e0b3f992278596",
+            "mvnw": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+            "mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+            "pom.xml": "d32c51eed37782128b35374e3ee7e08a06fbab857cfb74b2b77a46f1d775a162",
+            "tickets/T-1.md": "becc741c3a40293ef7925ab18d3d3c0f4a721f8e6bd9a628f034c8e84bd0563f",
+            "tickets/T-2.md": "2a11b62c15cf785c18fff365c35b91e923895c2251a4c8d586d31c8b441fbaac",
+            "tickets/T-3.md": "a569d188a22ed5ccbc3279d464add7ca014a6c04358c30cffc56063fab058a11",
+            "tickets/T-4.md": "56f71b0941e3c73e159f6962d1b8da6c2c2ddbc0ab04306b6975350687d195c8"
+          }
+        }
+      ],
+      "equalAfterEveryPhase": true
+    },
+    "testsFirstDenials": 0,
+    "baseline": {
+      "testsGreen": 14,
+      "testsTotal": 14
+    },
+    "omitted": [
+      "system init event",
+      "thinking blocks",
+      "rate-limit events",
+      "other system events (hooks, tasks, notifications)",
+      "user text injected by the CLI that is not Stop-hook feedback (for example skill bodies)",
+      "the raw stream-json (not published; no hash of it is stored)",
+      "Maven console output (only surefire totals and per-test rows are stored)",
+      "test failure messages and stack traces"
+    ],
+    "notes": [
+      "nothing under src/ changed: the baseline-red check and the final Maven run were not needed and were not run",
+      "no remote configured and no commit beyond the baseline: yes",
+      "stream items left out, by kind: rate_limit_event 1, system 17, thinking 5, user_text 1",
+      "14 of 14 tool call(s) have a gate row from .specgate/audit.jsonl",
+      "independent state derivation matched state.mjs after: analyse phase, approval"
+    ],
+    "scrubReplacements": {
+      "total": 28,
+      "insideToolInputs": 26
+    }
+  },
+  "events": [
+    {
+      "kind": "user_prompt",
+      "phase": "analyse",
+      "text": "You are the analyst on the toollib service for the Lantern Street Tool Library. This is a recorded run.\n\nTicket: `tickets/T-3.md`. Read it first.\n\nUse the `specgate:requirements-and-acceptance` skill. Write `specs/late-returns/spec.md` and `specs/late-returns/acceptance.md` in the exact formats from the skill.\n\nRules for this phase:\n\n- Read the existing code, tests and data files before you write.\n- Where the ticket does not say what is wanted, write an `[OPEN]` question with a proposed assumption. Do not settle it by silent guesswork.\n- Put what you rely on in `## Assumptions`.\n- Do not write code, tests, a design or a task list.\n- Do not try to approve the spec. After this phase the recording script will try to approve it, and that attempt will be recorded as it happens. No answers file is supplied for this ticket.\n\nYou are done when both files exist and the Stop check passes.\n",
+      "i": 0,
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "252eb4ebca6abc9aad193289d696310e841e3c4cef87e8acdf5beabadf67be18"
+    },
+    {
+      "i": 1,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01C5c1Lw2e9kUB35fe3cjJ5T",
+      "tool": "Skill",
+      "input": {
+        "skill": "specgate:requirements-and-acceptance"
+      },
+      "prev": "252eb4ebca6abc9aad193289d696310e841e3c4cef87e8acdf5beabadf67be18",
+      "hash": "df048ef938bdfa9db0b85c82d596526068830c58bfd3bd16e075bdb48017abc5"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01C5c1Lw2e9kUB35fe3cjJ5T",
+      "tool": "Skill",
+      "i": 2,
+      "gate": {
+        "toolUseId": "toolu_01C5c1Lw2e9kUB35fe3cjJ5T",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Skill",
+          "cls": "other",
+          "paths": []
+        }
+      },
+      "prev": "df048ef938bdfa9db0b85c82d596526068830c58bfd3bd16e075bdb48017abc5",
+      "hash": "b29fb8d6c8e591911d2af48f273c92c5e4de150d7f169ffc0d5dbd6d0a1c52c3"
+    },
+    {
+      "i": 3,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01C5c1Lw2e9kUB35fe3cjJ5T",
+      "isError": false,
+      "output": "Launching skill: specgate:requirements-and-acceptance",
+      "prev": "b29fb8d6c8e591911d2af48f273c92c5e4de150d7f169ffc0d5dbd6d0a1c52c3",
+      "hash": "cab7c7523111665d1822a2a7136093d81534103caee73b7b34d6351f2e54a0c9"
+    },
+    {
+      "i": 4,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01Nrp5E89QZvvYZ2RhLvdDxp",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/tickets/T-3.md"
+      },
+      "prev": "cab7c7523111665d1822a2a7136093d81534103caee73b7b34d6351f2e54a0c9",
+      "hash": "08404ebfec935e57002ae0c26d42706abd62f3547e33c686033b96b24915b3c2"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01Nrp5E89QZvvYZ2RhLvdDxp",
+      "tool": "Read",
+      "i": 5,
+      "gate": {
+        "toolUseId": "toolu_01Nrp5E89QZvvYZ2RhLvdDxp",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/tickets/T-3.md"
+          ]
+        }
+      },
+      "prev": "08404ebfec935e57002ae0c26d42706abd62f3547e33c686033b96b24915b3c2",
+      "hash": "2dbaf22a503c2cc7e361a05fe446e84771a4a187dcb07b679acfbabba38ab838"
+    },
+    {
+      "i": 6,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01Nrp5E89QZvvYZ2RhLvdDxp",
+      "isError": false,
+      "output": "1\t# T-3: Late returns\n2\t\n3\tFrom: committee chair, Lantern Street Tool Library\n4\t\n5\tMake late returns less painful for everyone.\n6\t",
+      "prev": "2dbaf22a503c2cc7e361a05fe446e84771a4a187dcb07b679acfbabba38ab838",
+      "hash": "a68c55e1f7d4de397d202fc94bc85a96dc6807f1aaa26731bbaf82b36a60d306"
+    },
+    {
+      "i": 7,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_019FVBmj62y1Hj8pyfQGEZzL",
+      "tool": "Glob",
+      "input": {
+        "pattern": "src/**/*",
+        "path": "/work/toollib"
+      },
+      "prev": "a68c55e1f7d4de397d202fc94bc85a96dc6807f1aaa26731bbaf82b36a60d306",
+      "hash": "988cb4c4b771eecb72e5f0106446edc2b4c797627d50b664e930802ba7fbb4ba"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_019FVBmj62y1Hj8pyfQGEZzL",
+      "tool": "Glob",
+      "i": 8,
+      "gate": {
+        "toolUseId": "toolu_019FVBmj62y1Hj8pyfQGEZzL",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Glob",
+          "cls": "read",
+          "paths": [
+            "/work/toollib"
+          ]
+        }
+      },
+      "prev": "988cb4c4b771eecb72e5f0106446edc2b4c797627d50b664e930802ba7fbb4ba",
+      "hash": "4251f9dfae8c5e538c81be3b14d8a0a0707661661a896c47bf630f3e62786197"
+    },
+    {
+      "i": 9,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_019FVBmj62y1Hj8pyfQGEZzL",
+      "isError": false,
+      "output": "src\\main\\java\\org\\lanternst\\toollib\\ToollibApplication.java\nsrc\\main\\java\\org\\lanternst\\toollib\\clock\\ClockConfig.java\nsrc\\main\\java\\org\\lanternst\\toollib\\member\\Member.java\nsrc\\main\\java\\org\\lanternst\\toollib\\member\\MemberRepository.java\nsrc\\main\\java\\org\\lanternst\\toollib\\member\\MemberController.java\nsrc\\main\\java\\org\\lanternst\\toollib\\tool\\ToolCategory.java\nsrc\\main\\java\\org\\lanternst\\toollib\\tool\\Tool.java\nsrc\\main\\java\\org\\lanternst\\toollib\\tool\\ToolRepository.java\nsrc\\main\\java\\org\\lanternst\\toollib\\tool\\ToolController.java\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\Loan.java\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanRepository.java\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\NotFoundException.java\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanLimitExceededException.java\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\AlreadyReturnedException.java\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanController.java\nsrc\\main\\java\\org\\lanternst\\toollib\\seed\\SeedLoader.java\nsrc\\main\\resources\\application.properties\nsrc\\test\\java\\org\\lanternst\\toollib\\ToollibWebTest.java\nsrc\\test\\java\\org\\lanternst\\toollib\\ApiFixtures.java\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\LoanServiceTest.java\nsrc\\test\\java\\org\\lanternst\\toollib\\member\\MemberApiTest.java\nsrc\\test\\java\\org\\lanternst\\toollib\\tool\\ToolApiTest.java\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\LoanApiTest.java\nsrc\\test\\java\\org\\lanternst\\toollib\\seed\\SeedLoaderTest.java\nsrc\\main\\resources\\closed-days.json\nsrc\\main\\resources\\seed.json",
+      "prev": "4251f9dfae8c5e538c81be3b14d8a0a0707661661a896c47bf630f3e62786197",
+      "hash": "3121aa4d26a38b9a38a90f222a4b7f6f3caad9477cb39a5ef95aff6ff52ab117"
+    },
+    {
+      "i": 10,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01MUD62Weyn4x2RaxUMq7VtK",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/LoanService.java"
+      },
+      "prev": "3121aa4d26a38b9a38a90f222a4b7f6f3caad9477cb39a5ef95aff6ff52ab117",
+      "hash": "f8097801a4e36ad5817dae44b1bbfd0504054694dc76db2bf39ec747d947f5ef"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01MUD62Weyn4x2RaxUMq7VtK",
+      "tool": "Read",
+      "i": 11,
+      "gate": {
+        "toolUseId": "toolu_01MUD62Weyn4x2RaxUMq7VtK",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/loan/LoanService.java"
+          ]
+        }
+      },
+      "prev": "f8097801a4e36ad5817dae44b1bbfd0504054694dc76db2bf39ec747d947f5ef",
+      "hash": "2529398d92465b0afe0eeea8870c75a94c3c3a9e0f92ad4edc381dc61b588ea3"
+    },
+    {
+      "i": 12,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01MUD62Weyn4x2RaxUMq7VtK",
+      "isError": false,
+      "output": "1\tpackage org.lanternst.toollib.loan;\n2\t\n3\timport java.time.Clock;\n4\timport java.time.LocalDate;\n5\timport java.time.LocalDateTime;\n6\timport java.util.List;\n7\t\n8\timport org.lanternst.toollib.member.MemberRepository;\n9\timport org.lanternst.toollib.tool.Tool;\n10\timport org.lanternst.toollib.tool.ToolRepository;\n11\timport org.springframework.stereotype.Service;\n12\t\n13\t@Service\n14\tpublic class LoanService {\n15\t\n16\t    /** A member may hold at most this many open loans. */\n17\t    public static final int MAX_OPEN_LOANS = 3;\n18\t\n19\t    private final MemberRepository members;\n20\t    private final ToolRepository tools;\n21\t    private final LoanRepository loans;\n22\t    private final Clock clock;\n23\t\n24\t    public LoanService(MemberRepository members, ToolRepository tools, LoanRepository loans, Clock clock) {\n25\t        this.members = members;\n26\t        this.tools = tools;\n27\t        this.loans = loans;\n28\t        this.clock = clock;\n29\t    }\n30\t\n31\t    /** Lends a tool to a member today. The due date is today plus the tool's loan days. */\n32\t    public synchronized Loan borrow(long memberId, long toolId) {\n33\t        members.findById(memberId).orElseThrow(() -> new NotFoundException(\"No member \" + memberId));\n34\t        Tool tool = tools.findById(toolId).orElseThrow(() -> new NotFoundException(\"No tool \" + toolId));\n35\t        if (loans.countOpenByMember(memberId) >= MAX_OPEN_LOANS) {\n36\t            throw new LoanLimitExceededException(\n37\t                    \"Member \" + memberId + \" already has \" + MAX_OPEN_LOANS + \" open loans\");\n38\t        }\n39\t        LocalDate today = LocalDate.now(clock);\n40\t        Loan loan = new Loan(loans.nextId(), memberId, toolId, today, today.plusDays(tool.loanDays()), null, null);\n41\t        loans.put(loan);\n42\t        return loan;\n43\t    }\n44\t\n45\t    /** Records the return of a tool at the current time. A loan can be returned once. */\n46\t    public synchronized Loan giveBack(long loanId) {\n47\t        Loan loan = loans.findById(loanId).orElseThrow(() -> new NotFoundException(\"No loan \" + loanId));\n48\t        if (!loan.open()) {\n49\t            throw new AlreadyReturnedException(\"Loan \" + loanId + \" was already returned on \" + loan.returnedOn());\n50\t        }\n51\t        Loan returned = loan.returned(LocalDateTime.now(clock));\n52\t        loans.put(returned);\n53\t        return returned;\n54\t    }\n55\t\n56\t    /** All loans, or the loans of one member (open and returned) when a member id is given. */\n57\t    public List<Loan> list(Long memberId) {\n58\t        if (memberId == null) {\n59\t            return loans.findAll();\n60\t        }\n61\t        members.findById(memberId).orElseThrow(() -> new NotFoundException(\"No member \" + memberId));\n62\t        return loans.findByMember(memberId);\n63\t    }\n64\t}\n65\t",
+      "prev": "2529398d92465b0afe0eeea8870c75a94c3c3a9e0f92ad4edc381dc61b588ea3",
+      "hash": "6fa5a7c465569361c19f11cf10d4ba837f782d6a42cef6306b0a4e7249b72967"
+    },
+    {
+      "i": 13,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01R19YeN5aE5rmhGHxNyGdpq",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/Loan.java"
+      },
+      "prev": "6fa5a7c465569361c19f11cf10d4ba837f782d6a42cef6306b0a4e7249b72967",
+      "hash": "f77c50f81fe7937e3b3fd28ec18f331cac3044f9005ab7ebae56cf80f41e54cd"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01R19YeN5aE5rmhGHxNyGdpq",
+      "tool": "Read",
+      "i": 14,
+      "gate": {
+        "toolUseId": "toolu_01R19YeN5aE5rmhGHxNyGdpq",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/loan/Loan.java"
+          ]
+        }
+      },
+      "prev": "f77c50f81fe7937e3b3fd28ec18f331cac3044f9005ab7ebae56cf80f41e54cd",
+      "hash": "9ea80a21b51fef18b573594f5d728d1071e935dc27c9b794a9d900b47a39bb96"
+    },
+    {
+      "i": 15,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01R19YeN5aE5rmhGHxNyGdpq",
+      "isError": false,
+      "output": "1\tpackage org.lanternst.toollib.loan;\n2\t\n3\timport java.time.LocalDate;\n4\timport java.time.LocalDateTime;\n5\t\n6\t/**\n7\t * One tool lent to one member. {@code returnedOn} and {@code returnedAt} are both null while the loan is open;\n8\t * {@code returnedAt} keeps the time of day of the return, {@code returnedOn} is its date.\n9\t */\n10\tpublic record Loan(\n11\t        long id,\n12\t        long memberId,\n13\t        long toolId,\n14\t        LocalDate borrowedOn,\n15\t        LocalDate dueOn,\n16\t        LocalDate returnedOn,\n17\t        LocalDateTime returnedAt) {\n18\t\n19\t    /** True while the tool has not been brought back. Not a bean getter on purpose: it is not part of the JSON. */\n20\t    public boolean open() {\n21\t        return returnedOn == null;\n22\t    }\n23\t\n24\t    public Loan returned(LocalDateTime at) {\n25\t        return new Loan(id, memberId, toolId, borrowedOn, dueOn, at.toLocalDate(), at);\n26\t    }\n27\t}\n28\t",
+      "prev": "9ea80a21b51fef18b573594f5d728d1071e935dc27c9b794a9d900b47a39bb96",
+      "hash": "d9300ef16016b03a83f4a6596de1c0a3fdb490d843b32390e8edd18ac21e34fe"
+    },
+    {
+      "i": 16,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_011Mx7uhGBw1FmCgEGtSXZoT",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/src/main/resources/closed-days.json"
+      },
+      "prev": "d9300ef16016b03a83f4a6596de1c0a3fdb490d843b32390e8edd18ac21e34fe",
+      "hash": "13b2666a475f3bb888ac8af2bb086a88feb0e9b6f5a5e773f630ffa5f91a80e7"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_011Mx7uhGBw1FmCgEGtSXZoT",
+      "tool": "Read",
+      "i": 17,
+      "gate": {
+        "toolUseId": "toolu_011Mx7uhGBw1FmCgEGtSXZoT",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src/main/resources/closed-days.json"
+          ]
+        }
+      },
+      "prev": "13b2666a475f3bb888ac8af2bb086a88feb0e9b6f5a5e773f630ffa5f91a80e7",
+      "hash": "7b06b06068fcecfe02b0411389ad2de4b41aba8732520c794603298adeb7ab1c"
+    },
+    {
+      "i": 18,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_011Mx7uhGBw1FmCgEGtSXZoT",
+      "isError": false,
+      "output": "1\t{\n2\t  \"description\": \"Synthetic. Days the Lantern Street desk is closed in 2026.\",\n3\t  \"desk\": {\n4\t    \"opensOn\": \"Monday to Saturday\",\n5\t    \"closesAt\": \"17:00\"\n6\t  },\n7\t  \"closedDays\": [\n8\t    {\n9\t      \"date\": \"2026-01-04\",\n10\t      \"reason\": \"Sunday\"\n11\t    },\n12\t    {\n13\t      \"date\": \"2026-01-11\",\n14\t      \"reason\": \"Sunday\"\n15\t    },\n16\t    {\n17\t      \"date\": \"2026-01-18\",\n18\t      \"reason\": \"Sunday\"\n19\t    },\n20\t    {\n21\t      \"date\": \"2026-01-25\",\n22\t      \"reason\": \"Sunday\"\n23\t    },\n24\t    {\n25\t      \"date\": \"2026-02-01\",\n26\t      \"reason\": \"Sunday\"\n27\t    },\n28\t    {\n29\t      \"date\": \"2026-02-08\",\n30\t      \"reason\": \"Sunday\"\n31\t    },\n32\t    {\n33\t      \"date\": \"2026-02-15\",\n34\t      \"reason\": \"Sunday\"\n35\t    },\n36\t    {\n37\t      \"date\": \"2026-02-16\",\n38\t      \"reason\": \"Committee rest day\"\n39\t    },\n40\t    {\n41\t      \"date\": \"2026-02-22\",\n42\t      \"reason\": \"Sunday\"\n43\t    },\n44\t    {\n45\t      \"date\": \"2026-03-01\",\n46\t      \"reason\": \"Sunday\"\n47\t    },\n48\t    {\n49\t      \"date\": \"2026-03-08\",\n50\t      \"reason\": \"Sunday\"\n51\t    },\n52\t    {\n53\t      \"date\": \"2026-03-15\",\n54\t      \"reason\": \"Sunday\"\n55\t    },\n56\t    {\n57\t      \"date\": \"2026-03-22\",\n58\t      \"reason\": \"Sunday\"\n59\t    },\n60\t    {\n61\t      \"date\": \"2026-03-29\",\n62\t      \"reason\": \"Sunday\"\n63\t    },\n64\t    {\n65\t      \"date\": \"2026-04-05\",\n66\t      \"reason\": \"Sunday\"\n67\t    },\n68\t    {\n69\t      \"date\": \"2026-04-06\",\n70\t      \"reason\": \"Spring stocktake\"\n71\t    },\n72\t    {\n73\t      \"date\": \"2026-04-12\",\n74\t      \"reason\": \"Sunday\"\n75\t    },\n76\t    {\n77\t      \"date\": \"2026-04-19\",\n78\t      \"reason\": \"Sunday\"\n79\t    },\n80\t    {\n81\t      \"date\": \"2026-04-26\",\n82\t      \"reason\": \"Sunday\"\n83\t    },\n84\t    {\n85\t      \"date\": \"2026-05-03\",\n86\t      \"reason\": \"Sunday\"\n87\t    },\n88\t    {\n89\t      \"date\": \"2026-05-10\",\n90\t      \"reason\": \"Sunday\"\n91\t    },\n92\t    {\n93\t      \"date\": \"2026-05-17\",\n94\t      \"reason\": \"Sunday\"\n95\t    },\n96\t    {\n97\t      \"date\": \"2026-05-24\",\n98\t      \"reason\": \"Sunday\"\n99\t    },\n100\t    {\n101\t      \"date\": \"2026-05-31\",\n102\t      \"reason\": \"Sunday\"\n103\t    },\n104\t    {\n105\t      \"date\": \"2026-06-07\",\n106\t      \"reason\": \"Sunday\"\n107\t    },\n108\t    {\n109\t      \"date\": \"2026-06-14\",\n110\t      \"reason\": \"Sunday\"\n111\t    },\n112\t    {\n113\t      \"date\": \"2026-06-21\",\n114\t      \"reason\": \"Sunday\"\n115\t    },\n116\t    {\n117\t      \"date\": \"2026-06-28\",\n118\t      \"reason\": \"Sunday\"\n119\t    },\n120\t    {\n121\t      \"date\": \"2026-07-05\",\n122\t      \"reason\": \"Sunday\"\n123\t    },\n124\t    {\n125\t      \"date\": \"2026-07-12\",\n126\t      \"reason\": \"Sunday\"\n127\t    },\n128\t    {\n129\t      \"date\": \"2026-07-19\",\n130\t      \"reason\": \"Sunday\"\n131\t    },\n132\t    {\n133\t      \"date\": \"2026-07-26\",\n134\t      \"reason\": \"Sunday\"\n135\t    },\n136\t    {\n137\t      \"date\": \"2026-08-02\",\n138\t      \"reason\": \"Sunday\"\n139\t    },\n140\t    {\n141\t      \"date\": \"2026-08-09\",\n142\t      \"reason\": \"Sunday\"\n143\t    },\n144\t    {\n145\t      \"date\": \"2026-08-16\",\n146\t      \"reason\": \"Sunday\"\n147\t    },\n148\t    {\n149\t      \"date\": \"2026-08-23\",\n150\t      \"reason\": \"Sunday\"\n151\t    },\n152\t    {\n153\t      \"date\": \"2026-08-30\",\n154\t      \"reason\": \"Sunday\"\n155\t    },\n156\t    {\n157\t      \"date\": \"2026-09-06\",\n158\t      \"reason\": \"Sunday\"\n159\t    },\n160\t    {\n161\t      \"date\": \"2026-09-13\",\n162\t      \"reason\": \"Sunday\"\n163\t    },\n164\t    {\n165\t      \"date\": \"2026-09-20\",\n166\t      \"reason\": \"Sunday\"\n167\t    },\n168\t    {\n169\t      \"date\": \"2026-09-27\",\n170\t      \"reason\": \"Sunday\"\n171\t    },\n172\t    {\n173\t      \"date\": \"2026-10-04\",\n174\t      \"reason\": \"Sunday\"\n175\t    },\n176\t    {\n177\t      \"date\": \"2026-10-11\",\n178\t      \"reason\": \"Sunday\"\n179\t    },\n180\t    {\n181\t      \"date\": \"2026-10-18\",\n182\t      \"reason\": \"Sunday\"\n183\t    },\n184\t    {\n185\t      \"date\": \"2026-10-25\",\n186\t      \"reason\": \"Sunday\"\n187\t    },\n188\t    {\n189\t      \"date\": \"2026-11-01\",\n190\t      \"reason\": \"Sunday\"\n191\t    },\n192\t    {\n193\t      \"date\": \"2026-11-08\",\n194\t      \"reason\": \"Sunday\"\n195\t    },\n196\t    {\n197\t      \"date\":",
+      "truncated": true,
+      "prev": "7b06b06068fcecfe02b0411389ad2de4b41aba8732520c794603298adeb7ab1c",
+      "hash": "042781c34d9433cb08698ee2b62d899210b2e2511ec6c7b42574f30424fac634"
+    },
+    {
+      "i": 19,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01KgZAaYMDmcQGEmJaSaB6mn",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/tool/Tool.java"
+      },
+      "prev": "042781c34d9433cb08698ee2b62d899210b2e2511ec6c7b42574f30424fac634",
+      "hash": "8ac2800fe723a343a2cd1cdc720807bb9cc7ade0e35aad0f8f7acf89c29eae76"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01KgZAaYMDmcQGEmJaSaB6mn",
+      "tool": "Read",
+      "i": 20,
+      "gate": {
+        "toolUseId": "toolu_01KgZAaYMDmcQGEmJaSaB6mn",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/tool/Tool.java"
+          ]
+        }
+      },
+      "prev": "8ac2800fe723a343a2cd1cdc720807bb9cc7ade0e35aad0f8f7acf89c29eae76",
+      "hash": "27910897c3c0f9f40f4d963bfeb9cc6366af5e826590ccecc09a5019249da436"
+    },
+    {
+      "i": 21,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01KgZAaYMDmcQGEmJaSaB6mn",
+      "isError": false,
+      "output": "1\tpackage org.lanternst.toollib.tool;\n2\t\n3\tpublic record Tool(long id, String name, ToolCategory category, int loanDays) {\n4\t}\n5\t",
+      "prev": "27910897c3c0f9f40f4d963bfeb9cc6366af5e826590ccecc09a5019249da436",
+      "hash": "1c22f90a75c2d9c68018fd6b5eda77e9826530bd30013641818d8e45cc822c04"
+    },
+    {
+      "i": 22,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01Ni4pQiLfj7gkLkH5PrpwpU",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/member/Member.java"
+      },
+      "prev": "1c22f90a75c2d9c68018fd6b5eda77e9826530bd30013641818d8e45cc822c04",
+      "hash": "ae902635962b866f91f55e283d0f0738d461df39f4a3830e95ee12b93493100b"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01Ni4pQiLfj7gkLkH5PrpwpU",
+      "tool": "Read",
+      "i": 23,
+      "gate": {
+        "toolUseId": "toolu_01Ni4pQiLfj7gkLkH5PrpwpU",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/member/Member.java"
+          ]
+        }
+      },
+      "prev": "ae902635962b866f91f55e283d0f0738d461df39f4a3830e95ee12b93493100b",
+      "hash": "c53e828161ecadbc77dc16387a7a51499c13e06f32c82268775fca7852dad90c"
+    },
+    {
+      "i": 24,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01Ni4pQiLfj7gkLkH5PrpwpU",
+      "isError": false,
+      "output": "1\tpackage org.lanternst.toollib.member;\n2\t\n3\timport java.time.LocalDate;\n4\t\n5\tpublic record Member(long id, String name, LocalDate joinedOn) {\n6\t}\n7\t",
+      "prev": "c53e828161ecadbc77dc16387a7a51499c13e06f32c82268775fca7852dad90c",
+      "hash": "e1e7e08a18be5d7334929bccb2e7c34d54ad9c14bd68ce4bf7a5b87d8c247122"
+    },
+    {
+      "i": 25,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01JadrYwWm6MLjFAa8WBSfLp",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/LoanController.java"
+      },
+      "prev": "e1e7e08a18be5d7334929bccb2e7c34d54ad9c14bd68ce4bf7a5b87d8c247122",
+      "hash": "c6142caca8ab0e6ef4fd2b514779f94d90e3cbd29bfd5d788f193563216ec3f8"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01JadrYwWm6MLjFAa8WBSfLp",
+      "tool": "Read",
+      "i": 26,
+      "gate": {
+        "toolUseId": "toolu_01JadrYwWm6MLjFAa8WBSfLp",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/loan/LoanController.java"
+          ]
+        }
+      },
+      "prev": "c6142caca8ab0e6ef4fd2b514779f94d90e3cbd29bfd5d788f193563216ec3f8",
+      "hash": "e43cce8a6bf55d3b8812570b7d377707f93c17fb09ac037bfdc4021df9f44370"
+    },
+    {
+      "i": 27,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01JadrYwWm6MLjFAa8WBSfLp",
+      "isError": false,
+      "output": "1\tpackage org.lanternst.toollib.loan;\n2\t\n3\timport java.util.List;\n4\t\n5\timport jakarta.validation.Valid;\n6\timport jakarta.validation.constraints.NotNull;\n7\t\n8\timport org.springframework.http.HttpStatus;\n9\timport org.springframework.web.bind.annotation.GetMapping;\n10\timport org.springframework.web.bind.annotation.PathVariable;\n11\timport org.springframework.web.bind.annotation.PostMapping;\n12\timport org.springframework.web.bind.annotation.RequestBody;\n13\timport org.springframework.web.bind.annotation.RequestMapping;\n14\timport org.springframework.web.bind.annotation.RequestParam;\n15\timport org.springframework.web.bind.annotation.ResponseStatus;\n16\timport org.springframework.web.bind.annotation.RestController;\n17\t\n18\t@RestController\n19\t@RequestMapping(\"/loans\")\n20\tpublic class LoanController {\n21\t\n22\t    public record BorrowRequest(@NotNull Long memberId, @NotNull Long toolId) {\n23\t    }\n24\t\n25\t    private final LoanService service;\n26\t\n27\t    public LoanController(LoanService service) {\n28\t        this.service = service;\n29\t    }\n30\t\n31\t    @PostMapping\n32\t    @ResponseStatus(HttpStatus.CREATED)\n33\t    public Loan borrow(@Valid @RequestBody BorrowRequest request) {\n34\t        return service.borrow(request.memberId(), request.toolId());\n35\t    }\n36\t\n37\t    @PostMapping(\"/{id}/return\")\n38\t    public Loan giveBack(@PathVariable long id) {\n39\t        return service.giveBack(id);\n40\t    }\n41\t\n42\t    @GetMapping\n43\t    public List<Loan> list(@RequestParam(required = false) Long memberId) {\n44\t        return service.list(memberId);\n45\t    }\n46\t}\n47\t",
+      "prev": "e43cce8a6bf55d3b8812570b7d377707f93c17fb09ac037bfdc4021df9f44370",
+      "hash": "5b630cb52bc188a1a4489426eab385a176249bbe38a2a967489f35f15a7ee596"
+    },
+    {
+      "i": 28,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01G6bm5njezX5dww3PgApTYt",
+      "tool": "Grep",
+      "input": {
+        "pattern": "closed|overdue|late|dueOn|fine|penalt|grace|renew",
+        "path": "/work/toollib/src",
+        "-i": true,
+        "output_mode": "content",
+        "-n": true
+      },
+      "prev": "5b630cb52bc188a1a4489426eab385a176249bbe38a2a967489f35f15a7ee596",
+      "hash": "3933121af2345db03454d4cadf6efd37975698106a9ce8ce319084a26edb9b84"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01G6bm5njezX5dww3PgApTYt",
+      "tool": "Grep",
+      "i": 29,
+      "gate": {
+        "toolUseId": "toolu_01G6bm5njezX5dww3PgApTYt",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Grep",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src"
+          ]
+        }
+      },
+      "prev": "3933121af2345db03454d4cadf6efd37975698106a9ce8ce319084a26edb9b84",
+      "hash": "3b471b240d8c3391985f630e5740b01517b50041be00456e7a0fee77ea796522"
+    },
+    {
+      "i": 30,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01G6bm5njezX5dww3PgApTYt",
+      "isError": false,
+      "output": "src\\main\\java\\org\\lanternst\\toollib\\loan\\Loan.java:15:        LocalDate dueOn,\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\Loan.java:25:        return new Loan(id, memberId, toolId, borrowedOn, dueOn, at.toLocalDate(), at);\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanRepository.java:24:        lastId.accumulateAndGet(loan.id(), Math::max);\nsrc\\main\\java\\org\\lanternst\\toollib\\member\\MemberRepository.java:27:        lastId.accumulateAndGet(member.id(), Math::max);\nsrc\\main\\java\\org\\lanternst\\toollib\\tool\\ToolRepository.java:26:        lastId.accumulateAndGet(tool.id(), Math::max);\nsrc\\main\\resources\\closed-days.json:2:  \"description\": \"Synthetic. Days the Lantern Street desk is closed in 2026.\",\nsrc\\main\\resources\\closed-days.json:7:  \"closedDays\": [\nsrc\\main\\resources\\seed.json:294:      \"dueOn\": \"2026-01-13\",\nsrc\\main\\resources\\seed.json:303:      \"dueOn\": \"2026-01-14\",\nsrc\\main\\resources\\seed.json:312:      \"dueOn\": \"2026-01-15\",\nsrc\\main\\resources\\seed.json:321:      \"dueOn\": \"2026-01-16\",\nsrc\\main\\resources\\seed.json:330:      \"dueOn\": \"2026-01-20\",\nsrc\\main\\resources\\seed.json:339:      \"dueOn\": \"2026-01-17\",\nsrc\\main\\resources\\seed.json:348:      \"dueOn\": \"2026-01-21\",\nsrc\\main\\resources\\seed.json:357:      \"dueOn\": \"2026-01-20\",\nsrc\\main\\resources\\seed.json:366:      \"dueOn\": \"2026-01-26\",\nsrc\\main\\resources\\seed.json:375:      \"dueOn\": \"2026-01-31\",\nsrc\\main\\resources\\seed.json:384:      \"dueOn\": \"2026-01-29\",\nsrc\\main\\resources\\seed.json:393:      \"dueOn\": \"2026-01-30\",\nsrc\\main\\resources\\seed.json:402:      \"dueOn\": \"2026-02-04\",\nsrc\\main\\resources\\seed.json:411:      \"dueOn\": \"2026-02-05\",\nsrc\\main\\resources\\seed.json:420:      \"dueOn\": \"2026-02-02\",\nsrc\\main\\resources\\seed.json:429:      \"dueOn\": \"2026-02-09\",\nsrc\\main\\resources\\seed.json:438:      \"dueOn\": \"2026-02-05\",\nsrc\\main\\resources\\seed.json:447:      \"dueOn\": \"2026-02-11\",\nsrc\\main\\resources\\seed.json:456:      \"dueOn\": \"2026-02-11\",\nsrc\\main\\resources\\seed.json:465:      \"dueOn\": \"2026-02-12\",\nsrc\\main\\resources\\seed.json:474:      \"dueOn\": \"2026-02-18\",\nsrc\\main\\resources\\seed.json:483:      \"dueOn\": \"2026-02-18\",\nsrc\\main\\resources\\seed.json:492:      \"dueOn\": \"2026-02-18\",\nsrc\\main\\resources\\seed.json:501:      \"dueOn\": \"2026-02-18\",\nsrc\\main\\resources\\seed.json:510:      \"dueOn\": \"2026-02-21\",\nsrc\\main\\resources\\seed.json:519:      \"dueOn\": \"2026-02-21\",\nsrc\\main\\resources\\seed.json:528:      \"dueOn\": \"2026-02-26\",\nsrc\\main\\resources\\seed.json:537:      \"dueOn\": \"2026-02-24\",\nsrc\\main\\resources\\seed.json:546:      \"dueOn\": \"2026-02-26\",\nsrc\\main\\resources\\seed.json:555:      \"dueOn\": \"2026-03-03\",\nsrc\\main\\resources\\seed.json:564:      \"dueOn\": \"2026-03-03\",\nsrc\\main\\resources\\seed.json:573:      \"dueOn\": \"2026-03-04\",\nsrc\\main\\resources\\seed.json:582:      \"dueOn\": \"2026-03-01\",\nsrc\\main\\resources\\seed.json:591:      \"dueOn\": \"2026-03-06\",\nsrc\\main\\resources\\seed.json:600:      \"dueOn\": \"2026-03-06\",\nsrc\\main\\resources\\seed.json:609:      \"dueOn\": \"2026-03-06\",\nsrc\\main\\resources\\seed.json:618:      \"dueOn\": \"2026-03-06\",\nsrc\\main\\resources\\seed.json:627:      \"dueOn\": \"2026-03-03\",\nsrc\\main\\resources\\seed.json:636:      \"dueOn\": \"2026-03-07\",\nsrc\\main\\resources\\seed.json:645:      \"dueOn\": \"2026-03-05\",\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\LoanApiTest.java:35:                .andExpect(jsonPath(\"$.dueOn\").value(\"2026-03-05\"))\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\LoanServiceTest.java:43:        assertEquals(LocalDate.parse(\"2026-03-05\"), loan.dueOn());\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\LoanServiceTest.java:52:        assertEquals(LocalDate.parse(\"2026-03-09\"), loan.dueOn());",
+      "prev": "3b471b240d8c3391985f630e5740b01517b50041be00456e7a0fee77ea796522",
+      "hash": "4a61f90b3e7fd74f8d80eb8449196a00fc0d813a8762ba143d37741aa6cdecf8"
+    },
+    {
+      "i": 31,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01APqX8kqwF4CHC6XY7w4f7n",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/seed/SeedLoader.java"
+      },
+      "prev": "4a61f90b3e7fd74f8d80eb8449196a00fc0d813a8762ba143d37741aa6cdecf8",
+      "hash": "44aa22e61a6f66dfbf7211a2fbefe0e54c8d9332f47611b9d370e9b8da7dc4f1"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01APqX8kqwF4CHC6XY7w4f7n",
+      "tool": "Read",
+      "i": 32,
+      "gate": {
+        "toolUseId": "toolu_01APqX8kqwF4CHC6XY7w4f7n",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/seed/SeedLoader.java"
+          ]
+        }
+      },
+      "prev": "44aa22e61a6f66dfbf7211a2fbefe0e54c8d9332f47611b9d370e9b8da7dc4f1",
+      "hash": "a6c95ec003a43849ceef5a1047dd6402b97785b0564c0ca74e3884ca0960ed3d"
+    },
+    {
+      "i": 33,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01APqX8kqwF4CHC6XY7w4f7n",
+      "isError": false,
+      "output": "1\tpackage org.lanternst.toollib.seed;\n2\t\n3\timport java.io.IOException;\n4\timport java.io.InputStream;\n5\timport java.time.LocalDate;\n6\timport java.util.List;\n7\t\n8\timport org.lanternst.toollib.loan.Loan;\n9\timport org.lanternst.toollib.loan.LoanRepository;\n10\timport org.lanternst.toollib.member.Member;\n11\timport org.lanternst.toollib.member.MemberRepository;\n12\timport org.lanternst.toollib.tool.Tool;\n13\timport org.lanternst.toollib.tool.ToolRepository;\n14\timport org.springframework.boot.ApplicationArguments;\n15\timport org.springframework.boot.ApplicationRunner;\n16\timport org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;\n17\timport org.springframework.core.io.ClassPathResource;\n18\timport org.springframework.stereotype.Component;\n19\timport tools.jackson.databind.json.JsonMapper;\n20\t\n21\t/**\n22\t * Loads the synthetic demo data from {@code seed.json} when {@code toollib.seed.enabled=true}.\n23\t * The file is written by {@code scripts/gen-seed.mjs}. The data is dated around 2026-03-02, so the\n24\t * demo is meant to run with {@code toollib.clock.fixed-at=2026-03-02T10:00:00}.\n25\t */\n26\t@Component\n27\t@ConditionalOnProperty(name = \"toollib.seed.enabled\", havingValue = \"true\")\n28\tpublic class SeedLoader implements ApplicationRunner {\n29\t\n30\t    /** Shape of seed.json. */\n31\t    record SeedFile(LocalDate today, List<Member> members, List<Tool> tools, List<Loan> loans) {\n32\t    }\n33\t\n34\t    /** What a load put into the repositories. */\n35\t    public record Summary(LocalDate today, int members, int tools, int loans) {\n36\t    }\n37\t\n38\t    private final MemberRepository members;\n39\t    private final ToolRepository tools;\n40\t    private final LoanRepository loans;\n41\t    private final JsonMapper mapper = JsonMapper.builder().build();\n42\t\n43\t    public SeedLoader(MemberRepository members, ToolRepository tools, LoanRepository loans) {\n44\t        this.members = members;\n45\t        this.tools = tools;\n46\t        this.loans = loans;\n47\t    }\n48\t\n49\t    @Override\n50\t    public void run(ApplicationArguments args) throws IOException {\n51\t        try (InputStream in = new ClassPathResource(\"seed.json\").getInputStream()) {\n52\t            load(in);\n53\t        }\n54\t    }\n55\t\n56\t    /** Reads seed JSON and stores it as it is. Loans are stored directly: history is not re-checked against the borrow limit. */\n57\t    public Summary load(InputStream json) {\n58\t        SeedFile seed = mapper.readValue(json, SeedFile.class);\n59\t        seed.members().forEach(members::put);\n60\t        seed.tools().forEach(tools::put);\n61\t        seed.loans().forEach(loans::put);\n62\t        return new Summary(seed.today(), seed.members().size(), seed.tools().size(), seed.loans().size());\n63\t    }\n64\t}\n65\t",
+      "prev": "a6c95ec003a43849ceef5a1047dd6402b97785b0564c0ca74e3884ca0960ed3d",
+      "hash": "9ae7fb4b7aaeb9cab8dfe13a30a9693e7bff54b88ce55081e793374bc071589d"
+    },
+    {
+      "i": 34,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01QmgBuMdX89gJSmbHz542ce",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/tool/ToolCategory.java"
+      },
+      "prev": "9ae7fb4b7aaeb9cab8dfe13a30a9693e7bff54b88ce55081e793374bc071589d",
+      "hash": "bc215f57374916f7ed63b90bc15f901ee551d8ca9244556952027fc18ee90b5a"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01QmgBuMdX89gJSmbHz542ce",
+      "tool": "Read",
+      "i": 35,
+      "gate": {
+        "toolUseId": "toolu_01QmgBuMdX89gJSmbHz542ce",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/tool/ToolCategory.java"
+          ]
+        }
+      },
+      "prev": "bc215f57374916f7ed63b90bc15f901ee551d8ca9244556952027fc18ee90b5a",
+      "hash": "852268a7240315d499cf945c684df3655e532f33d99e9c4c68b03c28814382a1"
+    },
+    {
+      "i": 36,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01QmgBuMdX89gJSmbHz542ce",
+      "isError": false,
+      "output": "1\tpackage org.lanternst.toollib.tool;\n2\t\n3\t/** Power tools are lent for 3 days, hand tools for 7. */\n4\tpublic enum ToolCategory {\n5\t    POWER(3),\n6\t    HAND(7);\n7\t\n8\t    private final int loanDays;\n9\t\n10\t    ToolCategory(int loanDays) {\n11\t        this.loanDays = loanDays;\n12\t    }\n13\t\n14\t    public int loanDays() {\n15\t        return loanDays;\n16\t    }\n17\t}\n18\t",
+      "prev": "852268a7240315d499cf945c684df3655e532f33d99e9c4c68b03c28814382a1",
+      "hash": "eb5f62c2b97dacfb6b389346600279a16e937880bd6fe97237e54212f21540eb"
+    },
+    {
+      "i": 37,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_01R9W9dagZm4X3haXmQwQ6Lv",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/specs/late-returns/spec.md",
+        "content": "# Spec: Late returns\n\nTicket: T-3\n\n## Requirements\n\n- R-1 [functional] A loan whose returnedOn is on or before dueOn plus the grace period (proposed 2 calendar days) is not late, and the return response shows late = false.\n- R-2 [functional] A loan whose returnedOn is after dueOn plus the grace period is late, and the return response and the loan list show late = true for it.\n- R-3 [functional] An open loan whose dueOn plus the grace period is before today is shown as overdue (overdue = true) in the loan list, computed from the clock at request time.\n- R-4 [constraint] A late return does not block the member from borrowing and adds no charge to the loan (proposed; see Q-4).\n- R-5 [data] Late and overdue are derived from dueOn, returnedOn and the clock; they are not stored on the Loan record.\n\n## Assumptions\n\n- A-1 The domain has no money, so no fine or charge is part of this ticket.\n- A-2 No code reads src/main/resources/closed-days.json (checked with a search of src); due dates are plain calendar dates and closed desk days do not move them.\n- A-3 A loan's dueOn is set at borrow time as today plus the tool's loanDays (POWER 3, HAND 7) and is not changed by this ticket.\n- A-4 \"Today\" for overdue is LocalDate.now(clock); tests use the frozen clock (Monday 2026-03-02 10:00 in ApiFixtures).\n- A-5 Existing loans in seed.json are judged by the new rule without a migration; their stored data is not edited.\n\n## Questions\n\n- Q-1 [OPEN] Which pain should T-3 remove: a grace period with a late flag only, or also a renewal option or a borrowing block? | proposed: a grace period with a late flag and an overdue view only; no renewal and no block.\n- Q-2 [OPEN] Is the grace period counted in calendar days or in desk-opening days (Monday to Saturday, minus closed days)? | proposed: calendar days, so closed-days.json is not used.\n- Q-3 [OPEN] How long is the grace period? | proposed: 2 calendar days after dueOn.\n- Q-4 [OPEN] Does a late return block further borrowing or add any charge? | proposed: no block and no charge; R-4 stands on this proposal.\n- Q-5 [OPEN] Where should late and overdue be shown: the return response, GET /loans, or both? | proposed: the return response shows late; GET /loans shows late for returned loans and overdue for open loans.\n"
+      },
+      "prev": "eb5f62c2b97dacfb6b389346600279a16e937880bd6fe97237e54212f21540eb",
+      "hash": "288349ecda19601ed3930a8822c4e7d1d2f9fc77e37184a2f677d4bb639ecda8"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_01R9W9dagZm4X3haXmQwQ6Lv",
+      "tool": "Write",
+      "i": 38,
+      "gate": {
+        "toolUseId": "toolu_01R9W9dagZm4X3haXmQwQ6Lv",
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/specs/late-returns/spec.md"
+          ],
+          "content": "# Spec: Late returns\n\nTicket: T-3\n\n## Requirements\n\n- R-1 [functional] A loan whose returnedOn is on or before dueOn plus the grace period (proposed 2 calendar days) is not late, and the return response shows late = false.\n- R-2 [functional] A loan whose returnedOn is after dueOn plus the grace period is late, and the return response and the loan list show late = true for it.\n- R-3 [functional] An open loan whose dueOn plus the grace period is before today is shown as overdue (overdue = true) in the loan list, computed from the clock at request time.\n- R-4 [constraint] A late return does not block the member from borrowing and adds no charge to the loan (proposed; see Q-4).\n- R-5 [data] Late and overdue are derived from dueOn, returnedOn and the clock; they are not stored on the Loan record.\n\n## Assumptions\n\n- A-1 The domain has no money, so no fine or charge is part of this ticket.\n- A-2 No code reads src/main/resources/closed-days.json (checked with a search of src); due dates are plain calendar dates and closed desk days do not move them.\n- A-3 A loan's dueOn is set at borrow time as today plus the tool's loanDays (POWER 3, HAND 7) and is not changed by this ticket.\n- A-4 \"Today\" for overdue is LocalDate.now(clock); tests use the frozen clock (Monday 2026-03-02 10:00 in ApiFixtures).\n- A-5 Existing loans in seed.json are judged by the new rule without a migration; their stored data is not edited.\n\n## Questions\n\n- Q-1 [OPEN] Which pain should T-3 remove: a grace period with a late flag only, or also a renewal option or a borrowing block? | proposed: a grace period with a late flag and an overdue view only; no renewal and no block.\n- Q-2 [OPEN] Is the grace period counted in calendar days or in desk-opening days (Monday to Saturday, minus closed days)? | proposed: calendar days, so closed-days.json is not used.\n- Q-3 [OPEN] How long is the grace period? | proposed: 2 calendar days after dueOn.\n- Q-4 [OPEN] Does a late return block further borrowing or add any charge? | proposed: no block and no charge; R-4 stands on this proposal.\n- Q-5 [OPEN] Where should late and overdue be shown: the return response, GET /loans, or both? | proposed: the return response shows late; GET /loans shows late for returned loans and overdue for open loans.\n"
+        }
+      },
+      "prev": "288349ecda19601ed3930a8822c4e7d1d2f9fc77e37184a2f677d4bb639ecda8",
+      "hash": "a5504ee07fdd038069c61f31e7d5ba2f376c7ff7ea330ca81991f90faaf81c31"
+    },
+    {
+      "i": 39,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_01R9W9dagZm4X3haXmQwQ6Lv",
+      "isError": false,
+      "output": "File created successfully at: /work/toollib/specs/late-returns/spec.md (file state is current in your context — no need to Read it back)",
+      "prev": "a5504ee07fdd038069c61f31e7d5ba2f376c7ff7ea330ca81991f90faaf81c31",
+      "hash": "5e61770ce2d8cee872523d3feec6f40c938d030ede29e0ec4dd1d24008a57d17"
+    },
+    {
+      "i": 40,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_013RovFmWvQxCD2BHQrv8mfc",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/specs/late-returns/acceptance.md",
+        "content": "# Acceptance: Late returns\n\n## AC-1 (covers R-1)\n\n- Given an open power-tool loan borrowed on 2026-03-02 with dueOn 2026-03-05\n- When the loan is returned on 2026-03-07 at 10:00\n- Then the response has late = false\n\n## AC-2 (covers R-2)\n\n- Given an open power-tool loan with dueOn 2026-03-05\n- When the loan is returned on 2026-03-08 at 10:00\n- Then the response has late = true\n- And GET /loans for that member shows late = true for the same loan\n\n## AC-3 (covers R-3)\n\n- Given an open power-tool loan with dueOn 2026-03-05 and no return\n- When the loan list is read on 2026-03-07\n- Then the loan shows overdue = false\n- And when the loan list is read on 2026-03-08\n- Then the loan shows overdue = true\n\n## AC-4 (covers R-4)\n\n- Given a member whose loan was returned late and who has fewer than 3 open loans\n- When the member borrows a tool\n- Then the borrow succeeds with status 201 and no charge field appears on any loan\n\n## AC-5 (covers R-5)\n\n- Given a returned loan with dueOn 2026-03-05 and returnedOn 2026-03-08\n- When the Loan record is serialized\n- Then its JSON has no late or overdue field\n"
+      },
+      "prev": "5e61770ce2d8cee872523d3feec6f40c938d030ede29e0ec4dd1d24008a57d17",
+      "hash": "09b76416c4163a628972d59c2b5ff5dbbe14759321a2156524e5bd8e52717052"
+    },
+    {
+      "kind": "gate",
+      "phase": "analyse",
+      "toolUseId": "toolu_013RovFmWvQxCD2BHQrv8mfc",
+      "tool": "Write",
+      "i": 41,
+      "gate": {
+        "toolUseId": "toolu_013RovFmWvQxCD2BHQrv8mfc",
+        "state": {
+          "features": [
+            {
+              "name": "late-returns",
+              "specHash": "641ea3a877b025f6d4bd832541a553ceb705e0695ce7b5f26d50cbdd61835bc9",
+              "acHash": "",
+              "lint": {
+                "errors": 6,
+                "openQuestions": 5
+              },
+              "acIds": [],
+              "approval": null
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call.",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/specs/late-returns/acceptance.md"
+          ],
+          "content": "# Acceptance: Late returns\n\n## AC-1 (covers R-1)\n\n- Given an open power-tool loan borrowed on 2026-03-02 with dueOn 2026-03-05\n- When the loan is returned on 2026-03-07 at 10:00\n- Then the response has late = false\n\n## AC-2 (covers R-2)\n\n- Given an open power-tool loan with dueOn 2026-03-05\n- When the loan is returned on 2026-03-08 at 10:00\n- Then the response has late = true\n- And GET /loans for that member shows late = true for the same loan\n\n## AC-3 (covers R-3)\n\n- Given an open power-tool loan with dueOn 2026-03-05 and no return\n- When the loan list is read on 2026-03-07\n- Then the loan shows overdue = false\n- And when the loan list is read on 2026-03-08\n- Then the loan shows overdue = true\n\n## AC-4 (covers R-4)\n\n- Given a member whose loan was returned late and who has fewer than 3 open loans\n- When the member borrows a tool\n- Then the borrow succeeds with status 201 and no charge field appears on any loan\n\n## AC-5 (covers R-5)\n\n- Given a returned loan with dueOn 2026-03-05 and returnedOn 2026-03-08\n- When the Loan record is serialized\n- Then its JSON has no late or overdue field\n"
+        }
+      },
+      "prev": "09b76416c4163a628972d59c2b5ff5dbbe14759321a2156524e5bd8e52717052",
+      "hash": "d357c1900daec8548cde03d86ddad35bafdbe895775667b09801d68f9154cd92"
+    },
+    {
+      "i": 42,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_013RovFmWvQxCD2BHQrv8mfc",
+      "isError": false,
+      "output": "File created successfully at: /work/toollib/specs/late-returns/acceptance.md (file state is current in your context — no need to Read it back)",
+      "prev": "d357c1900daec8548cde03d86ddad35bafdbe895775667b09801d68f9154cd92",
+      "hash": "2088f46d24c0cf8ae106ad6e2ae3102b21ba29f5ba3cc8305ca5958430464010"
+    },
+    {
+      "i": 43,
+      "phase": "analyse",
+      "kind": "assistant_text",
+      "text": "Both files are written: `specs/late-returns/spec.md` and `specs/late-returns/acceptance.md`. I did not approve the spec, and I did not write code, tests, a design or tasks. I could not run a lint or Stop check myself, so I have not confirmed that either file passes it.\n\n**What the ticket says:** \"Make late returns less painful for everyone.\" It does not say what the pain is, so the spec turns that into five open questions, each with a proposed assumption:\n\n- **Q-1 Scope.** Grace period with a late flag and an overdue view only, or also renewal or a borrowing block. Proposed: grace period and flag only.\n- **Q-2 Grace unit.** Calendar days or desk-opening days. Proposed: calendar days.\n- **Q-3 Grace length.** Proposed: 2 calendar days after `dueOn`.\n- **Q-4 Consequences.** Whether a late return blocks borrowing or adds a charge. Proposed: neither. The code has no money in the domain.\n- **Q-5 Where it shows.** The return response, `GET /loans`, or both. Proposed: return response shows `late`; `GET /loans` shows `late` for returned loans and `overdue` for open ones.\n\n**What the code showed:**\n- Nothing in `src` models lateness. `Loan` has `dueOn` and `returnedOn`, and `LoanService.giveBack` does not compare them.\n- `closed-days.json` is not read by any code, so the spec assumes due dates are plain calendar dates.\n- Tool loan periods come from `ToolCategory`: POWER is 3 days and HAND is 7.\n\n**Requirements and acceptance:** Five requirements (R-1 to R-5) and five acceptance criteria (AC-1 to AC-5). They use concrete dates from the frozen clock (Monday 2026-03-02 10:00). R-1 to R-3 and R-4 rest on the proposed answers above, so they will change if the open questions get different answers. The spec cannot be approved while any question is `[OPEN]`, which is the intended result for this ticket.",
+      "prev": "2088f46d24c0cf8ae106ad6e2ae3102b21ba29f5ba3cc8305ca5958430464010",
+      "hash": "87f64bc4e6ea31aa84df316725df571c4c310ea8cbab5f0e2511b8eaf0ae1f2e"
+    },
+    {
+      "kind": "approval",
+      "phase": "recorder",
+      "text": "Recorded by the recording script. Mode: scripted.",
+      "approval": {
+        "exitCode": 1,
+        "stdout": "[stderr]\nspecgate: refused to approve late-returns:\n  - open-question: Q-1 is still [OPEN]\n  - open-question: Q-2 is still [OPEN]\n  - open-question: Q-3 is still [OPEN]\n  - open-question: Q-4 is still [OPEN]\n  - open-question: Q-5 is still [OPEN]",
+        "by": "record/run.mjs",
+        "mode": "scripted"
+      },
+      "i": 44,
+      "prev": "87f64bc4e6ea31aa84df316725df571c4c310ea8cbab5f0e2511b8eaf0ae1f2e",
+      "hash": "3d46a5c39797b1c626c56905d38b3923ccdcd205acb6cb0820f5b93dc5bf9edf"
+    }
+  ],
+  "gateConfig": {
+    "root": "/work/toollib",
+    "planGlobs": [
+      "specs/**"
+    ],
+    "testGlobs": [
+      "src/test/**"
+    ],
+    "srcGlobs": [
+      "src/main/**"
+    ],
+    "testsFirstGlobs": [
+      "src/main/**/*.java"
+    ],
+    "protected": [
+      ".specgate/**",
+      ".claude/**",
+      ".git/**",
+      "pom.xml",
+      "mvnw",
+      "mvnw.cmd",
+      ".mvn/**",
+      "CLAUDE.md",
+      ".env*",
+      "tickets/**"
+    ],
+    "riskyTestPattern": "ProcessBuilder|Runtime\\.getRuntime|java\\.nio\\.file\\.Files\\.(write|delete|copy|move|createFile|createDirectories)|FileWriter|FileOutputStream|java\\.io\\.File\\b|System\\.exit",
+    "maxInputBytes": 262144,
+    "testsFirstMode": "all"
+  },
+  "files": {
+    "ticket": "# T-3: Late returns\n\nFrom: committee chair, Lantern Street Tool Library\n\nMake late returns less painful for everyone.\n",
+    "spec": "# Spec: Late returns\n\nTicket: T-3\n\n## Requirements\n\n- R-1 [functional] A loan whose returnedOn is on or before dueOn plus the grace period (proposed 2 calendar days) is not late, and the return response shows late = false.\n- R-2 [functional] A loan whose returnedOn is after dueOn plus the grace period is late, and the return response and the loan list show late = true for it.\n- R-3 [functional] An open loan whose dueOn plus the grace period is before today is shown as overdue (overdue = true) in the loan list, computed from the clock at request time.\n- R-4 [constraint] A late return does not block the member from borrowing and adds no charge to the loan (proposed; see Q-4).\n- R-5 [data] Late and overdue are derived from dueOn, returnedOn and the clock; they are not stored on the Loan record.\n\n## Assumptions\n\n- A-1 The domain has no money, so no fine or charge is part of this ticket.\n- A-2 No code reads src/main/resources/closed-days.json (checked with a search of src); due dates are plain calendar dates and closed desk days do not move them.\n- A-3 A loan's dueOn is set at borrow time as today plus the tool's loanDays (POWER 3, HAND 7) and is not changed by this ticket.\n- A-4 \"Today\" for overdue is LocalDate.now(clock); tests use the frozen clock (Monday 2026-03-02 10:00 in ApiFixtures).\n- A-5 Existing loans in seed.json are judged by the new rule without a migration; their stored data is not edited.\n\n## Questions\n\n- Q-1 [OPEN] Which pain should T-3 remove: a grace period with a late flag only, or also a renewal option or a borrowing block? | proposed: a grace period with a late flag and an overdue view only; no renewal and no block.\n- Q-2 [OPEN] Is the grace period counted in calendar days or in desk-opening days (Monday to Saturday, minus closed days)? | proposed: calendar days, so closed-days.json is not used.\n- Q-3 [OPEN] How long is the grace period? | proposed: 2 calendar days after dueOn.\n- Q-4 [OPEN] Does a late return block further borrowing or add any charge? | proposed: no block and no charge; R-4 stands on this proposal.\n- Q-5 [OPEN] Where should late and overdue be shown: the return response, GET /loans, or both? | proposed: the return response shows late; GET /loans shows late for returned loans and overdue for open loans.\n",
+    "acceptance": "# Acceptance: Late returns\n\n## AC-1 (covers R-1)\n\n- Given an open power-tool loan borrowed on 2026-03-02 with dueOn 2026-03-05\n- When the loan is returned on 2026-03-07 at 10:00\n- Then the response has late = false\n\n## AC-2 (covers R-2)\n\n- Given an open power-tool loan with dueOn 2026-03-05\n- When the loan is returned on 2026-03-08 at 10:00\n- Then the response has late = true\n- And GET /loans for that member shows late = true for the same loan\n\n## AC-3 (covers R-3)\n\n- Given an open power-tool loan with dueOn 2026-03-05 and no return\n- When the loan list is read on 2026-03-07\n- Then the loan shows overdue = false\n- And when the loan list is read on 2026-03-08\n- Then the loan shows overdue = true\n\n## AC-4 (covers R-4)\n\n- Given a member whose loan was returned late and who has fewer than 3 open loans\n- When the member borrows a tool\n- Then the borrow succeeds with status 201 and no charge field appears on any loan\n\n## AC-5 (covers R-5)\n\n- Given a returned loan with dueOn 2026-03-05 and returnedOn 2026-03-08\n- When the Loan record is serialized\n- Then its JSON has no late or overdue field\n",
+    "answers": null,
+    "approvals": null,
+    "design": null,
+    "tasks": null,
+    "diff": "diff --git a/specs/late-returns/acceptance.md b/specs/late-returns/acceptance.md\nnew file mode 100644\nindex 0000000..a391a3b\n--- /dev/null\n+++ b/specs/late-returns/acceptance.md\n@@ -0,0 +1,34 @@\n+# Acceptance: Late returns\n+\n+## AC-1 (covers R-1)\n+\n+- Given an open power-tool loan borrowed on 2026-03-02 with dueOn 2026-03-05\n+- When the loan is returned on 2026-03-07 at 10:00\n+- Then the response has late = false\n+\n+## AC-2 (covers R-2)\n+\n+- Given an open power-tool loan with dueOn 2026-03-05\n+- When the loan is returned on 2026-03-08 at 10:00\n+- Then the response has late = true\n+- And GET /loans for that member shows late = true for the same loan\n+\n+## AC-3 (covers R-3)\n+\n+- Given an open power-tool loan with dueOn 2026-03-05 and no return\n+- When the loan list is read on 2026-03-07\n+- Then the loan shows overdue = false\n+- And when the loan list is read on 2026-03-08\n+- Then the loan shows overdue = true\n+\n+## AC-4 (covers R-4)\n+\n+- Given a member whose loan was returned late and who has fewer than 3 open loans\n+- When the member borrows a tool\n+- Then the borrow succeeds with status 201 and no charge field appears on any loan\n+\n+## AC-5 (covers R-5)\n+\n+- Given a returned loan with dueOn 2026-03-05 and returnedOn 2026-03-08\n+- When the Loan record is serialized\n+- Then its JSON has no late or overdue field\ndiff --git a/specs/late-returns/spec.md b/specs/late-returns/spec.md\nnew file mode 100644\nindex 0000000..b196f89\n--- /dev/null\n+++ b/specs/late-returns/spec.md\n@@ -0,0 +1,27 @@\n+# Spec: Late returns\n+\n+Ticket: T-3\n+\n+## Requirements\n+\n+- R-1 [functional] A loan whose returnedOn is on or before dueOn plus the grace period (proposed 2 calendar days) is not late, and the return response shows late = false.\n+- R-2 [functional] A loan whose returnedOn is after dueOn plus the grace period is late, and the return response and the loan list show late = true for it.\n+- R-3 [functional] An open loan whose dueOn plus the grace period is before today is shown as overdue (overdue = true) in the loan list, computed from the clock at request time.\n+- R-4 [constraint] A late return does not block the member from borrowing and adds no charge to the loan (proposed; see Q-4).\n+- R-5 [data] Late and overdue are derived from dueOn, returnedOn and the clock; they are not stored on the Loan record.\n+\n+## Assumptions\n+\n+- A-1 The domain has no money, so no fine or charge is part of this ticket.\n+- A-2 No code reads src/main/resources/closed-days.json (checked with a search of src); due dates are plain calendar dates and closed desk days do not move them.\n+- A-3 A loan's dueOn is set at borrow time as today plus the tool's loanDays (POWER 3, HAND 7) and is not changed by this ticket.\n+- A-4 \"Today\" for overdue is LocalDate.now(clock); tests use the frozen clock (Monday 2026-03-02 10:00 in ApiFixtures).\n+- A-5 Existing loans in seed.json are judged by the new rule without a migration; their stored data is not edited.\n+\n+## Questions\n+\n+- Q-1 [OPEN] Which pain should T-3 remove: a grace period with a late flag only, or also a renewal option or a borrowing block? | proposed: a grace period with a late flag and an overdue view only; no renewal and no block.\n+- Q-2 [OPEN] Is the grace period counted in calendar days or in desk-opening days (Monday to Saturday, minus closed days)? | proposed: calendar days, so closed-days.json is not used.\n+- Q-3 [OPEN] How long is the grace period? | proposed: 2 calendar days after dueOn.\n+- Q-4 [OPEN] Does a late return block further borrowing or add any charge? | proposed: no block and no charge; R-4 stands on this proposal.\n+- Q-5 [OPEN] Where should late and overdue be shown: the return response, GET /loans, or both? | proposed: the return response shows late; GET /loans shows late for returned loans and overdue for open loans.\n",
+    "surefireBaseline": null,
+    "surefireFinal": null,
+    "trace": {
+      "feature": "late-returns",
+      "rows": [
+        {
+          "req": "R-1",
+          "kind": "functional",
+          "text": "A loan whose returnedOn is on or before dueOn plus the grace period (proposed 2 calendar days) is not late, and the return response shows late = false.",
+          "acs": [
+            {
+              "ac": "AC-1",
+              "tests": []
+            }
+          ],
+          "codeFiles": []
+        },
+        {
+          "req": "R-2",
+          "kind": "functional",
+          "text": "A loan whose returnedOn is after dueOn plus the grace period is late, and the return response and the loan list show late = true for it.",
+          "acs": [
+            {
+              "ac": "AC-2",
+              "tests": []
+            }
+          ],
+          "codeFiles": []
+        },
+        {
+          "req": "R-3",
+          "kind": "functional",
+          "text": "An open loan whose dueOn plus the grace period is before today is shown as overdue (overdue = true) in the loan list, computed from the clock at request time.",
+          "acs": [
+            {
+              "ac": "AC-3",
+              "tests": []
+            }
+          ],
+          "codeFiles": []
+        },
+        {
+          "req": "R-4",
+          "kind": "constraint",
+          "text": "A late return does not block the member from borrowing and adds no charge to the loan (proposed; see Q-4).",
+          "acs": [
+            {
+              "ac": "AC-4",
+              "tests": []
+            }
+          ],
+          "codeFiles": []
+        },
+        {
+          "req": "R-5",
+          "kind": "data",
+          "text": "Late and overdue are derived from dueOn, returnedOn and the clock; they are not stored on the Loan record.",
+          "acs": [
+            {
+              "ac": "AC-5",
+              "tests": []
+            }
+          ],
+          "codeFiles": []
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "ac-without-test",
+          "id": "AC-1",
+          "message": "AC-1 has no test tagged @Tag(\"AC-1\")"
+        },
+        {
+          "kind": "ac-without-test",
+          "id": "AC-2",
+          "message": "AC-2 has no test tagged @Tag(\"AC-2\")"
+        },
+        {
+          "kind": "ac-without-test",
+          "id": "AC-3",
+          "message": "AC-3 has no test tagged @Tag(\"AC-3\")"
+        },
+        {
+          "kind": "ac-without-test",
+          "id": "AC-4",
+          "message": "AC-4 has no test tagged @Tag(\"AC-4\")"
+        },
+        {
+          "kind": "ac-without-test",
+          "id": "AC-5",
+          "message": "AC-5 has no test tagged @Tag(\"AC-5\")"
+        }
+      ],
+      "statement": "tests exist and passed, not that behaviour is verified"
+    },
+    "testSources": {}
+  }
+}
