@@ -14,7 +14,7 @@ A Claude Code plugin that holds an agent to a human-approved spec with hooks, pl
 - `npm run seed`: regenerates `seed.json` and `closed-days.json` in `sample-app/src/main/resources` (seed 7).
 - `npm run record`: records one run with the real `claude` CLI and spends money. Read `record/run.mjs` first.
 - `npm run eval:model`: the model-in-the-loop eval. Spends money. Local only.
-- `npm run smoke`: browser smoke test with Chrome through playwright-core.
+- `npm run smoke`: browser smoke test with Chrome through playwright-core. Needs a fresh `npm run build` first (it refuses a stale `out/`) and Chrome. Options: `--width 360|1280` for one width, `--no-screenshot`. Writes `docs/screenshot.png`; `SMOKE_SHOTS=<dir>` saves extra screenshots. Heavy: run it alone.
 
 ## Layout
 
