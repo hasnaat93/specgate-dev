@@ -107,8 +107,11 @@ export interface EvalOptions {
   /** What-if simulation only: rule ids to skip. Never set by the hooks. */
   disabledRules?: RuleId[];
   /**
-   * Node hook only. Called with an absolute normalised path of the nearest existing ancestor; returns its real path
-   * or null. The gate re-checks the real path against root and protected globs. The browser does not pass it.
+   * Node hook only. Called with the full absolute normalised path (it need not exist), and once with the root. The
+   * callback finds the nearest existing ancestor and returns the full real path (ancestor real path plus the missing
+   * tail), or null when it cannot. It must not throw; a throw or a non-string result is a deny (path-escape). The gate
+   * compares against the real root and re-checks the real path against the protected, test and src globs. The browser
+   * does not pass it.
    */
   realpath?: (absPath: string) => string | null;
 }
