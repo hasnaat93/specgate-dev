@@ -1,0 +1,11 @@
+{"type":"system","subtype":"init","session_id":"synthetic-session"}
+{"type":"assistant","message":{"id":"msg_c1","role":"assistant","content":[{"type":"tool_use","id":"toolu_synth_agent","name":"Agent","input":{"subagent_type":"specgate:reviewer","prompt":"review the change"}}],"usage":{"input_tokens":2,"output_tokens":20}},"parent_tool_use_id":null}
+{"type":"system","subtype":"task_started","task_id":"synthetic-task","tool_use_id":"toolu_synth_agent"}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"review the change"}]},"parent_tool_use_id":"toolu_synth_agent"}
+{"type":"assistant","message":{"id":"msg_c2","role":"assistant","content":[{"type":"tool_use","id":"toolu_synth_sub1","name":"Read","input":{"file_path":"/work/toollib/specs/x/spec.md"}}],"usage":{"input_tokens":2,"output_tokens":9}},"parent_tool_use_id":"toolu_synth_agent"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_synth_sub1","content":"spec text"}]},"parent_tool_use_id":"toolu_synth_agent"}
+{"type":"assistant","message":{"id":"msg_c3","role":"assistant","content":[{"type":"text","text":"Verdict: no gaps found."}],"usage":{"input_tokens":2,"output_tokens":6}},"parent_tool_use_id":"toolu_synth_agent"}
+{"type":"system","subtype":"task_notification","task_id":"synthetic-task","status":"completed"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_synth_agent","content":"Verdict: no gaps found."}]},"parent_tool_use_id":null}
+{"type":"assistant","message":{"id":"msg_c4","role":"assistant","content":[{"type":"text","text":"The reviewer found no gaps."}],"usage":{"input_tokens":2,"output_tokens":7}},"parent_tool_use_id":null}
+{"type":"result","subtype":"success","is_error":false,"duration_ms":7000,"num_turns":2,"total_cost_usd":0.04,"usage":{"input_tokens":8,"output_tokens":42,"cache_read_input_tokens":5,"cache_creation_input_tokens":0}}

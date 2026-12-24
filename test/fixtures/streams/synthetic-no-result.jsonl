@@ -1,0 +1,4 @@
+{"type":"system","subtype":"init","session_id":"synthetic-session"}
+{"type":"assistant","message":{"id":"msg_f1","role":"assistant","content":[{"type":"text","text":"Halfway through when the clock ran out."}],"usage":{"input_tokens":5,"output_tokens":7,"cache_read_input_tokens":1,"cache_creation_input_tokens":2}},"parent_tool_use_id":null}
+not json at all
+{"type":"some_future_event_type","payload":1}

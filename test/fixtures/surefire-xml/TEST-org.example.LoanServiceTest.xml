@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.example.LoanServiceTest" time="0.512" tests="5" errors="1" skipped="1" failures="1">
+  <properties>
+    <property name="synthetic.marker" value="PROPERTIES-MARKER-MUST-NOT-BE-STORED"/>
+    <property name="synthetic.other" value="&lt;also&gt; hidden"/>
+  </properties>
+  <testcase name="borrowLimit()" classname="org.example.LoanServiceTest" time="0.012"/>
+  <testcase name="dueDateIsComputed()" classname="org.example.LoanServiceTest" time="0.3"/>
+  <testcase name="returnTwice()" classname="org.example.LoanServiceTest" time="0.004">
+    <failure message="expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: synthetic
+	at <testcase name="inside-cdata" classname="x.Y" time="1"/>
+]]></failure>
+  </testcase>
+  <testcase name="explodes()" classname="org.example.LoanServiceTest" time="0.001">
+    <error message="boom" type="java.lang.IllegalStateException">java.lang.IllegalStateException: boom</error>
+  </testcase>
+  <testcase name="notYet()" classname="org.example.LoanServiceTest" time="0">
+    <skipped message="disabled"/>
+  </testcase>
+  <system-out><![CDATA[Starting synthetic output <testcase name="in-system-out" classname="x.Y" time="1"/>]]></system-out>
+</testsuite>

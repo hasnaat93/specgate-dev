@@ -1,0 +1,3 @@
+{"type":"system","subtype":"init","session_id":"synthetic-session"}
+{"type":"assistant","message":{"id":"msg_d1","role":"assistant","content":[{"type":"tool_use","id":"toolu_synth_3","name":"Bash","input":{"command":"./mvnw -q -o test"}}],"usage":{"input_tokens":4,"output_tokens":30}},"parent_tool_use_id":null}
+{"type":"result","subtype":"error_max_budget_usd","is_error":true,"duration_ms":30000,"num_turns":9,"total_cost_usd":0.502,"usage":{"input_tokens":400,"output_tokens":3000,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}

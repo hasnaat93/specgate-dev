@@ -1,0 +1,10 @@
+{"type":"system","subtype":"init","session_id":"synthetic-session","cwd":"/work/toollib"}
+{"type":"assistant","message":{"id":"msg_b1","role":"assistant","content":[{"type":"text","text":"The analysis is done."}],"usage":{"input_tokens":2,"output_tokens":6}},"parent_tool_use_id":null}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Stop hook feedback:\nTRACE INCOMPLETE: AC-2 has no test"}]},"parent_tool_use_id":null,"isSynthetic":true,"hook_feedback":{"event":"Stop","text_at":20}}
+{"type":"system","subtype":"notification","key":"stop-hook-error","text":"stop hook problem","priority":"immediate"}
+{"type":"assistant","message":{"id":"msg_b2","role":"assistant","content":[{"type":"tool_use","id":"toolu_synth_2","name":"Read","input":{"file_path":"/work/toollib/specs/x/spec.md"}}],"usage":{"input_tokens":2,"output_tokens":20}},"parent_tool_use_id":null}
+{"type":"assistant","message":{"id":"msg_b2","role":"assistant","content":[{"type":"tool_use","id":"toolu_synth_2","name":"Read","input":{"file_path":"/work/toollib/specs/x/spec.md"}}],"usage":{"input_tokens":2,"output_tokens":20}},"parent_tool_use_id":null}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_synth_2","content":[{"type":"text","text":"# Spec: synthetic"},{"type":"text","text":"- R-1 [functional] something"}]}]},"parent_tool_use_id":null}
+{"type":"user","message":{"role":"user","content":[{"type":"text","text":"Base directory for this skill: /work/plugin/skills/x\n\nSkill body that the CLI injects."}]},"parent_tool_use_id":null}
+{"type":"assistant","message":{"id":"msg_b3","role":"assistant","content":[{"type":"text","text":"Fixed the gap."}],"usage":{"input_tokens":2,"output_tokens":4}},"parent_tool_use_id":null}
+{"type":"result","subtype":"success","is_error":false,"duration_ms":9100,"num_turns":4,"total_cost_usd":0.05,"usage":{"input_tokens":6,"output_tokens":30,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}

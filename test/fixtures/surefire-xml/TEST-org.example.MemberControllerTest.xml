@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.example.MemberControllerTest" time="0.2" tests="5" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="synthetic.marker" value="PROPERTIES-MARKER-MUST-NOT-BE-STORED"/>
+  </properties>
+  <testcase name="createsMember" classname="org.example.MemberControllerTest" time="0.1"/>
+  <testcase name="[1] name=&lt;none&gt;" classname="org.example.MemberControllerTest" time="0.05"/>
+  <testcase name="pagesThrough(int)[1]" classname="org.example.MemberControllerTest" time="0.01"/>
+  <testcase name="pagesThrough(int)[2]" classname="org.example.MemberControllerTest" time="0.01"/>
+  <testcase name="rejectsBlankName()" classname="org.example.MemberControllerTest$Nested" time="0.0505"/>
+</testsuite>
