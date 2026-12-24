@@ -201,6 +201,7 @@ test('record/run.mjs main: bad arguments exit 2 before anything is started, the 
   const { main, DEFAULT_MODEL } = await import('../record/run.mjs');
   assert.equal(DEFAULT_MODEL, 'claude-haiku-5-5');
   const err = console.error;
+  /** @type {string[]} */
   const seen = [];
   console.error = (m) => seen.push(String(m));
   try {
