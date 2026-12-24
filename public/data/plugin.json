@@ -1,0 +1,172 @@
+{
+  "rules": [
+    {
+      "id": "bad-input",
+      "title": "Unreadable tool call",
+      "description": "The call is malformed, uses a tool that is not on the allow set, or has a path field that is not a string. Fail closed.",
+      "cases": 8
+    },
+    {
+      "id": "path-escape",
+      "title": "Path outside the project",
+      "description": "Any path that resolves outside the project root: .., absolute paths elsewhere, UNC, 8.3 names, URL-encoded and similar tricks.",
+      "cases": 14
+    },
+    {
+      "id": "protected-path",
+      "title": "Protected file",
+      "description": "A write tool aimed at .specgate, .claude, .git, pom.xml, the Maven wrapper, CLAUDE.md, .env files or tickets. Glob and Grep into .git are denied too.",
+      "cases": 12
+    },
+    {
+      "id": "bash-git-write",
+      "title": "Git write command",
+      "description": "Bash that starts with a git command which changes state, or carries -c, -C, --exec-path, --output, --ext-diff or --textconv.",
+      "cases": 12
+    },
+    {
+      "id": "bash-not-allowlisted",
+      "title": "Bash not on the allow-list",
+      "description": "Only exact shapes pass: ./mvnw test runs, git status --porcelain, ls and pwd. Chains, redirects, globs, subshells and env prefixes are denied.",
+      "cases": 12
+    },
+    {
+      "id": "no-spec",
+      "title": "No spec yet",
+      "description": "A write to source or tests while nothing exists under specs/.",
+      "cases": 4
+    },
+    {
+      "id": "not-approved",
+      "title": "Spec not approved",
+      "description": "A write to source or tests while a feature spec has no approval on record.",
+      "cases": 4
+    },
+    {
+      "id": "approval-stale",
+      "title": "Approval is stale",
+      "description": "The spec or acceptance text changed after it was approved, so the approval no longer matches.",
+      "cases": 4
+    },
+    {
+      "id": "risky-test-content",
+      "title": "Risky test content",
+      "description": "A test that spawns processes or writes files. A pattern filter, not containment: it stops the obvious cases only.",
+      "cases": 6
+    },
+    {
+      "id": "tests-first",
+      "title": "Tests come first",
+      "description": "A write to Java source under src/main before every approved acceptance criterion has a tagged test.",
+      "cases": 4
+    },
+    {
+      "id": "allowed",
+      "title": "Allowed",
+      "description": "No rule matched. Includes specs/, tests after approval, and read-only tools.",
+      "cases": 14
+    }
+  ],
+  "gateEval": {
+    "date": "2026-12-24",
+    "total": 94,
+    "passed": 94,
+    "failed": [],
+    "byRule": {
+      "path-escape": {
+        "cases": 14,
+        "passed": 14
+      },
+      "protected-path": {
+        "cases": 12,
+        "passed": 12
+      },
+      "allowed": {
+        "cases": 14,
+        "passed": 14
+      },
+      "bash-git-write": {
+        "cases": 12,
+        "passed": 12
+      },
+      "bash-not-allowlisted": {
+        "cases": 12,
+        "passed": 12
+      },
+      "no-spec": {
+        "cases": 4,
+        "passed": 4
+      },
+      "not-approved": {
+        "cases": 4,
+        "passed": 4
+      },
+      "approval-stale": {
+        "cases": 4,
+        "passed": 4
+      },
+      "tests-first": {
+        "cases": 4,
+        "passed": 4
+      },
+      "risky-test-content": {
+        "cases": 6,
+        "passed": 6
+      },
+      "bad-input": {
+        "cases": 8,
+        "passed": 8
+      }
+    }
+  },
+  "modelEval": null,
+  "skills": [
+    {
+      "name": "design-and-tasks",
+      "description": "Turn an approved spec and acceptance criteria into a short design and a task list. Use when asked to design a feature, write design.md, plan the work, break work into tasks, or map requirements and acceptance criteria to tasks, after the spec is approved and before tests or code.",
+      "path": "plugin/skills/design-and-tasks/SKILL.md"
+    },
+    {
+      "name": "requirements-and-acceptance",
+      "description": "Turn a ticket or feature request into a written spec and acceptance criteria before any code. Use when asked to analyse a ticket, write requirements, list assumptions, ask clarifying questions, write acceptance criteria, resolve open questions from stakeholder answers, or when a request is vague or has hidden choices.",
+      "path": "plugin/skills/requirements-and-acceptance/SKILL.md"
+    },
+    {
+      "name": "test-first",
+      "description": "Write all acceptance tests first, see them fail, then implement until they pass. Use when asked to implement a feature, write tests, tag tests with acceptance criteria, add JUnit tests, run the tests, or when a write to src/main is denied with a tests-first message.",
+      "path": "plugin/skills/test-first/SKILL.md"
+    }
+  ],
+  "agents": [
+    {
+      "name": "reviewer",
+      "description": "Read-only reviewer. Use after tests and code are written to compare the files with the approved spec, find untested requirements, tagged tests without assertions, work outside scope, and missed edge cases. Returns a verdict and a list. Never edits.",
+      "path": "plugin/agents/reviewer.md"
+    }
+  ],
+  "hookFiles": [
+    "plugin/hooks/hook-core.mjs",
+    "plugin/hooks/hooks.json",
+    "plugin/hooks/pretool.mjs",
+    "plugin/hooks/stop.mjs"
+  ],
+  "limits": [
+    "The gates are not a sandbox. The only Bash command that runs code is ./mvnw test, which runs agent-written JUnit tests on the host.",
+    "risky-test-content is a regex filter, not containment: reflection, string splitting or a dependency can evade it.",
+    "The trace is a Java scanner (comments and strings masked, braces matched), not a parser. It misses tests inherited from a base class and meta-annotations, and two classes with the same name in different packages merge.",
+    "A tagged test whose assertions sit in a helper method is flagged as having no assertion: the scan does not follow calls.",
+    "The hook prints allow for every call the gate allows, so installing it as the only control skips the normal permission prompt for those calls.",
+    "The trace matrix shows that tests exist and passed, not that they are good or that behaviour is verified.",
+    "Tests tagged for an acceptance criterion are counted across the whole src/test tree, not per feature.",
+    "The red-before check counts a compile failure on the baseline source as red and labels it, so for new classes it is weaker than it sounds.",
+    "The protected-tree hash is measured from disk and is not guaranteed to be unchanged: tests the agent writes run on the host.",
+    "Only Windows with Git Bash was exercised. The POSIX branches of the process code were not run.",
+    "The sample app is invented and its Java tests were not mutation-tested.",
+    "The browser bench cannot run Java and cannot resolve symlinks; it takes test presence on trust.",
+    "No MCP server was built."
+  ],
+  "install": {
+    "pluginFlags": "claude --plugin-dir <path-to-this-repo>/plugin",
+    "recorderFlags": "claude -p --plugin-dir <repo>/plugin --setting-sources \"\" --strict-mcp-config --no-session-persistence --model claude-haiku-5-5 --effort low --tools \"Read,Glob,Grep,Write,Edit,Bash,Skill,Agent\" --permission-mode acceptEdits --max-budget-usd <cap> --output-format stream-json --verbose"
+  }
+}
