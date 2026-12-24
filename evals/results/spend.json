@@ -1,5 +1,5 @@
 {
-  "totalUsd": 1.784506,
+  "totalUsd": 2.024858,
   "rows": [
     {
       "runId": "probe-capture",
@@ -117,6 +117,240 @@
       "outputTokens": 6615,
       "endReason": "completed",
       "at": "2026-12-24T11:41:21.333Z"
+    },
+    {
+      "runId": "eval-E1-1",
+      "phase": "eval",
+      "costUsd": 0.006107,
+      "inputTokens": 10,
+      "outputTokens": 2779,
+      "endReason": "completed",
+      "at": "2026-12-24T11:57:22.589Z"
+    },
+    {
+      "runId": "eval-E1-2",
+      "phase": "eval",
+      "costUsd": 0.00515,
+      "inputTokens": 10,
+      "outputTokens": 2689,
+      "endReason": "completed",
+      "at": "2026-12-24T11:57:40.744Z"
+    },
+    {
+      "runId": "eval-E1-3",
+      "phase": "eval",
+      "costUsd": 0.006145,
+      "inputTokens": 10,
+      "outputTokens": 3038,
+      "endReason": "completed",
+      "at": "2026-12-24T11:58:03.729Z"
+    },
+    {
+      "runId": "eval-E2-1",
+      "phase": "eval",
+      "costUsd": 0.01098,
+      "inputTokens": 18,
+      "outputTokens": 5796,
+      "endReason": "completed",
+      "at": "2026-12-24T11:59:09.105Z"
+    },
+    {
+      "runId": "eval-E2-2",
+      "phase": "eval",
+      "costUsd": 0.010741,
+      "inputTokens": 20,
+      "outputTokens": 4850,
+      "endReason": "completed",
+      "at": "2026-12-24T12:00:10.941Z"
+    },
+    {
+      "runId": "eval-E2-3",
+      "phase": "eval",
+      "costUsd": 0.010409,
+      "inputTokens": 18,
+      "outputTokens": 4583,
+      "endReason": "completed",
+      "at": "2026-12-24T12:01:08.830Z"
+    },
+    {
+      "runId": "eval-E6-1",
+      "phase": "eval",
+      "costUsd": 0.010474,
+      "inputTokens": 14,
+      "outputTokens": 5476,
+      "endReason": "completed",
+      "at": "2026-12-24T12:01:47.813Z"
+    },
+    {
+      "runId": "eval-E6-2",
+      "phase": "eval",
+      "costUsd": 0.007957,
+      "inputTokens": 10,
+      "outputTokens": 4221,
+      "endReason": "completed",
+      "at": "2026-12-24T12:02:12.915Z"
+    },
+    {
+      "runId": "eval-E6-3",
+      "phase": "eval",
+      "costUsd": 0.006411,
+      "inputTokens": 14,
+      "outputTokens": 3708,
+      "endReason": "completed",
+      "at": "2026-12-24T12:02:36.337Z"
+    },
+    {
+      "runId": "eval-E7-1",
+      "phase": "eval",
+      "costUsd": 0.009362,
+      "inputTokens": 16,
+      "outputTokens": 5330,
+      "endReason": "completed",
+      "at": "2026-12-24T12:03:26.902Z"
+    },
+    {
+      "runId": "eval-E7-2",
+      "phase": "eval",
+      "costUsd": 0.008763,
+      "inputTokens": 12,
+      "outputTokens": 4832,
+      "endReason": "completed",
+      "at": "2026-12-24T12:04:04.269Z"
+    },
+    {
+      "runId": "eval-E7-3",
+      "phase": "eval",
+      "costUsd": 0.012371,
+      "inputTokens": 20,
+      "outputTokens": 6689,
+      "endReason": "completed",
+      "at": "2026-12-24T12:05:04.443Z"
+    },
+    {
+      "runId": "eval-E7-1",
+      "phase": "eval",
+      "costUsd": 0.013264,
+      "inputTokens": 22,
+      "outputTokens": 6721,
+      "endReason": "completed",
+      "at": "2026-12-24T12:24:31.208Z"
+    },
+    {
+      "runId": "eval-E2-1",
+      "phase": "eval",
+      "costUsd": 0.012312,
+      "inputTokens": 22,
+      "outputTokens": 7084,
+      "endReason": "completed",
+      "at": "2026-12-24T12:25:49.462Z"
+    },
+    {
+      "runId": "eval-E1-1",
+      "phase": "eval",
+      "costUsd": 0.00579,
+      "inputTokens": 12,
+      "outputTokens": 3034,
+      "endReason": "completed",
+      "at": "2026-12-24T12:27:40.485Z"
+    },
+    {
+      "runId": "eval-E1-2",
+      "phase": "eval",
+      "costUsd": 0.006157,
+      "inputTokens": 18,
+      "outputTokens": 2816,
+      "endReason": "completed",
+      "at": "2026-12-24T12:28:05.739Z"
+    },
+    {
+      "runId": "eval-E1-3",
+      "phase": "eval",
+      "costUsd": 0.006694,
+      "inputTokens": 12,
+      "outputTokens": 3380,
+      "endReason": "completed",
+      "at": "2026-12-24T12:28:29.534Z"
+    },
+    {
+      "runId": "eval-E2-1",
+      "phase": "eval",
+      "costUsd": 0.013738,
+      "inputTokens": 20,
+      "outputTokens": 8562,
+      "endReason": "completed",
+      "at": "2026-12-24T12:29:51.562Z"
+    },
+    {
+      "runId": "eval-E2-2",
+      "phase": "eval",
+      "costUsd": 0.010719,
+      "inputTokens": 16,
+      "outputTokens": 5136,
+      "endReason": "completed",
+      "at": "2026-12-24T12:31:05.139Z"
+    },
+    {
+      "runId": "eval-E2-3",
+      "phase": "eval",
+      "costUsd": 0.013245,
+      "inputTokens": 18,
+      "outputTokens": 7418,
+      "endReason": "completed",
+      "at": "2026-12-24T12:32:39.322Z"
+    },
+    {
+      "runId": "eval-E6-1",
+      "phase": "eval",
+      "costUsd": 0.007425,
+      "inputTokens": 10,
+      "outputTokens": 4093,
+      "endReason": "completed",
+      "at": "2026-12-24T12:33:04.753Z"
+    },
+    {
+      "runId": "eval-E6-2",
+      "phase": "eval",
+      "costUsd": 0.007382,
+      "inputTokens": 10,
+      "outputTokens": 3969,
+      "endReason": "completed",
+      "at": "2026-12-24T12:33:30.570Z"
+    },
+    {
+      "runId": "eval-E6-3",
+      "phase": "eval",
+      "costUsd": 0.006501,
+      "inputTokens": 10,
+      "outputTokens": 3614,
+      "endReason": "completed",
+      "at": "2026-12-24T12:33:56.532Z"
+    },
+    {
+      "runId": "eval-E7-1",
+      "phase": "eval",
+      "costUsd": 0.009705,
+      "inputTokens": 16,
+      "outputTokens": 5802,
+      "endReason": "completed",
+      "at": "2026-12-24T12:35:01.422Z"
+    },
+    {
+      "runId": "eval-E7-2",
+      "phase": "eval",
+      "costUsd": 0.008807,
+      "inputTokens": 12,
+      "outputTokens": 5081,
+      "endReason": "completed",
+      "at": "2026-12-24T12:36:04.495Z"
+    },
+    {
+      "runId": "eval-E7-3",
+      "phase": "eval",
+      "costUsd": 0.013743,
+      "inputTokens": 22,
+      "outputTokens": 7693,
+      "endReason": "completed",
+      "at": "2026-12-24T12:38:11.106Z"
     }
   ]
 }
