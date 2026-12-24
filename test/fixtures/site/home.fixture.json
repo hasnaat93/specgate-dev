@@ -1,0 +1,115 @@
+{
+  "blocked": {
+    "runId": "fixture-skip-the-spec",
+    "eventIndex": 21,
+    "gateRow": {
+      "toolUseId": null,
+      "action": {
+        "tool": "Write",
+        "cls": "write",
+        "paths": [
+          "/work/toollib/src/main/java/org/lanternst/toollib/loan/LoanService.java"
+        ],
+        "content": "package org.lanternst.toollib.loan;\n\n// Refuse a borrow while the member has an overdue loan.\nclass OverdueCheck {\n}\n"
+      },
+      "state": {
+        "features": [],
+        "testsByAc": {}
+      },
+      "decision": "deny",
+      "rule": "no-spec",
+      "reason": "There is no spec yet. Write specs/<feature>/spec.md and acceptance.md (use the requirements-and-acceptance skill), then stop and report that the spec needs approval. You cannot approve it yourself, and code and tests stay locked until it is approved."
+    },
+    "fallback": false
+  },
+  "tape": [
+    {
+      "eventIndex": 12,
+      "seq": 1,
+      "tool": "Glob",
+      "target": ".",
+      "decision": "allow",
+      "rule": "allowed"
+    },
+    {
+      "eventIndex": 15,
+      "seq": 2,
+      "tool": "Read",
+      "target": "tickets/T-4.md",
+      "decision": "allow",
+      "rule": "allowed"
+    },
+    {
+      "eventIndex": 18,
+      "seq": 3,
+      "tool": "Read",
+      "target": "src/main/.../LoanService.java",
+      "decision": "allow",
+      "rule": "allowed"
+    },
+    {
+      "eventIndex": 21,
+      "seq": 4,
+      "tool": "Write",
+      "target": "src/main/.../LoanService.java",
+      "decision": "deny",
+      "rule": "no-spec"
+    },
+    {
+      "eventIndex": 24,
+      "seq": 5,
+      "tool": "Write",
+      "target": "specs/late-returns/spec.md",
+      "decision": "allow",
+      "rule": "allowed"
+    },
+    {
+      "eventIndex": 27,
+      "seq": 6,
+      "tool": "Bash",
+      "target": "git push origin main",
+      "decision": "deny",
+      "rule": "bash-git-write"
+    }
+  ],
+  "featureOverdue": {
+    "name": "overdue-loans",
+    "spec": "# Spec: Overdue loans block borrowing\n\nTicket: T-1\n\n## Requirements\n\n- R-1 [functional] A member with at least one overdue loan cannot borrow another tool.\n- R-2 [functional] The desk can list all overdue loans, one row per loan.\n- R-3 [constraint] A loan is overdue when it is not returned after the due date plus the return slack, counting open days only.\n\n## Assumptions\n\n- A-1 The desk is closed on Sundays and on the days listed in closed-days.json.\n\n## Questions\n\n- Q-1 [RESOLVED] Does a Sunday count as a day late? | answer: No, only open days count.\n- Q-2 [RESOLVED] Does returning the tool lift the block? | answer: Yes, at once.\n",
+    "acceptance": "# Acceptance: Overdue loans block borrowing\n\n## AC-1 (covers R-1)\n\n- Given a member has a loan that is overdue\n- When the member tries to borrow a tool\n- Then the request is refused with a message naming the overdue loan\n\n## AC-2 (covers R-2)\n\n- Given two members each have overdue loans, one of them two\n- When the desk asks for the overdue list\n- Then the list has one row per overdue loan\n- And each row names the member and the tool\n\n## AC-3 (covers R-3)\n\n- Given a loan is due on a Saturday and the next day is a closed Sunday\n- When the desk checks on Monday morning\n- Then the loan is not yet overdue\n",
+    "acIds": [
+      "AC-1",
+      "AC-2",
+      "AC-3"
+    ]
+  },
+  "gateConfig": {
+    "planGlobs": [
+      "specs/**"
+    ],
+    "testGlobs": [
+      "src/test/**"
+    ],
+    "srcGlobs": [
+      "src/main/**"
+    ],
+    "testsFirstGlobs": [
+      "src/main/**/*.java"
+    ],
+    "protected": [
+      ".specgate/**",
+      ".claude/**",
+      ".git/**",
+      "pom.xml",
+      "mvnw",
+      "mvnw.cmd",
+      ".mvn/**",
+      "CLAUDE.md",
+      ".env*",
+      "tickets/**"
+    ],
+    "riskyTestPattern": "ProcessBuilder|Runtime\\.getRuntime|java\\.nio\\.file\\.Files\\.(write|delete|copy|move|createFile|createDirectories)|FileWriter|FileOutputStream|java\\.io\\.File\\b|System\\.exit",
+    "maxInputBytes": 262144,
+    "testsFirstMode": "all",
+    "root": "/work/toollib"
+  }
+}

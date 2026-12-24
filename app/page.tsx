@@ -1,11 +1,7 @@
-import ExperimentProbe from '../components/ExperimentProbe';
+import HomeView from '../components/home';
 
+// The first screen is the product: a recorded denied call, then the model-free bench. Everything interactive is in
+// HomeView (a client component): the gate runs in the visitor's browser, there is no server and no API route.
 export default function Home() {
-  return (
-    <div className="wrap">
-      <h1>specgate-dev</h1>
-      <p>A Claude Code team that wants the agent held to a human-approved spec, with the rules enforced by hooks and not by prompts.</p>
-      <ExperimentProbe />
-    </div>
-  );
+  return <HomeView />;
 }

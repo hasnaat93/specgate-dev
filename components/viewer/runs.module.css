@@ -1,0 +1,16 @@
+.head { padding: 24px 0 8px; }
+.head h1 { margin-bottom: 8px; }
+.lead { color: var(--muted); max-width: 70ch; margin: 0 0 16px; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.row { border-bottom: 1px solid var(--rule); padding: 16px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; }
+.title { font-size: 18px; margin: 0 0 4px; }
+.title a { color: var(--ink); text-underline-offset: 3px; display: inline-block; min-height: 24px; }
+.id { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 0 0 8px; overflow-wrap: anywhere; }
+.why { margin: 0 0 8px; max-width: 70ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 600; }
+.chip { align-self: start; justify-self: end; border: 1px solid var(--rule); border-radius: var(--radius); padding: 6px 10px; background: #fff; }
+@media (max-width: 719px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .chip { justify-self: start; order: -1; }
+}

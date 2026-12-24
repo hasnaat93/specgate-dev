@@ -20,11 +20,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">Skip to content</a>
         <header className="site-head">
           <div className="wrap">
-            <Link className="brand" href="/">specgate-dev</Link>
+            <Link className="brand" href="/" prefetch={false}>specgate-dev</Link>
             <nav aria-label="Main">
-              <Link href="/">Try the gate</Link>
-              <Link href="/runs/">Recorded runs</Link>
-              <Link href="/plugin/">Plugin and evals</Link>
+              <Link href="/" prefetch={false}>Try the gate</Link>
+              <Link href="/runs/" prefetch={false}>Recorded runs</Link>
+              <Link href="/plugin/" prefetch={false}>Plugin and evals</Link>
             </nav>
           </div>
         </header>

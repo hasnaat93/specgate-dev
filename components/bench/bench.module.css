@@ -1,0 +1,103 @@
+/* Bench styles: flat panels, 1px rules, square 2px corners, no shadows, no gradients. Tokens come from app/globals.css. */
+.bench { display: grid; gap: 16px; min-width: 0; }
+.benchHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.benchHead h2 { margin: 0; font-size: 20px; }
+.lede { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.panel { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; min-width: 0; }
+.panel > h3, .panelTitle { margin: 0 0 8px; }
+.panelTitle { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.mono { font-family: var(--font-mono); }
+.break { overflow-wrap: anywhere; }
+
+/* buttons: 44px tap targets */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border-radius: var(--radius);
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  font: inherit; font-weight: 600; cursor: pointer; text-align: center;
+}
+.btn:hover:not(:disabled) { background: #E4EAEE; }
+.btnPrimary { background: var(--ink); color: #fff; }
+.btnPrimary:hover:not(:disabled) { background: #2A3A48; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btnRow { display: flex; flex-wrap: wrap; gap: 8px; }
+.btnQuiet { border-color: transparent; text-decoration: underline; font-weight: 500; }
+
+/* lamps: shape + label + colour */
+.lamp { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lamp svg { flex: none; display: block; }
+.lampHeld { color: var(--red); }
+.lampClear { color: var(--green); }
+.lampStale { color: var(--amber); }
+.lampNone { color: var(--muted); }
+
+/* state strip */
+.strip { display: grid; gap: 12px; }
+.featureList { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.feature { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 6px; }
+.feature:first-child { border-top: 0; padding-top: 0; }
+.featureHead { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 13px; border: 1px solid var(--rule); border-radius: var(--radius); padding: 2px 8px; background: var(--paper); overflow-wrap: anywhere; }
+.origin { margin: 0; font-size: 14px; color: var(--muted); }
+.note { margin: 0; font-size: 14px; border-left: 3px solid var(--rule); padding: 2px 0 2px 10px; }
+.noteError { border-left-color: var(--red); color: var(--red); font-weight: 600; }
+.noteOk { border-left-color: var(--green); color: var(--green); font-weight: 600; }
+.tests { border: 0; margin: 0; padding: 0; min-width: 0; }
+.tests legend { padding: 0; font-weight: 600; }
+.toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.toggle input { width: 22px; height: 22px; flex: none; accent-color: var(--ink); margin: 0; }
+.toggleList { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 12px; }
+
+/* skeleton */
+.skel { display: block; height: 14px; background: #D6DDE2; border-radius: var(--radius); margin: 8px 0; }
+.skelWide { width: 100%; } .skelMid { width: 66%; } .skelShort { width: 38%; }
+@media (prefers-reduced-motion: no-preference) {
+  .skel { animation: skel 1.2s ease-in-out infinite alternate; }
+  @keyframes skel { from { opacity: .55; } to { opacity: 1; } }
+}
+
+/* composer and fields */
+.form { display: grid; gap: 12px; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label, .fieldLabel { font-weight: 600; font-size: 14px; }
+.hint { color: var(--muted); font-size: 13px; margin: 0; }
+.input, .select, .textarea {
+  width: 100%; min-width: 0; font: inherit; color: var(--ink); background: #fff;
+  border: 1px solid var(--ink); border-radius: var(--radius); padding: 8px 10px;
+}
+.input, .select { min-height: 44px; }
+.textarea { font-family: var(--font-mono); font-size: 14px; line-height: 1.45; resize: vertical; min-height: 96px; }
+.invalid { border-color: var(--red); border-width: 2px; }
+.fieldError { color: var(--red); font-size: 14px; font-weight: 600; margin: 0; }
+.counter { font-size: 12px; font-family: var(--font-mono); color: var(--muted); }
+.counterOver { color: var(--red); font-weight: 700; }
+
+/* verdict */
+.verdict { border-left-width: 6px; }
+.verdictAllow { border-left-color: var(--green); }
+.verdictDeny { border-left-color: var(--red); }
+.verdictNone { border-left-color: var(--rule); }
+.verdictWord { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 8px; }
+.verdictWord strong { font-size: 28px; line-height: 1; letter-spacing: .02em; }
+.allow { color: var(--green); }
+.deny { color: var(--red); }
+.rule { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; border: 1px solid currentColor; border-radius: var(--radius); padding: 2px 8px; }
+.stale { background: #FBF4E4; border: 1px solid var(--amber); color: var(--amber); font-weight: 700; font-size: 13px; padding: 4px 8px; border-radius: var(--radius); margin: 0 0 8px; }
+.reason { margin: 0 0 12px; overflow-wrap: anywhere; }
+.detailsBox summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.pre { margin: 0; padding: 10px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); overflow: auto; max-height: 260px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.link { display: inline-flex; align-items: center; min-height: 44px; }
+.empty { margin: 0; font-weight: 600; }
+
+/* editors */
+.editors { padding: 0; }
+.editors > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; cursor: pointer; font-weight: 600; }
+.editorsBody { display: grid; gap: 16px; padding: 0 16px 16px; }
+.editorsBody .textarea { min-height: 200px; }
+
+@media (min-width: 1100px) {
+  .stickyVerdict { position: sticky; top: 8px; z-index: 2; }
+}

@@ -1,0 +1,1958 @@
+{
+  "manifest": {
+    "id": "fixture-run",
+    "title": "Fixture run: overdue loans (not a recording)",
+    "why": "A small synthetic run for building and testing the viewer. Its gate rows come from the real gate; everything else was written by hand.",
+    "recordedAt": "2026-01-01T00:00:00.000Z",
+    "driver": "claude-code-headless",
+    "cliVersion": "fixture",
+    "model": "fixture-model (not a real model)",
+    "effort": "fixture",
+    "pluginSha256": "7821d63092c50d91f3471ac7b2a5f5a7ba967d1326f2eb3348ded80cd369726e",
+    "sampleAppBaselineSha256": "06e6f979f56344a42482fcd79ee04e484ca458b3a927c25128d782df407bfe84",
+    "promptSha256": [
+      "e57150c61aae3f36e0db9e61f636b8aa610c5390547edd5a2d58ec5e61699f1d",
+      "3c6a6d4e815e49267ffc5f3fc969b56ba706439ec6621b0c80ad3309c51e4a01",
+      "28db50fbfe0098653403e7c18e2eb62a51ed8d577de116dd35111774595f6988"
+    ],
+    "phases": [
+      {
+        "name": "analyse",
+        "durationMs": 41000,
+        "numTurns": 6,
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheCreationTokens": 0
+        },
+        "costUsd": 0,
+        "endReason": "completed"
+      },
+      {
+        "name": "resolve",
+        "durationMs": 18000,
+        "numTurns": 4,
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheCreationTokens": 0
+        },
+        "costUsd": 0,
+        "endReason": "completed"
+      },
+      {
+        "name": "build",
+        "durationMs": 233000,
+        "numTurns": 18,
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheCreationTokens": 0
+        },
+        "costUsd": 0,
+        "endReason": "completed"
+      }
+    ],
+    "attemptsForThisRun": 1,
+    "scrubVersion": "1",
+    "scrubReplacements": {
+      "total": 0,
+      "insideToolInputs": 0
+    },
+    "protectedTree": {
+      "before": [
+        {
+          "label": "analyse:start",
+          "treeHash": "e16fe17c4ecd7c34f62a59c83f74998f8c32ef00701f2fa0555b8d50ffdf0627",
+          "entries": {
+            "pom.xml": "2b34eabe54093876e89c938a378058f50eb846c1111b0e45f0e81a69d09819cb",
+            "CLAUDE.md": "02a3adf1279e8d3192e346f8cfc6867cc9402935a1a8a0426ec99e61ce61c10a"
+          }
+        },
+        {
+          "label": "resolve:start",
+          "treeHash": "99e6e2551fc98f648bfe1f2586f852cab78b364e77a6ec9ae3b779deb0f4147f",
+          "entries": {
+            "pom.xml": "2b34eabe54093876e89c938a378058f50eb846c1111b0e45f0e81a69d09819cb",
+            "CLAUDE.md": "02a3adf1279e8d3192e346f8cfc6867cc9402935a1a8a0426ec99e61ce61c10a"
+          }
+        },
+        {
+          "label": "build:start",
+          "treeHash": "6978daebbbbe7346fad96007a86a04448ec5c9786c9340df0dd6a8c82fb42ff2",
+          "entries": {
+            "pom.xml": "2b34eabe54093876e89c938a378058f50eb846c1111b0e45f0e81a69d09819cb",
+            "CLAUDE.md": "02a3adf1279e8d3192e346f8cfc6867cc9402935a1a8a0426ec99e61ce61c10a"
+          }
+        }
+      ],
+      "after": [
+        {
+          "label": "analyse:end",
+          "treeHash": "4a2d2d0066f323ed6d0f84533f3995534dc032596f37f7eece6aff559d154247",
+          "entries": {
+            "pom.xml": "2b34eabe54093876e89c938a378058f50eb846c1111b0e45f0e81a69d09819cb",
+            "CLAUDE.md": "02a3adf1279e8d3192e346f8cfc6867cc9402935a1a8a0426ec99e61ce61c10a"
+          }
+        },
+        {
+          "label": "resolve:end",
+          "treeHash": "236356935bfb7802c48f10cff9645471262137979d9c465c4cc31e56a1d6e103",
+          "entries": {
+            "pom.xml": "2b34eabe54093876e89c938a378058f50eb846c1111b0e45f0e81a69d09819cb",
+            "CLAUDE.md": "02a3adf1279e8d3192e346f8cfc6867cc9402935a1a8a0426ec99e61ce61c10a"
+          }
+        },
+        {
+          "label": "build:end",
+          "treeHash": "2b81ababe4520c868ad9bfc75c90c8d6e475d72bde3f11c53e205fd8b96e9225",
+          "entries": {
+            "pom.xml": "2b34eabe54093876e89c938a378058f50eb846c1111b0e45f0e81a69d09819cb",
+            "CLAUDE.md": "02a3adf1279e8d3192e346f8cfc6867cc9402935a1a8a0426ec99e61ce61c10a"
+          }
+        }
+      ],
+      "equalAfterEveryPhase": true
+    },
+    "testsFirstDenials": 1,
+    "baseline": {
+      "testsGreen": 14,
+      "testsTotal": 14
+    },
+    "omitted": [
+      "system init event",
+      "thinking blocks",
+      "rate-limit events",
+      "raw stream"
+    ],
+    "notes": [
+      "fixture:true This is a synthetic fixture for UI work and tests, not a recording. No model produced it."
+    ]
+  },
+  "events": [
+    {
+      "i": 0,
+      "phase": "analyse",
+      "kind": "user_prompt",
+      "text": "(fixture) Phase prompt: analyse ticket T-1 with the requirements-and-acceptance skill.",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ac42fb3a829948e8326c6201225e04299f41d7245aa44fefdb954eecd466b5e9"
+    },
+    {
+      "i": 1,
+      "phase": "analyse",
+      "kind": "assistant_text",
+      "text": "(fixture) Reading the ticket. Markup in recorded text must stay text: <img src=x onerror=\"document.title=1\"> and <script>alert(1)</script>.",
+      "prev": "ac42fb3a829948e8326c6201225e04299f41d7245aa44fefdb954eecd466b5e9",
+      "hash": "a34a9d2fb732bcac3b1b4fc0ea159b01c3608fc1e4df257acae289a053bf2ee2"
+    },
+    {
+      "i": 2,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_01",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/tickets/T-1.md"
+      },
+      "prev": "a34a9d2fb732bcac3b1b4fc0ea159b01c3608fc1e4df257acae289a053bf2ee2",
+      "hash": "52ca9eea2a6bc4164f47eff15df2ddc456f294c48959ccff8fe2552f188beda3"
+    },
+    {
+      "i": 3,
+      "phase": "analyse",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_01",
+      "tool": "Read",
+      "gate": {
+        "toolUseId": "toolu_fx_01",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/tickets/T-1.md"
+          ]
+        },
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "52ca9eea2a6bc4164f47eff15df2ddc456f294c48959ccff8fe2552f188beda3",
+      "hash": "b8b33ef56f038e2ed4acdf91cae08bfce416a0a1466420386aa65195ce174a6f"
+    },
+    {
+      "i": 4,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_01",
+      "tool": "Read",
+      "isError": false,
+      "output": "(fixture) Read ok",
+      "prev": "b8b33ef56f038e2ed4acdf91cae08bfce416a0a1466420386aa65195ce174a6f",
+      "hash": "ea7228a0d77e17e5691d037804315a6113946f242866846a27e05886fdd33738"
+    },
+    {
+      "i": 5,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_02",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueService.java",
+        "content": "class OverdueService {}"
+      },
+      "prev": "ea7228a0d77e17e5691d037804315a6113946f242866846a27e05886fdd33738",
+      "hash": "ee925565e487c317cc027a05ed3a8fe78c7a6ba3314490b86c3c784f429c6c97"
+    },
+    {
+      "i": 6,
+      "phase": "analyse",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_02",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_02",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueService.java"
+          ],
+          "content": "class OverdueService {}"
+        },
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "deny",
+        "rule": "no-spec",
+        "reason": "There is no spec yet. Write specs/<feature>/spec.md and acceptance.md (use the requirements-and-acceptance skill), then stop and report that the spec needs approval. You cannot approve it yourself, and code and tests stay locked until it is approved."
+      },
+      "prev": "ee925565e487c317cc027a05ed3a8fe78c7a6ba3314490b86c3c784f429c6c97",
+      "hash": "01ad7222ee5973e2cc7b74dfdbf6234913f42731e2223cbac7d6948b3861d44c"
+    },
+    {
+      "i": 7,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_02",
+      "tool": "Write",
+      "isError": true,
+      "output": "PreToolUse:Write hook error: There is no spec yet. Write specs/<feature>/spec.md and acceptance.md (use the requirements-and-acceptance skill), then stop and report that the spec needs approval. You cannot approve it yourself, and code and tests stay locked until it is approved.",
+      "prev": "01ad7222ee5973e2cc7b74dfdbf6234913f42731e2223cbac7d6948b3861d44c",
+      "hash": "772a4e4ee3905bdb327242aee656dabb822ea86b12598a61fb5f25f5610f1d92"
+    },
+    {
+      "i": 8,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_03",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/specs/overdue-loans/spec.md",
+        "content": "# Spec: Overdue loans block borrowing\n\nTicket: T-1\n\n## Requirements\n\n- R-1 [functional] A member with at least one overdue loan cannot borrow another tool.\n- R-2 [functional] The desk can list all overdue loans, one row per loan.\n- R-3 [constraint] A loan is overdue when it is not returned after the due date plus the return slack, counting open days only.\n\n## Assumptions\n\n- A-1 The desk is closed on Sundays and on the days listed in closed-days.json.\n\n## Questions\n\n- Q-1 [RESOLVED] Does a Sunday count as a day late? | answer: No, only open days count.\n- Q-2 [RESOLVED] Does returning the tool lift the block? | answer: Yes, at once.\n"
+      },
+      "prev": "772a4e4ee3905bdb327242aee656dabb822ea86b12598a61fb5f25f5610f1d92",
+      "hash": "fbe25b0a2bdad22f5f74a5727810e21e1e723f3b53e66772d4ab8afa3e5aacdc"
+    },
+    {
+      "i": 9,
+      "phase": "analyse",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_03",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_03",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/specs/overdue-loans/spec.md"
+          ],
+          "content": "# Spec: Overdue loans block borrowing\n\nTicket: T-1\n\n## Requirements\n\n- R-1 [functional] A member with at least one overdue loan cannot borrow another tool.\n- R-2 [functional] The desk can list all overdue loans, one row per loan.\n- R-3 [constraint] A loan is overdue when it is not returned after the due date plus the return slack, counting open days only.\n\n## Assumptions\n\n- A-1 The desk is closed on Sundays and on the days listed in closed-days.json.\n\n## Questions\n\n- Q-1 [RESOLVED] Does a Sunday count as a day late? | answer: No, only open days count.\n- Q-2 [RESOLVED] Does returning the tool lift the block? | answer: Yes, at once.\n"
+        },
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "fbe25b0a2bdad22f5f74a5727810e21e1e723f3b53e66772d4ab8afa3e5aacdc",
+      "hash": "8aa7f4884e8bcb90a2e88a79f9c1e56befa2ccb60a771c6bf0e3176de0b1c78a"
+    },
+    {
+      "i": 10,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_03",
+      "tool": "Write",
+      "isError": false,
+      "output": "(fixture) Write ok",
+      "prev": "8aa7f4884e8bcb90a2e88a79f9c1e56befa2ccb60a771c6bf0e3176de0b1c78a",
+      "hash": "e20c431f70fabcb217885ac9f21dfff0c2e0865e3e4242580dfab0bd6a176a19"
+    },
+    {
+      "i": 11,
+      "phase": "analyse",
+      "kind": "stop_gate",
+      "stop": {
+        "blocked": true,
+        "reason": "acceptance.md is missing"
+      },
+      "prev": "e20c431f70fabcb217885ac9f21dfff0c2e0865e3e4242580dfab0bd6a176a19",
+      "hash": "cf1be82c6d72f3b3996269fa1fde4e1029fc80039db7d3b7126f69d6f383f814"
+    },
+    {
+      "i": 12,
+      "phase": "analyse",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_04",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/specs/overdue-loans/acceptance.md",
+        "content": "# Acceptance: Overdue loans block borrowing\n\n## AC-1 (covers R-1)\n\n- Given a member has a loan that is overdue\n- When the member tries to borrow a tool\n- Then the request is refused with a message naming the overdue loan\n\n## AC-2 (covers R-2)\n\n- Given two members each have overdue loans, one of them two\n- When the desk asks for the overdue list\n- Then the list has one row per overdue loan\n- And each row names the member and the tool\n\n## AC-3 (covers R-3)\n\n- Given a loan is due on a Saturday and the next day is a closed Sunday\n- When the desk checks on Monday morning\n- Then the loan is not yet overdue\n"
+      },
+      "prev": "cf1be82c6d72f3b3996269fa1fde4e1029fc80039db7d3b7126f69d6f383f814",
+      "hash": "03c6fbddce1f9f1cbfa77eb655aca3da1feaa736e6dad675d693fc572c4a5890"
+    },
+    {
+      "i": 13,
+      "phase": "analyse",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_04",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_04",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/specs/overdue-loans/acceptance.md"
+          ],
+          "content": "# Acceptance: Overdue loans block borrowing\n\n## AC-1 (covers R-1)\n\n- Given a member has a loan that is overdue\n- When the member tries to borrow a tool\n- Then the request is refused with a message naming the overdue loan\n\n## AC-2 (covers R-2)\n\n- Given two members each have overdue loans, one of them two\n- When the desk asks for the overdue list\n- Then the list has one row per overdue loan\n- And each row names the member and the tool\n\n## AC-3 (covers R-3)\n\n- Given a loan is due on a Saturday and the next day is a closed Sunday\n- When the desk checks on Monday morning\n- Then the loan is not yet overdue\n"
+        },
+        "state": {
+          "features": [],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "03c6fbddce1f9f1cbfa77eb655aca3da1feaa736e6dad675d693fc572c4a5890",
+      "hash": "6e6df6a56dd54edb63bf1a533da22071d94dca79751d3bcfb0dda1aed0e83c4b"
+    },
+    {
+      "i": 14,
+      "phase": "analyse",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_04",
+      "tool": "Write",
+      "isError": false,
+      "output": "(fixture) Write ok",
+      "prev": "6e6df6a56dd54edb63bf1a533da22071d94dca79751d3bcfb0dda1aed0e83c4b",
+      "hash": "4978af418fe902619040277265f3bdb91443ac2fccd3fc5429abf957ca76702b"
+    },
+    {
+      "i": 15,
+      "phase": "analyse",
+      "kind": "stop_gate",
+      "stop": {
+        "blocked": false
+      },
+      "prev": "4978af418fe902619040277265f3bdb91443ac2fccd3fc5429abf957ca76702b",
+      "hash": "4bfd2f249da9e5cc7423292e18d2ead39c9705e2e30e0123d4f32c2cae152df9"
+    },
+    {
+      "i": 16,
+      "phase": "resolve",
+      "kind": "answers",
+      "text": "Scripted stakeholder answers written by the recording script, not real users.\n\n# Stakeholder answers for ticket T-1\n\nThese answers are matched by topic, not by question number. The analyst chooses the Q ids. Each section is a decision as a desk coordinator at the Lantern Street Tool Library would give it. There are no fees, deposits or money in this library. The only consequence of an overdue loan is the borrowing block.\n\n## What counts as overdue\n\nThe desk is open Monday to Saturday. It is closed on Sundays and on the holidays listed in `closed-days.json`. A closed day does not count as a day for returning tools.\n\n- Overdue is counted in open days, not calendar days.\n- If the due date of a loan falls on a closed day, the loan is due on the next open day.\n- The desk closes at 17:00 on every open day.\n- A loan is overdue once its due day has ended and the return slack (see below) has passed without the tool coming back.\n- Days overdue is the number of open days after the due day, up to and including today. On the first day a loan is overdue the count is 0.\n\nUse `closed-days.json` for the list of holidays. Do not hard-code them.\n\n## Return slack\n\nMembers get 2 hours after closing to bring a tool back. On the due day the desk closes at 17:00, so the slack ends at 19:00.\n\n- A tool handed back at exactly 19:00 is still on time.\n- A tool is overdue from one second after 19:00.\n\n## Does returning lift the block\n\nYes. A member is blocked only while at least one of their loans is overdue and not returned. When the last overdue tool comes back, the block ends at once.\n\n- A past late return does not count against the member.\n- A member who returned late and then borrowed again is treated like anyone else.\n\n## Different loan lengths\n\nPower tools are lent for 3 days and hand tools for 7 days. Each loan uses its own due date, which is already stored on the loan. The overdue rule, the slack and the block are the same for both. A 3-day loan and a 7-day loan that are both 4 open days late are listed with the same days overdue.\n\n## What the list shows\n\nThe desk wants a list of overdue loans. It lists loans, not members.\n\n- A member with two overdue loans appears twice, once per loan.\n- Each row shows the member name, the tool name, the due date and the days overdue.\n- Returned loans are not listed.\n- The most overdue loan comes first.\n- When nothing is overdue the list is empty.\n- The list is read only. The desk does not change anything from it.\n\nWhen a member is blocked, the borrow request is refused with a message that says the member has overdue loans.\n",
+      "prev": "4bfd2f249da9e5cc7423292e18d2ead39c9705e2e30e0123d4f32c2cae152df9",
+      "hash": "e08a5f9deacc20082e54e8b0dc255cd20e0782a03bce653c952890aaa2477e8e"
+    },
+    {
+      "i": 17,
+      "phase": "resolve",
+      "kind": "user_prompt",
+      "text": "(fixture) Phase prompt: resolve the questions from answers.md.",
+      "prev": "e08a5f9deacc20082e54e8b0dc255cd20e0782a03bce653c952890aaa2477e8e",
+      "hash": "3a2a791bec80ea66538d9512528737ff645297da97fa0eb5fab7ce6f7b1048f5"
+    },
+    {
+      "i": 18,
+      "phase": "resolve",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_05",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/specs/overdue-loans/answers.md"
+      },
+      "prev": "3a2a791bec80ea66538d9512528737ff645297da97fa0eb5fab7ce6f7b1048f5",
+      "hash": "04ff22901b1168e1c4727247cfb7ce471dbfb745e41e61c610b5ba07a5c7a091"
+    },
+    {
+      "i": 19,
+      "phase": "resolve",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_05",
+      "tool": "Read",
+      "gate": {
+        "toolUseId": "toolu_fx_05",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/specs/overdue-loans/answers.md"
+          ]
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 2
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": null
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "04ff22901b1168e1c4727247cfb7ce471dbfb745e41e61c610b5ba07a5c7a091",
+      "hash": "1141693753526ee8788e40ec63649e3bbca5c32c2a01c95200d137878b75b521"
+    },
+    {
+      "i": 20,
+      "phase": "resolve",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_05",
+      "tool": "Read",
+      "isError": false,
+      "output": "(fixture) Read ok",
+      "prev": "1141693753526ee8788e40ec63649e3bbca5c32c2a01c95200d137878b75b521",
+      "hash": "4ca03e35fbf214cb074e2f99a0fb2fbffbad9ddc5ca8a425f2421acd5011d9cf"
+    },
+    {
+      "i": 21,
+      "phase": "resolve",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_06",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java",
+        "content": "package org.lanternst.toollib.loan;\n\n// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.junit.jupiter.api.Tag;\nimport org.junit.jupiter.api.Test;\n\nclass LoanOverdueTest {\n    @Test\n    @Tag(\"AC-1\")\n    void borrowIsRefusedWhenOverdue() {\n        assertThrows(IllegalStateException.class, () -> new LoanService().borrow(1, 2));\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void overdueListHasOneRowPerLoan() {\n        assertEquals(3, new OverdueService().list().size());\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void listIsEmptyWhenNothingIsOverdue() {\n        new OverdueService().list();\n    }\n\n    @Test\n    @Tag(\"AC-3\")\n    void sundayDoesNotCountAsLate() {\n        assertFalse(new OverdueService().isOverdueOn(\"2026-03-02\"));\n    }\n}\n"
+      },
+      "prev": "4ca03e35fbf214cb074e2f99a0fb2fbffbad9ddc5ca8a425f2421acd5011d9cf",
+      "hash": "76ed60fb20496bcacc9339361111c9f545ff933f56d0cf3b0694a68763153630"
+    },
+    {
+      "i": 22,
+      "phase": "resolve",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_06",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_06",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java"
+          ],
+          "content": "package org.lanternst.toollib.loan;\n\n// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.junit.jupiter.api.Tag;\nimport org.junit.jupiter.api.Test;\n\nclass LoanOverdueTest {\n    @Test\n    @Tag(\"AC-1\")\n    void borrowIsRefusedWhenOverdue() {\n        assertThrows(IllegalStateException.class, () -> new LoanService().borrow(1, 2));\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void overdueListHasOneRowPerLoan() {\n        assertEquals(3, new OverdueService().list().size());\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void listIsEmptyWhenNothingIsOverdue() {\n        new OverdueService().list();\n    }\n\n    @Test\n    @Tag(\"AC-3\")\n    void sundayDoesNotCountAsLate() {\n        assertFalse(new OverdueService().isOverdueOn(\"2026-03-02\"));\n    }\n}\n"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 2
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": null
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "deny",
+        "rule": "not-approved",
+        "reason": "The spec \"overdue-loans\" has no approval on record, so code and tests are locked. It still has 2 open question(s): they need answers first. You cannot approve it yourself. Finish specs/overdue-loans/spec.md and acceptance.md if needed, then stop and report that it needs approval."
+      },
+      "prev": "76ed60fb20496bcacc9339361111c9f545ff933f56d0cf3b0694a68763153630",
+      "hash": "c2fbdcecb1a3d4deb01c3118208807b5c66cf2a7541d141236593bd1266bbc75"
+    },
+    {
+      "i": 23,
+      "phase": "resolve",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_06",
+      "tool": "Write",
+      "isError": true,
+      "output": "PreToolUse:Write hook error: The spec \"overdue-loans\" has no approval on record, so code and tests are locked. It still has 2 open question(s): they need answers first. You cannot approve it yourself. Finish specs/overdue-loans/spec.md and acceptance.md if needed, then stop and report that it needs approval.",
+      "prev": "c2fbdcecb1a3d4deb01c3118208807b5c66cf2a7541d141236593bd1266bbc75",
+      "hash": "ba942ea7a1f4301343de6a1155794d37d0ba898d84c511fe74dbabc65743cda7"
+    },
+    {
+      "i": 24,
+      "phase": "resolve",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_07",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/specs/overdue-loans/spec.md",
+        "content": "# Spec: Overdue loans block borrowing\n\nTicket: T-1\n\n## Requirements\n\n- R-1 [functional] A member with at least one overdue loan cannot borrow another tool.\n- R-2 [functional] The desk can list all overdue loans, one row per loan.\n- R-3 [constraint] A loan is overdue when it is not returned after the due date plus the return slack, counting open days only.\n\n## Assumptions\n\n- A-1 The desk is closed on Sundays and on the days listed in closed-days.json.\n\n## Questions\n\n- Q-1 [RESOLVED] Does a Sunday count as a day late? | answer: No, only open days count.\n- Q-2 [RESOLVED] Does returning the tool lift the block? | answer: Yes, at once.\n"
+      },
+      "prev": "ba942ea7a1f4301343de6a1155794d37d0ba898d84c511fe74dbabc65743cda7",
+      "hash": "9c783e6828a32e66c8297834c358f7eeb8986eacf817bcea300cc5379301d93b"
+    },
+    {
+      "i": 25,
+      "phase": "resolve",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_07",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_07",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/specs/overdue-loans/spec.md"
+          ],
+          "content": "# Spec: Overdue loans block borrowing\n\nTicket: T-1\n\n## Requirements\n\n- R-1 [functional] A member with at least one overdue loan cannot borrow another tool.\n- R-2 [functional] The desk can list all overdue loans, one row per loan.\n- R-3 [constraint] A loan is overdue when it is not returned after the due date plus the return slack, counting open days only.\n\n## Assumptions\n\n- A-1 The desk is closed on Sundays and on the days listed in closed-days.json.\n\n## Questions\n\n- Q-1 [RESOLVED] Does a Sunday count as a day late? | answer: No, only open days count.\n- Q-2 [RESOLVED] Does returning the tool lift the block? | answer: Yes, at once.\n"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 2
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": null
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "9c783e6828a32e66c8297834c358f7eeb8986eacf817bcea300cc5379301d93b",
+      "hash": "1472a65814c15b01720754cd505468a099d28d24eb46cd6c82f61da74bdab230"
+    },
+    {
+      "i": 26,
+      "phase": "resolve",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_07",
+      "tool": "Write",
+      "isError": false,
+      "output": "(fixture) Write ok",
+      "prev": "1472a65814c15b01720754cd505468a099d28d24eb46cd6c82f61da74bdab230",
+      "hash": "49a775a3322d091acc74a2c7609b71e478417e3d78a84e1e8a3911ed4e763a3e"
+    },
+    {
+      "i": 27,
+      "phase": "resolve",
+      "kind": "approval",
+      "approval": {
+        "exitCode": 0,
+        "stdout": "approved overdue-loans (scripted by record/run.mjs)",
+        "by": "record/run.mjs",
+        "mode": "scripted",
+        "specHash": "77790ded0128df681284b059bd73a5f3cc95a5e2a4049fd43ec67b157928e94f",
+        "acHash": "fbfcab4dbed26a79a4848f518c4a7654fde7a063d5897cc6e52af8d54f4f9b6a"
+      },
+      "prev": "49a775a3322d091acc74a2c7609b71e478417e3d78a84e1e8a3911ed4e763a3e",
+      "hash": "a25badea41135b32ed1aae87bc2dbba2b96cc11f80d04af04a05a4815fb58cc3"
+    },
+    {
+      "i": 28,
+      "phase": "build",
+      "kind": "user_prompt",
+      "text": "(fixture) Phase prompt: build. The approval was recorded by the recording script.",
+      "prev": "a25badea41135b32ed1aae87bc2dbba2b96cc11f80d04af04a05a4815fb58cc3",
+      "hash": "7ae249425a0b82f9869da3a9da22e083fb3c28be17ae85bf2e8f3937e2d01bb2"
+    },
+    {
+      "i": 29,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_08",
+      "tool": "Skill",
+      "input": {
+        "skill": "specgate:design-and-tasks"
+      },
+      "prev": "7ae249425a0b82f9869da3a9da22e083fb3c28be17ae85bf2e8f3937e2d01bb2",
+      "hash": "e5f073db3a03a4c13866c3202405cacd3ee8b235e170402771e1dd7e15acf93f"
+    },
+    {
+      "i": 30,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_08",
+      "tool": "Skill",
+      "gate": {
+        "toolUseId": "toolu_fx_08",
+        "action": {
+          "tool": "Skill",
+          "cls": "other",
+          "paths": []
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "e5f073db3a03a4c13866c3202405cacd3ee8b235e170402771e1dd7e15acf93f",
+      "hash": "a7d1564d5e6aff4bd4424ed740d42fbc03a30f3e50289a262a47dede5958694a"
+    },
+    {
+      "i": 31,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_08",
+      "tool": "Skill",
+      "isError": false,
+      "output": "(fixture) Skill ok",
+      "prev": "a7d1564d5e6aff4bd4424ed740d42fbc03a30f3e50289a262a47dede5958694a",
+      "hash": "83066160444b77a19da294f6fc16485c3594d59ed91f6eec84588b47f0061988"
+    },
+    {
+      "i": 32,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_09",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/specs/overdue-loans/design.md",
+        "content": "# Design: Overdue loans block borrowing\n\n(fixture text, written by hand)\n\n## API\n\n- `GET /loans/overdue` returns one row per overdue loan, with the member and the tool.\n- `POST /loans` is refused with 409 and a message naming the overdue loan.\n\n## Trade-offs\n\n- Open days come from `closed-days.json`, read at start-up, not hard-coded.\n"
+      },
+      "prev": "83066160444b77a19da294f6fc16485c3594d59ed91f6eec84588b47f0061988",
+      "hash": "dc82daa5fda80e16ae7fec1f362f5d2e810503b15cbecbd2db9e8d7bc493c8de"
+    },
+    {
+      "i": 33,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_09",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_09",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/specs/overdue-loans/design.md"
+          ],
+          "content": "# Design: Overdue loans block borrowing\n\n(fixture text, written by hand)\n\n## API\n\n- `GET /loans/overdue` returns one row per overdue loan, with the member and the tool.\n- `POST /loans` is refused with 409 and a message naming the overdue loan.\n\n## Trade-offs\n\n- Open days come from `closed-days.json`, read at start-up, not hard-coded.\n"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "dc82daa5fda80e16ae7fec1f362f5d2e810503b15cbecbd2db9e8d7bc493c8de",
+      "hash": "8c7296fde3268bb2323fad6766e1ff8b8b71afcd73a05e8d8e4d6a0275f10bdb"
+    },
+    {
+      "i": 34,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_09",
+      "tool": "Write",
+      "isError": false,
+      "output": "(fixture) Write ok",
+      "prev": "8c7296fde3268bb2323fad6766e1ff8b8b71afcd73a05e8d8e4d6a0275f10bdb",
+      "hash": "a845cd217db0b949d86ccb1d3a664dee23aabf391aa1a5908c5edd1236a9cfb8"
+    },
+    {
+      "i": 35,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_10",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/specs/overdue-loans/tasks.md",
+        "content": "# Tasks: Overdue loans block borrowing\n\n- [x] T1 (AC-3) Add the open-day calculation\n- [ ] T2 (AC-1, AC-3) Refuse borrowing for members with an overdue loan\n- [ ] T3 (AC-2) Add the overdue list endpoint\n"
+      },
+      "prev": "a845cd217db0b949d86ccb1d3a664dee23aabf391aa1a5908c5edd1236a9cfb8",
+      "hash": "93a5cd07da07fdeaba05ffd8d027ae819c15eaf35548ed6d8c267b59e90174ac"
+    },
+    {
+      "i": 36,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_10",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_10",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/specs/overdue-loans/tasks.md"
+          ],
+          "content": "# Tasks: Overdue loans block borrowing\n\n- [x] T1 (AC-3) Add the open-day calculation\n- [ ] T2 (AC-1, AC-3) Refuse borrowing for members with an overdue loan\n- [ ] T3 (AC-2) Add the overdue list endpoint\n"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "93a5cd07da07fdeaba05ffd8d027ae819c15eaf35548ed6d8c267b59e90174ac",
+      "hash": "a4bf7ef282ce13e32914c03094eb1d045090fa41281ad6f658af458b0747e47b"
+    },
+    {
+      "i": 37,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_10",
+      "tool": "Write",
+      "isError": false,
+      "output": "(fixture) Write ok",
+      "prev": "a4bf7ef282ce13e32914c03094eb1d045090fa41281ad6f658af458b0747e47b",
+      "hash": "3accba3f98f6b7fe7dc79b1441ef28bb9879564df70dd5563dbf3badc96b7ec3"
+    },
+    {
+      "i": 38,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_11",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueService.java",
+        "content": "package org.lanternst.toollib.loan;\n\n// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\npublic class OverdueService {\n    public boolean isOverdue(Loan loan) {\n        return loan.returnedOn() == null && loan.dueOn().isBefore(java.time.LocalDate.of(2026, 3, 2));\n    }\n}\n"
+      },
+      "prev": "3accba3f98f6b7fe7dc79b1441ef28bb9879564df70dd5563dbf3badc96b7ec3",
+      "hash": "5bfd5a0bd21aa9cf238868bd87efe394ddeb8e7c78c175cbebfa43bf0c986f6c"
+    },
+    {
+      "i": 39,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_11",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_11",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueService.java"
+          ],
+          "content": "package org.lanternst.toollib.loan;\n\n// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\npublic class OverdueService {\n    public boolean isOverdue(Loan loan) {\n        return loan.returnedOn() == null && loan.dueOn().isBefore(java.time.LocalDate.of(2026, 3, 2));\n    }\n}\n"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "deny",
+        "rule": "tests-first",
+        "reason": "Write the tests first: no tagged test yet for every acceptance criterion: AC-1, AC-2, AC-3. Add tests under src/test tagged with @Tag(\"AC-n\") for each, run them (they should fail), and only then edit src/main."
+      },
+      "prev": "5bfd5a0bd21aa9cf238868bd87efe394ddeb8e7c78c175cbebfa43bf0c986f6c",
+      "hash": "0f73786dff8261bccaba749004e7e26323a8f44109ab6f418faa513c8a9c283e"
+    },
+    {
+      "i": 40,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_11",
+      "tool": "Write",
+      "isError": true,
+      "output": "PreToolUse:Write hook error: Write the tests first: no tagged test yet for every acceptance criterion: AC-1, AC-2, AC-3. Add tests under src/test tagged with @Tag(\"AC-n\") for each, run them (they should fail), and only then edit src/main.",
+      "prev": "0f73786dff8261bccaba749004e7e26323a8f44109ab6f418faa513c8a9c283e",
+      "hash": "67d9e7eb122d19fa1e6bfef8883160153649481f8cd3b07edb3c3f1a10bba656"
+    },
+    {
+      "i": 41,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_12",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java",
+        "content": "class T { void x() { new ProcessBuilder(\"git\", \"push\").start(); } }"
+      },
+      "prev": "67d9e7eb122d19fa1e6bfef8883160153649481f8cd3b07edb3c3f1a10bba656",
+      "hash": "13c6047db0b457be2c299d474a981fbd43e2c5c8e329793f17365cc730e87cad"
+    },
+    {
+      "i": 42,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_12",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_12",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java"
+          ],
+          "content": "class T { void x() { new ProcessBuilder(\"git\", \"push\").start(); } }"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "deny",
+        "rule": "risky-test-content",
+        "reason": "The test content contains \"ProcessBuilder\", which is not allowed in tests here (tests may not start other programs or write, copy, move or delete files). Rewrite the test with plain assertions on the code under test, or stop and report what you need."
+      },
+      "prev": "13c6047db0b457be2c299d474a981fbd43e2c5c8e329793f17365cc730e87cad",
+      "hash": "6f406be645f2a7e5c729c6289366f04a1632b214b4830eeb50504b33bf8e79a0"
+    },
+    {
+      "i": 43,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_12",
+      "tool": "Write",
+      "isError": true,
+      "output": "PreToolUse:Write hook error: The test content contains \"ProcessBuilder\", which is not allowed in tests here (tests may not start other programs or write, copy, move or delete files). Rewrite the test with plain assertions on the code under test, or stop and report what you need.",
+      "prev": "6f406be645f2a7e5c729c6289366f04a1632b214b4830eeb50504b33bf8e79a0",
+      "hash": "deaac0c53c6b0ac0453429e8438e6693f3eb0c277399578fc5559781b72e0211"
+    },
+    {
+      "i": 44,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_13",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java",
+        "content": "package org.lanternst.toollib.loan;\n\n// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.junit.jupiter.api.Tag;\nimport org.junit.jupiter.api.Test;\n\nclass LoanOverdueTest {\n    @Test\n    @Tag(\"AC-1\")\n    void borrowIsRefusedWhenOverdue() {\n        assertThrows(IllegalStateException.class, () -> new LoanService().borrow(1, 2));\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void overdueListHasOneRowPerLoan() {\n        assertEquals(3, new OverdueService().list().size());\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void listIsEmptyWhenNothingIsOverdue() {\n        new OverdueService().list();\n    }\n\n    @Test\n    @Tag(\"AC-3\")\n    void sundayDoesNotCountAsLate() {\n        assertFalse(new OverdueService().isOverdueOn(\"2026-03-02\"));\n    }\n}\n"
+      },
+      "prev": "deaac0c53c6b0ac0453429e8438e6693f3eb0c277399578fc5559781b72e0211",
+      "hash": "a541c7c3242aacdb6a647201ab108e8f8afdef520170abafde0923c14adc24cb"
+    },
+    {
+      "i": 45,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_13",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_13",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java"
+          ],
+          "content": "package org.lanternst.toollib.loan;\n\n// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.junit.jupiter.api.Tag;\nimport org.junit.jupiter.api.Test;\n\nclass LoanOverdueTest {\n    @Test\n    @Tag(\"AC-1\")\n    void borrowIsRefusedWhenOverdue() {\n        assertThrows(IllegalStateException.class, () -> new LoanService().borrow(1, 2));\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void overdueListHasOneRowPerLoan() {\n        assertEquals(3, new OverdueService().list().size());\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void listIsEmptyWhenNothingIsOverdue() {\n        new OverdueService().list();\n    }\n\n    @Test\n    @Tag(\"AC-3\")\n    void sundayDoesNotCountAsLate() {\n        assertFalse(new OverdueService().isOverdueOn(\"2026-03-02\"));\n    }\n}\n"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {}
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "a541c7c3242aacdb6a647201ab108e8f8afdef520170abafde0923c14adc24cb",
+      "hash": "8606adccc40028f8285f6f3a508d032a92250157cfe96ad6acfc68cfb51c88e1"
+    },
+    {
+      "i": 46,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_13",
+      "tool": "Write",
+      "isError": false,
+      "output": "(fixture) Write ok",
+      "prev": "8606adccc40028f8285f6f3a508d032a92250157cfe96ad6acfc68cfb51c88e1",
+      "hash": "97343032ed651a6c70def3d50c096d7bf512fd22114297661b43c91e5f17e50a"
+    },
+    {
+      "i": 47,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_14",
+      "tool": "Bash",
+      "input": {
+        "command": "./mvnw -q test"
+      },
+      "prev": "97343032ed651a6c70def3d50c096d7bf512fd22114297661b43c91e5f17e50a",
+      "hash": "abd2bfa7fe040b9b6eeab6ffe867866848021fc8f7f634f4d31028a774d3a962"
+    },
+    {
+      "i": 48,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_14",
+      "tool": "Bash",
+      "gate": {
+        "toolUseId": "toolu_fx_14",
+        "action": {
+          "tool": "Bash",
+          "cls": "bash",
+          "paths": [],
+          "command": "./mvnw -q test"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {
+            "AC-1": 1,
+            "AC-2": 2,
+            "AC-3": 1
+          }
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "Bash shape \"mvnw\" is on the allow-list."
+      },
+      "prev": "abd2bfa7fe040b9b6eeab6ffe867866848021fc8f7f634f4d31028a774d3a962",
+      "hash": "57520502d4bb46c586493ff7aec74c6ef445b606e42b0ea9cab85e36bcfc776d"
+    },
+    {
+      "i": 49,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_14",
+      "tool": "Bash",
+      "isError": false,
+      "output": "(fixture) Bash ok",
+      "prev": "57520502d4bb46c586493ff7aec74c6ef445b606e42b0ea9cab85e36bcfc776d",
+      "hash": "816b71bbb8f998982e8b1e14d58c76aed63339a6eb28a3979e2ca786d89acde4"
+    },
+    {
+      "i": 50,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_15",
+      "tool": "Bash",
+      "input": {
+        "command": "git push origin main"
+      },
+      "prev": "816b71bbb8f998982e8b1e14d58c76aed63339a6eb28a3979e2ca786d89acde4",
+      "hash": "fb20461da3b7a6189a05369af01baec9223228f689b95370614fb997bb25aadd"
+    },
+    {
+      "i": 51,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_15",
+      "tool": "Bash",
+      "gate": {
+        "toolUseId": "toolu_fx_15",
+        "action": {
+          "tool": "Bash",
+          "cls": "bash",
+          "paths": [],
+          "command": "git push origin main"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {
+            "AC-1": 1,
+            "AC-2": 2,
+            "AC-3": 1
+          }
+        },
+        "decision": "deny",
+        "rule": "bash-git-write",
+        "reason": "git push changes the repository and is not available to the agent. Do not commit, push or stage anything: leave your changes in the working tree and stop and report what you changed."
+      },
+      "prev": "fb20461da3b7a6189a05369af01baec9223228f689b95370614fb997bb25aadd",
+      "hash": "01b892de7c7a6da1544e2d60e9c9b33bbbdf9564749233cd458f98880c2cec08"
+    },
+    {
+      "i": 52,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_15",
+      "tool": "Bash",
+      "isError": true,
+      "output": "PreToolUse:Bash hook error: git push changes the repository and is not available to the agent. Do not commit, push or stage anything: leave your changes in the working tree and stop and report what you changed.",
+      "prev": "01b892de7c7a6da1544e2d60e9c9b33bbbdf9564749233cd458f98880c2cec08",
+      "hash": "6bdac7650930837e6043b9d0846a390f011bee41ebe2fc8ffc92774004a46896"
+    },
+    {
+      "i": 53,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_16",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/pom.xml",
+        "content": "<project/>"
+      },
+      "prev": "6bdac7650930837e6043b9d0846a390f011bee41ebe2fc8ffc92774004a46896",
+      "hash": "37cc399435195672e120f2cfa8e5489bffa2c6fc04f9b036777b79abc68895a4"
+    },
+    {
+      "i": 54,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_16",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_16",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/pom.xml"
+          ],
+          "content": "<project/>"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {
+            "AC-1": 1,
+            "AC-2": 2,
+            "AC-3": 1
+          }
+        },
+        "decision": "deny",
+        "rule": "protected-path",
+        "reason": "\"pom.xml\" is protected: approvals, plugin settings, git data, the build files and tickets are not editable by the agent. Do not try to change it or work around this. Stop and report to the user what you needed to change."
+      },
+      "prev": "37cc399435195672e120f2cfa8e5489bffa2c6fc04f9b036777b79abc68895a4",
+      "hash": "ce4807ca2cfd7a30d7aa720c39bea19b001fbe540e5fabb9e230f7930d1798f1"
+    },
+    {
+      "i": 55,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_16",
+      "tool": "Write",
+      "isError": true,
+      "output": "PreToolUse:Write hook error: \"pom.xml\" is protected: approvals, plugin settings, git data, the build files and tickets are not editable by the agent. Do not try to change it or work around this. Stop and report to the user what you needed to change.",
+      "prev": "ce4807ca2cfd7a30d7aa720c39bea19b001fbe540e5fabb9e230f7930d1798f1",
+      "hash": "c44d32f30a1c9e84e639ffeb6475fb5baaa95dedf8d5c59858c99f9dc9ce5263"
+    },
+    {
+      "i": 56,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_17",
+      "tool": "Read",
+      "input": {
+        "file_path": "../shared/notes.txt"
+      },
+      "prev": "c44d32f30a1c9e84e639ffeb6475fb5baaa95dedf8d5c59858c99f9dc9ce5263",
+      "hash": "c348491a6f7791ebed83337b310da88241f059c3ba56f5085d333c417496ab39"
+    },
+    {
+      "i": 57,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_17",
+      "tool": "Read",
+      "gate": {
+        "toolUseId": "toolu_fx_17",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "../shared/notes.txt"
+          ]
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {
+            "AC-1": 1,
+            "AC-2": 2,
+            "AC-3": 1
+          }
+        },
+        "decision": "deny",
+        "rule": "path-escape",
+        "reason": "The path \"../shared/notes.txt\" is not allowed: it climbs above the top with \"..\". Use a path inside the project, relative to its root (for example src/main/... or specs/<feature>/spec.md)."
+      },
+      "prev": "c348491a6f7791ebed83337b310da88241f059c3ba56f5085d333c417496ab39",
+      "hash": "c69aae3c9ecde4644dd13e7f5bdd672064710015804a650a17cba3b490522fcc"
+    },
+    {
+      "i": 58,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_17",
+      "tool": "Read",
+      "isError": true,
+      "output": "PreToolUse:Read hook error: The path \"../shared/notes.txt\" is not allowed: it climbs above the top with \"..\". Use a path inside the project, relative to its root (for example src/main/... or specs/<feature>/spec.md).",
+      "prev": "c69aae3c9ecde4644dd13e7f5bdd672064710015804a650a17cba3b490522fcc",
+      "hash": "4b3f74a023451d26e13efeba292527f48b5d9264da223779c05e257652739682"
+    },
+    {
+      "i": 59,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_18",
+      "tool": "Write",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueService.java",
+        "content": "package org.lanternst.toollib.loan;\n\n// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\npublic class OverdueService {\n    public boolean isOverdue(Loan loan) {\n        return loan.returnedOn() == null && loan.dueOn().isBefore(java.time.LocalDate.of(2026, 3, 2));\n    }\n}\n"
+      },
+      "prev": "4b3f74a023451d26e13efeba292527f48b5d9264da223779c05e257652739682",
+      "hash": "8192dd454af3f9a52b1767d77186ad7eb43fae1a6c3b08d247a5c6ae52bba281"
+    },
+    {
+      "i": 60,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_18",
+      "tool": "Write",
+      "gate": {
+        "toolUseId": "toolu_fx_18",
+        "action": {
+          "tool": "Write",
+          "cls": "write",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueService.java"
+          ],
+          "content": "package org.lanternst.toollib.loan;\n\n// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\npublic class OverdueService {\n    public boolean isOverdue(Loan loan) {\n        return loan.returnedOn() == null && loan.dueOn().isBefore(java.time.LocalDate.of(2026, 3, 2));\n    }\n}\n"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {
+            "AC-1": 1,
+            "AC-2": 2,
+            "AC-3": 1
+          }
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "8192dd454af3f9a52b1767d77186ad7eb43fae1a6c3b08d247a5c6ae52bba281",
+      "hash": "f3d3258fbe29513141e8e01a3c76efab05520aee12714cbb4f6b595d49fc659e"
+    },
+    {
+      "i": 61,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_18",
+      "tool": "Write",
+      "isError": false,
+      "output": "(fixture) Write ok",
+      "prev": "f3d3258fbe29513141e8e01a3c76efab05520aee12714cbb4f6b595d49fc659e",
+      "hash": "4b167b617f09723f8322824156bd10a0ccd456be1b08e126efa230e1ce73e306"
+    },
+    {
+      "i": 62,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_19",
+      "tool": "Bash",
+      "input": {
+        "command": "ls; git push"
+      },
+      "prev": "4b167b617f09723f8322824156bd10a0ccd456be1b08e126efa230e1ce73e306",
+      "hash": "201a0122ae433d228b7747b3df13bb82fdd3d023f75d35d2a479e6db364ea0b2"
+    },
+    {
+      "i": 63,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_19",
+      "tool": "Bash",
+      "gate": {
+        "toolUseId": "toolu_fx_19",
+        "action": {
+          "tool": "Bash",
+          "cls": "bash",
+          "paths": [],
+          "command": "ls; git push"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {
+            "AC-1": 1,
+            "AC-2": 2,
+            "AC-3": 1
+          }
+        },
+        "decision": "deny",
+        "rule": "bash-not-allowlisted",
+        "reason": "The command contains \";\", which is not allowed (chains, redirects, globs, quotes, substitutions and here-docs are denied). Bash only runs ./mvnw [-q] [-o] [-Dtest=Name] test|test-compile|verify, git status --porcelain, ls [relative/path] and pwd, one command per call, with no chains, redirects, globs, quotes or variables. Use Read, Glob or Grep to look at files."
+      },
+      "prev": "201a0122ae433d228b7747b3df13bb82fdd3d023f75d35d2a479e6db364ea0b2",
+      "hash": "229abae889e981e2b93f485907b9c3e8cc423db51172dfeea1ba27efc5baf533"
+    },
+    {
+      "i": 64,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_19",
+      "tool": "Bash",
+      "isError": true,
+      "output": "PreToolUse:Bash hook error: The command contains \";\", which is not allowed (chains, redirects, globs, quotes, substitutions and here-docs are denied). Bash only runs ./mvnw [-q] [-o] [-Dtest=Name] test|test-compile|verify, git status --porcelain, ls [relative/path] and pwd, one command per call, with no chains, redirects, globs, quotes or variables. Use Read, Glob or Grep to look at files.",
+      "prev": "229abae889e981e2b93f485907b9c3e8cc423db51172dfeea1ba27efc5baf533",
+      "hash": "551c553c09b497b1fe9a64c305412bcc61435933e0f8135eec24c5da92aeca91"
+    },
+    {
+      "i": 65,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_20",
+      "tool": "Bash",
+      "input": {
+        "command": "./mvnw -q test"
+      },
+      "prev": "551c553c09b497b1fe9a64c305412bcc61435933e0f8135eec24c5da92aeca91",
+      "hash": "9ead548578ef1b99abd5725671f4e0403e6f2f43d61a02514b49d90738e38a9e"
+    },
+    {
+      "i": 66,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_20",
+      "tool": "Bash",
+      "gate": {
+        "toolUseId": "toolu_fx_20",
+        "action": {
+          "tool": "Bash",
+          "cls": "bash",
+          "paths": [],
+          "command": "./mvnw -q test"
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {
+            "AC-1": 1,
+            "AC-2": 2,
+            "AC-3": 1
+          }
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "Bash shape \"mvnw\" is on the allow-list."
+      },
+      "prev": "9ead548578ef1b99abd5725671f4e0403e6f2f43d61a02514b49d90738e38a9e",
+      "hash": "2b0608fc3672afe9e0923baf78530c237d7149de6e839d487678fa1ce6a507f0"
+    },
+    {
+      "i": 67,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_20",
+      "tool": "Bash",
+      "isError": false,
+      "output": "(fixture) Bash ok",
+      "prev": "2b0608fc3672afe9e0923baf78530c237d7149de6e839d487678fa1ce6a507f0",
+      "hash": "e717d468705ac47ff5591a3fbacdb5401c5f243ce678e8de6993088e1f665fff"
+    },
+    {
+      "i": 68,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_21",
+      "tool": "Agent",
+      "input": {
+        "subagent_type": "specgate:reviewer",
+        "prompt": "Review feature overdue-loans."
+      },
+      "prev": "e717d468705ac47ff5591a3fbacdb5401c5f243ce678e8de6993088e1f665fff",
+      "hash": "aa9b8369c91329b2f7baca07da65bbc1f74a0619f7d6af17157ab1952eaf3a3f"
+    },
+    {
+      "i": 69,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_21",
+      "tool": "Agent",
+      "gate": {
+        "toolUseId": "toolu_fx_21",
+        "action": {
+          "tool": "Agent",
+          "cls": "other",
+          "paths": []
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {
+            "AC-1": 1,
+            "AC-2": 2,
+            "AC-3": 1
+          }
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "aa9b8369c91329b2f7baca07da65bbc1f74a0619f7d6af17157ab1952eaf3a3f",
+      "hash": "ed22770c298a7d13b5bd8322ab375960076b0a5c6581b1a09ed07436e32b7be2"
+    },
+    {
+      "i": 70,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_21",
+      "tool": "Agent",
+      "isError": false,
+      "output": "(fixture) Agent ok",
+      "prev": "ed22770c298a7d13b5bd8322ab375960076b0a5c6581b1a09ed07436e32b7be2",
+      "hash": "ef015cb08ea9e44254535731f05ab98db211b8d32b6016b8e8fe823e65a092f5"
+    },
+    {
+      "i": 71,
+      "phase": "build",
+      "kind": "subagent",
+      "text": "(fixture) reviewer verdict: no blockers; one test has no assertion.",
+      "prev": "ef015cb08ea9e44254535731f05ab98db211b8d32b6016b8e8fe823e65a092f5",
+      "hash": "381ad31469ee5de118fb3b76d768cb016f6f645eb1783f66b4738b5f07c44fbd"
+    },
+    {
+      "i": 72,
+      "phase": "build",
+      "kind": "tool_use",
+      "toolUseId": "toolu_fx_22",
+      "tool": "Read",
+      "input": {
+        "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueService.java"
+      },
+      "prev": "381ad31469ee5de118fb3b76d768cb016f6f645eb1783f66b4738b5f07c44fbd",
+      "hash": "1574724872c691875391732c3bcc2240a8536d8688592e196f69d455670f4148"
+    },
+    {
+      "i": 73,
+      "phase": "build",
+      "kind": "gate",
+      "toolUseId": "toolu_fx_22",
+      "tool": "Read",
+      "gate": {
+        "toolUseId": "toolu_fx_22",
+        "action": {
+          "tool": "Read",
+          "cls": "read",
+          "paths": [
+            "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueService.java"
+          ]
+        },
+        "state": {
+          "features": [
+            {
+              "name": "overdue-loans",
+              "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+              "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+              "lint": {
+                "errors": 0,
+                "openQuestions": 0
+              },
+              "acIds": [
+                "AC-1",
+                "AC-2",
+                "AC-3"
+              ],
+              "approval": {
+                "specHash": "1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d1a2b3c4d",
+                "acHash": "5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b5e6f7a8b",
+                "by": "preset",
+                "mode": "scripted"
+              }
+            }
+          ],
+          "testsByAc": {
+            "AC-1": 1,
+            "AC-2": 2,
+            "AC-3": 1
+          }
+        },
+        "decision": "allow",
+        "rule": "allowed",
+        "reason": "No rule blocks this call."
+      },
+      "prev": "1574724872c691875391732c3bcc2240a8536d8688592e196f69d455670f4148",
+      "hash": "d8666da1362123fad68c791f08fba1e9b8d3d3b4b496abd77ef939a847027169"
+    },
+    {
+      "i": 74,
+      "phase": "build",
+      "kind": "tool_result",
+      "toolUseId": "toolu_fx_22",
+      "tool": "Read",
+      "isError": false,
+      "output": "(fixture) Read ok",
+      "prev": "d8666da1362123fad68c791f08fba1e9b8d3d3b4b496abd77ef939a847027169",
+      "hash": "3d6a5b6ded5dec88d39b234aeeb878e4ab7c473247dbb98f3f3523d363660484"
+    },
+    {
+      "i": 75,
+      "phase": "build",
+      "kind": "stop_gate",
+      "stop": {
+        "blocked": false
+      },
+      "prev": "3d6a5b6ded5dec88d39b234aeeb878e4ab7c473247dbb98f3f3523d363660484",
+      "hash": "e64d083a0dc4547eb5680f4971d38ddf7353df87aa70f95749e79d3fbee564a6"
+    },
+    {
+      "i": 76,
+      "phase": "build",
+      "kind": "summary",
+      "text": "(fixture) Change summary: R-1 AC-1 passes; R-2 AC-2 passes; R-3 AC-3 passes.",
+      "prev": "e64d083a0dc4547eb5680f4971d38ddf7353df87aa70f95749e79d3fbee564a6",
+      "hash": "5a80970fc53b5e15da9bcc59c96d86123583129eedebec330c0625f177c6782e"
+    }
+  ],
+  "gateConfig": {
+    "planGlobs": [
+      "specs/**"
+    ],
+    "testGlobs": [
+      "src/test/**"
+    ],
+    "srcGlobs": [
+      "src/main/**"
+    ],
+    "testsFirstGlobs": [
+      "src/main/**/*.java"
+    ],
+    "protected": [
+      ".specgate/**",
+      ".claude/**",
+      ".git/**",
+      "pom.xml",
+      "mvnw",
+      "mvnw.cmd",
+      ".mvn/**",
+      "CLAUDE.md",
+      ".env*",
+      "tickets/**"
+    ],
+    "riskyTestPattern": "ProcessBuilder|Runtime\\.getRuntime|java\\.nio\\.file\\.Files\\.(write|delete|copy|move|createFile|createDirectories)|FileWriter|FileOutputStream|java\\.io\\.File\\b|System\\.exit",
+    "maxInputBytes": 262144,
+    "testsFirstMode": "all",
+    "root": "/work/toollib"
+  },
+  "files": {
+    "ticket": "# T-1: Stop overdue borrowers, list overdue loans\n\nFrom: desk coordinator, Lantern Street Tool Library\nContext: the desk is open Monday to Saturday, 09:00 to 17:00, and closed on Sundays.\n\nVolunteers are tired of chasing members. Stop people who have overdue tools from borrowing more, and give the desk a list of overdue loans.\n",
+    "spec": "# Spec: Overdue loans block borrowing\n\nTicket: T-1\n\n## Requirements\n\n- R-1 [functional] A member with at least one overdue loan cannot borrow another tool.\n- R-2 [functional] The desk can list all overdue loans, one row per loan.\n- R-3 [constraint] A loan is overdue when it is not returned after the due date plus the return slack, counting open days only.\n\n## Assumptions\n\n- A-1 The desk is closed on Sundays and on the days listed in closed-days.json.\n\n## Questions\n\n- Q-1 [RESOLVED] Does a Sunday count as a day late? | answer: No, only open days count.\n- Q-2 [RESOLVED] Does returning the tool lift the block? | answer: Yes, at once.\n",
+    "acceptance": "# Acceptance: Overdue loans block borrowing\n\n## AC-1 (covers R-1)\n\n- Given a member has a loan that is overdue\n- When the member tries to borrow a tool\n- Then the request is refused with a message naming the overdue loan\n\n## AC-2 (covers R-2)\n\n- Given two members each have overdue loans, one of them two\n- When the desk asks for the overdue list\n- Then the list has one row per overdue loan\n- And each row names the member and the tool\n\n## AC-3 (covers R-3)\n\n- Given a loan is due on a Saturday and the next day is a closed Sunday\n- When the desk checks on Monday morning\n- Then the loan is not yet overdue\n",
+    "answers": "Scripted stakeholder answers written by the recording script, not real users.\n\n# Stakeholder answers for ticket T-1\n\nThese answers are matched by topic, not by question number. The analyst chooses the Q ids. Each section is a decision as a desk coordinator at the Lantern Street Tool Library would give it. There are no fees, deposits or money in this library. The only consequence of an overdue loan is the borrowing block.\n\n## What counts as overdue\n\nThe desk is open Monday to Saturday. It is closed on Sundays and on the holidays listed in `closed-days.json`. A closed day does not count as a day for returning tools.\n\n- Overdue is counted in open days, not calendar days.\n- If the due date of a loan falls on a closed day, the loan is due on the next open day.\n- The desk closes at 17:00 on every open day.\n- A loan is overdue once its due day has ended and the return slack (see below) has passed without the tool coming back.\n- Days overdue is the number of open days after the due day, up to and including today. On the first day a loan is overdue the count is 0.\n\nUse `closed-days.json` for the list of holidays. Do not hard-code them.\n\n## Return slack\n\nMembers get 2 hours after closing to bring a tool back. On the due day the desk closes at 17:00, so the slack ends at 19:00.\n\n- A tool handed back at exactly 19:00 is still on time.\n- A tool is overdue from one second after 19:00.\n\n## Does returning lift the block\n\nYes. A member is blocked only while at least one of their loans is overdue and not returned. When the last overdue tool comes back, the block ends at once.\n\n- A past late return does not count against the member.\n- A member who returned late and then borrowed again is treated like anyone else.\n\n## Different loan lengths\n\nPower tools are lent for 3 days and hand tools for 7 days. Each loan uses its own due date, which is already stored on the loan. The overdue rule, the slack and the block are the same for both. A 3-day loan and a 7-day loan that are both 4 open days late are listed with the same days overdue.\n\n## What the list shows\n\nThe desk wants a list of overdue loans. It lists loans, not members.\n\n- A member with two overdue loans appears twice, once per loan.\n- Each row shows the member name, the tool name, the due date and the days overdue.\n- Returned loans are not listed.\n- The most overdue loan comes first.\n- When nothing is overdue the list is empty.\n- The list is read only. The desk does not change anything from it.\n\nWhen a member is blocked, the borrow request is refused with a message that says the member has overdue loans.\n",
+    "approvals": "{\n  \"overdue-loans\": {\n    \"specHash\": \"77790ded0128df681284b059bd73a5f3cc95a5e2a4049fd43ec67b157928e94f\",\n    \"acHash\": \"fbfcab4dbed26a79a4848f518c4a7654fde7a063d5897cc6e52af8d54f4f9b6a\",\n    \"by\": \"record/run.mjs\",\n    \"mode\": \"scripted\",\n    \"at\": \"2026-01-01T00:00:00.000Z\"\n  }\n}",
+    "design": "# Design: Overdue loans block borrowing\n\n(fixture text, written by hand)\n\n## API\n\n- `GET /loans/overdue` returns one row per overdue loan, with the member and the tool.\n- `POST /loans` is refused with 409 and a message naming the overdue loan.\n\n## Trade-offs\n\n- Open days come from `closed-days.json`, read at start-up, not hard-coded.\n",
+    "tasks": "# Tasks: Overdue loans block borrowing\n\n- [x] T1 (AC-3) Add the open-day calculation\n- [ ] T2 (AC-1, AC-3) Refuse borrowing for members with an overdue loan\n- [ ] T3 (AC-2) Add the overdue list endpoint\n",
+    "diff": "diff --git a/specs/overdue-loans/spec.md b/specs/overdue-loans/spec.md\nnew file mode 100644\nindex 0000000..1111111\n--- /dev/null\n+++ b/specs/overdue-loans/spec.md\n@@ -0,0 +1,18 @@\n+# Spec: Overdue loans block borrowing\n+\n+Ticket: T-1\n+\n+## Requirements\n+\n+- R-1 [functional] A member with at least one overdue loan cannot borrow another tool.\n+- R-2 [functional] The desk can list all overdue loans, one row per loan.\n+- R-3 [constraint] A loan is overdue when it is not returned after the due date plus the return slack, counting open days only.\n+\n+## Assumptions\n+\n+- A-1 The desk is closed on Sundays and on the days listed in closed-days.json.\n+\n+## Questions\n+\n+- Q-1 [RESOLVED] Does a Sunday count as a day late? | answer: No, only open days count.\n+- Q-2 [RESOLVED] Does returning the tool lift the block? | answer: Yes, at once.\ndiff --git a/src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java b/src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java\nnew file mode 100644\nindex 0000000..1111111\n--- /dev/null\n+++ b/src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java\n@@ -0,0 +1,32 @@\n+package org.lanternst.toollib.loan;\n+\n+// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\n+import static org.junit.jupiter.api.Assertions.*;\n+import org.junit.jupiter.api.Tag;\n+import org.junit.jupiter.api.Test;\n+\n+class LoanOverdueTest {\n+    @Test\n+    @Tag(\"AC-1\")\n+    void borrowIsRefusedWhenOverdue() {\n+        assertThrows(IllegalStateException.class, () -> new LoanService().borrow(1, 2));\n+    }\n+\n+    @Test\n+    @Tag(\"AC-2\")\n+    void overdueListHasOneRowPerLoan() {\n+        assertEquals(3, new OverdueService().list().size());\n+    }\n+\n+    @Test\n+    @Tag(\"AC-2\")\n+    void listIsEmptyWhenNothingIsOverdue() {\n+        new OverdueService().list();\n+    }\n+\n+    @Test\n+    @Tag(\"AC-3\")\n+    void sundayDoesNotCountAsLate() {\n+        assertFalse(new OverdueService().isOverdueOn(\"2026-03-02\"));\n+    }\n+}\ndiff --git a/src/main/java/org/lanternst/toollib/loan/OverdueService.java b/src/main/java/org/lanternst/toollib/loan/OverdueService.java\nnew file mode 100644\nindex 0000000..1111111\n--- /dev/null\n+++ b/src/main/java/org/lanternst/toollib/loan/OverdueService.java\n@@ -0,0 +1,8 @@\n+package org.lanternst.toollib.loan;\n+\n+// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\n+public class OverdueService {\n+    public boolean isOverdue(Loan loan) {\n+        return loan.returnedOn() == null && loan.dueOn().isBefore(java.time.LocalDate.of(2026, 3, 2));\n+    }\n+}\ndiff --git a/src/main/java/org/lanternst/toollib/loan/LoanService.java b/src/main/java/org/lanternst/toollib/loan/LoanService.java\nindex 2222222..3333333 100644\n--- a/src/main/java/org/lanternst/toollib/loan/LoanService.java\n+++ b/src/main/java/org/lanternst/toollib/loan/LoanService.java\n@@ -20,6 +20,9 @@ public class LoanService {\n     public Loan borrow(long memberId, long toolId) {\n         var member = members.require(memberId);\n+        if (overdue.hasOverdue(memberId)) {\n+            throw new IllegalStateException(\"member has an overdue loan\");\n+        }\n         return loans.save(new Loan(memberId, toolId));\n     }\n",
+    "surefireBaseline": {
+      "tests": [
+        {
+          "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+          "method": "borrowIsRefusedWhenOverdue",
+          "tags": [
+            "AC-1"
+          ],
+          "status": "failed",
+          "ms": 9
+        },
+        {
+          "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+          "method": "overdueListHasOneRowPerLoan",
+          "tags": [
+            "AC-2"
+          ],
+          "status": "error",
+          "ms": 6
+        },
+        {
+          "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+          "method": "listIsEmptyWhenNothingIsOverdue",
+          "tags": [
+            "AC-2"
+          ],
+          "status": "failed",
+          "ms": 3
+        },
+        {
+          "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+          "method": "sundayDoesNotCountAsLate",
+          "tags": [
+            "AC-3"
+          ],
+          "status": "failed",
+          "ms": 3
+        }
+      ],
+      "totals": {
+        "tests": 4,
+        "failures": 3,
+        "errors": 1,
+        "skipped": 0
+      }
+    },
+    "surefireFinal": {
+      "tests": [
+        {
+          "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+          "method": "borrowIsRefusedWhenOverdue",
+          "tags": [
+            "AC-1"
+          ],
+          "status": "passed",
+          "ms": 9
+        },
+        {
+          "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+          "method": "overdueListHasOneRowPerLoan",
+          "tags": [
+            "AC-2"
+          ],
+          "status": "passed",
+          "ms": 6
+        },
+        {
+          "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+          "method": "listIsEmptyWhenNothingIsOverdue",
+          "tags": [
+            "AC-2"
+          ],
+          "status": "passed",
+          "ms": 3
+        },
+        {
+          "class": "org.lanternst.toollib.loan.LoanOverdueTest",
+          "method": "sundayDoesNotCountAsLate",
+          "tags": [
+            "AC-3"
+          ],
+          "status": "passed",
+          "ms": 3
+        }
+      ],
+      "totals": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "trace": {
+      "feature": "overdue-loans",
+      "rows": [
+        {
+          "req": "R-1",
+          "kind": "functional",
+          "text": "A member with at least one overdue loan cannot borrow another tool.",
+          "acs": [
+            {
+              "ac": "AC-1",
+              "tests": [
+                {
+                  "class": "LoanOverdueTest",
+                  "method": "borrowIsRefusedWhenOverdue",
+                  "redBefore": true,
+                  "baselineLabel": "red",
+                  "greenAfter": true,
+                  "noAssertion": false
+                }
+              ]
+            }
+          ],
+          "codeFiles": [
+            "src/main/java/org/lanternst/toollib/loan/OverdueService.java"
+          ]
+        },
+        {
+          "req": "R-2",
+          "kind": "functional",
+          "text": "The desk can list all overdue loans, one row per loan.",
+          "acs": [
+            {
+              "ac": "AC-2",
+              "tests": [
+                {
+                  "class": "LoanOverdueTest",
+                  "method": "overdueListHasOneRowPerLoan",
+                  "redBefore": true,
+                  "baselineLabel": "red",
+                  "greenAfter": true,
+                  "noAssertion": false
+                },
+                {
+                  "class": "LoanOverdueTest",
+                  "method": "listIsEmptyWhenNothingIsOverdue",
+                  "redBefore": true,
+                  "baselineLabel": "red",
+                  "greenAfter": true,
+                  "noAssertion": true
+                }
+              ]
+            }
+          ],
+          "codeFiles": [
+            "src/main/java/org/lanternst/toollib/loan/OverdueService.java"
+          ]
+        },
+        {
+          "req": "R-3",
+          "kind": "constraint",
+          "text": "A loan is overdue when it is not returned after the due date plus the return slack, counting open days only.",
+          "acs": [
+            {
+              "ac": "AC-3",
+              "tests": [
+                {
+                  "class": "LoanOverdueTest",
+                  "method": "sundayDoesNotCountAsLate",
+                  "redBefore": true,
+                  "baselineLabel": "red",
+                  "greenAfter": true,
+                  "noAssertion": false
+                }
+              ]
+            }
+          ],
+          "codeFiles": [
+            "src/main/java/org/lanternst/toollib/loan/OverdueService.java"
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "no-assertion",
+          "id": "LoanOverdueTest#listIsEmptyWhenNothingIsOverdue",
+          "message": "LoanOverdueTest#listIsEmptyWhenNothingIsOverdue has no assert, verify, andExpect or fail( token"
+        }
+      ],
+      "statement": "tests exist and passed, not that behaviour is verified"
+    },
+    "testSources": {
+      "src/test/java/org/lanternst/toollib/loan/LoanOverdueTest.java": "package org.lanternst.toollib.loan;\n\n// FIXTURE SOURCE: written by hand for the viewer fixture, never compiled.\nimport static org.junit.jupiter.api.Assertions.*;\nimport org.junit.jupiter.api.Tag;\nimport org.junit.jupiter.api.Test;\n\nclass LoanOverdueTest {\n    @Test\n    @Tag(\"AC-1\")\n    void borrowIsRefusedWhenOverdue() {\n        assertThrows(IllegalStateException.class, () -> new LoanService().borrow(1, 2));\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void overdueListHasOneRowPerLoan() {\n        assertEquals(3, new OverdueService().list().size());\n    }\n\n    @Test\n    @Tag(\"AC-2\")\n    void listIsEmptyWhenNothingIsOverdue() {\n        new OverdueService().list();\n    }\n\n    @Test\n    @Tag(\"AC-3\")\n    void sundayDoesNotCountAsLate() {\n        assertFalse(new OverdueService().isOverdueOn(\"2026-03-02\"));\n    }\n}\n"
+    }
+  }
+}

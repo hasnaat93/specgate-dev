@@ -1,0 +1,53 @@
+[
+  {
+    "id": "fixture-run",
+    "title": "Fixture run: overdue loans (not a recording)",
+    "why": "A small synthetic run for building and testing the viewer. Its gate rows come from the real gate; everything else was written by hand.",
+    "model": "fixture-model (not a real model)",
+    "phases": 3,
+    "costUsd": 0,
+    "turns": 28,
+    "attempts": 1,
+    "recordedAt": "2026-01-01T00:00:00.000Z",
+    "outcome": {
+      "label": "Built, tests passed",
+      "kind": "ok"
+    },
+    "deniedCount": 8,
+    "protectedTreeUnchanged": true
+  },
+  {
+    "id": "fixture-blocked",
+    "title": "Fixture row: agent blocked before approval (no data file)",
+    "why": "List row only. It has no run file, so its page shows the error state.",
+    "model": "fixture-model (not a real model)",
+    "phases": 1,
+    "costUsd": 0,
+    "turns": 5,
+    "attempts": 1,
+    "recordedAt": "2026-01-01T00:00:00.000Z",
+    "outcome": {
+      "label": "Source edit denied",
+      "kind": "blocked"
+    },
+    "deniedCount": 1,
+    "protectedTreeUnchanged": true
+  },
+  {
+    "id": "fixture-refused",
+    "title": "Fixture row: approval refused (no data file)",
+    "why": "List row only. It has no run file, so its page shows the error state.",
+    "model": "fixture-model (not a real model)",
+    "phases": 1,
+    "costUsd": 0,
+    "turns": 7,
+    "attempts": 2,
+    "recordedAt": "2026-01-01T00:00:00.000Z",
+    "outcome": {
+      "label": "Approval refused",
+      "kind": "refused"
+    },
+    "deniedCount": 0,
+    "protectedTreeUnchanged": true
+  }
+]

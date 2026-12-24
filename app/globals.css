@@ -49,3 +49,9 @@ code, pre, kbd { font-family: var(--font-mono); font-size: .92em; }
 @media (prefers-reduced-motion: no-preference) {
   .fade { transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear; }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 480px) {
+  .site-head .wrap { gap: 0 8px; }
+  .site-head nav a { padding: 0 6px; font-size: 15px; }
+}

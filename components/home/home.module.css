@@ -1,0 +1,79 @@
+/* Home page: first screen is the product. Flat panels, 1px rules, tape = dark column. Tokens from app/globals.css. */
+.page { padding-top: 16px; }
+.intro { margin: 0 0 16px; }
+.intro h1 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; max-width: 60ch; }
+.sub { margin: 0; color: var(--muted); font-size: 15px; max-width: 70ch; }
+.banner { margin: 0 0 16px; padding: 8px 12px; border: 1px solid var(--amber); background: #FBF4E4; color: var(--amber); font-weight: 600; font-size: 14px; border-radius: var(--radius); overflow-wrap: anywhere; }
+.grid { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+.left, .right { display: grid; gap: 16px; align-content: start; min-width: 0; }
+
+/* tape: dark column, stamped mono lines */
+.tape { background: var(--tape-bg); color: var(--tape-text); border: 1px solid var(--tape-bg); border-radius: var(--radius); padding: 16px; min-width: 0; }
+.tape a { color: #9AD0F5; }
+.tapeHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; margin: 0 0 8px; }
+.tapeHead h2 { margin: 0; font-size: 18px; }
+.tapeLabel { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--tape-muted); }
+.tapeRun { font-family: var(--font-mono); font-size: 13px; color: var(--tape-muted); overflow-wrap: anywhere; }
+.scroll { max-height: 280px; overflow-y: auto; overflow-x: hidden; border-top: 1px solid #2B3B47; border-bottom: 1px solid #2B3B47; }
+.rows { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: 13px; }
+.row {
+  display: grid; align-items: baseline; gap: 0 10px; padding: 6px 8px; border-left: 3px solid transparent;
+  grid-template-columns: 1.5ch 4ch 6ch minmax(0, 1fr) auto;
+  grid-template-areas: "mark seq tool rule decision" ". target target target target";
+}
+.row + .row { border-top: 1px solid #1C2A34; }
+.rowSelected { background: #1E2E3A; border-left-color: var(--tape-red); }
+.mark { grid-area: mark; color: var(--tape-red); }
+.seq { grid-area: seq; color: var(--tape-muted); }
+.tool { grid-area: tool; }
+.target { grid-area: target; overflow-wrap: anywhere; color: var(--tape-text); }
+.decision { grid-area: decision; font-weight: 700; letter-spacing: .06em; text-align: right; }
+.decisionDeny { color: var(--tape-red); }
+.decisionAllow { color: var(--tape-green); }
+.ruleId { grid-area: rule; color: var(--tape-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; text-align: left; overflow-wrap: anywhere; }
+@media (min-width: 560px) {
+  .row {
+    grid-template-columns: 1.5ch 4ch 6ch minmax(0, 1fr) 5ch 14ch;
+    grid-template-areas: "mark seq tool target decision rule";
+  }
+}
+.tapeNote { margin: 8px 0 0; font-size: 13px; color: var(--tape-muted); }
+.tapeEmpty { margin: 0; color: var(--tape-text); }
+.tapeError { display: grid; gap: 8px; }
+.retry { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: transparent; color: var(--tape-text); border: 1px solid var(--tape-text); border-radius: var(--radius); font: inherit; font-weight: 600; cursor: pointer; }
+.retry:hover { background: #1E2E3A; }
+.skelDark { display: block; height: 14px; background: #24343F; border-radius: var(--radius); margin: 10px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .skelDark { animation: skeld 1.2s ease-in-out infinite alternate; }
+  @keyframes skeld { from { opacity: .55; } to { opacity: 1; } }
+}
+
+/* reason panel under the tape */
+.reasonPanel { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; min-width: 0; }
+.reasonHead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; }
+.reasonHead strong { font-size: 20px; color: var(--red); letter-spacing: .02em; }
+.rulePill { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--red); color: var(--red); border-radius: var(--radius); padding: 2px 8px; }
+.callLine { font-family: var(--font-mono); font-size: 14px; margin: 0 0 8px; overflow-wrap: anywhere; }
+.reasonText { margin: 0 0 12px; overflow-wrap: anywhere; }
+.provenance { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.fallback { margin: 0 0 12px; font-size: 14px; border-left: 3px solid var(--amber); padding-left: 10px; color: var(--amber); font-weight: 600; }
+.noBlock { margin: 0; }
+.reasonAction { margin: 0 0 12px; }
+
+/* presets */
+.presets { display: grid; gap: 8px; }
+.presetList { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.preset { width: 100%; text-align: left; display: grid; gap: 2px; min-height: 44px; padding: 8px 12px; background: #fff; border: 1px solid var(--ink); border-radius: var(--radius); font: inherit; color: var(--ink); cursor: pointer; }
+.preset:hover:not(:disabled) { background: #E4EAEE; }
+.preset:disabled { opacity: .55; cursor: not-allowed; }
+.presetCurrent { border-width: 2px; background: #E4EAEE; }
+.presetLabel { font-weight: 600; }
+.presetBlurb { font-size: 14px; color: var(--muted); }
+.more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.sectionLabel { margin: 0; }
+
+@media (min-width: 1100px) {
+  .intro h1 { font-size: 26px; }
+  .grid { grid-template-columns: 55fr 45fr; gap: 32px; }
+  .scroll { max-height: 340px; }
+}

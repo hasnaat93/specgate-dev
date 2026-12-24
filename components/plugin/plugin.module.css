@@ -1,0 +1,22 @@
+.head { padding: 24px 0 8px; }
+.head h1 { margin-bottom: 8px; }
+.lead { color: var(--muted); max-width: 70ch; margin: 0 0 16px; }
+.section { border-top: 1px solid var(--rule); padding: 20px 0 8px; margin-top: 16px; }
+.section h2 { font-size: 22px; margin-bottom: 8px; }
+.section h3 { font-size: 16px; margin: 20px 0 6px; }
+.note { color: var(--muted); max-width: 75ch; margin: 0 0 12px; }
+.pre { margin: 0 0 12px; padding: 12px; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13px; line-height: 1.45; }
+.ruleId { font-family: var(--font-mono); font-size: 13px; font-weight: 600; font-variant: small-caps; letter-spacing: .04em; }
+.title { font-weight: 600; }
+.num { font-family: var(--font-mono); }
+.list { margin: 0 0 12px; padding-left: 20px; max-width: 75ch; }
+.list li { margin: 4px 0; }
+.plain { list-style: none; padding: 0; margin: 0 0 12px; }
+.plain li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.plain li:first-child { border-top: 1px solid var(--rule); }
+.path { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: block; overflow-wrap: anywhere; }
+.headline { border-left: 4px solid var(--ink); background: #fff; padding: 8px 14px; margin: 8px 0 16px; font-weight: 600; max-width: 75ch; }
+.firstRows { border: 1px solid var(--rule); border-left: 4px solid var(--red); border-radius: var(--radius); background: #fff; padding: 8px 14px; margin: 0 0 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+.facts b { color: var(--ink); font-weight: 600; }
+.verdictCell { white-space: nowrap; }
