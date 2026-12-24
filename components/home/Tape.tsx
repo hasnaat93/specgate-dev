@@ -106,8 +106,8 @@ function Reason({ blocked, action }: { blocked: Blocked; action: ReactNode }) {
         <span className={styles.rulePill}>{row.rule}</span>
       </p>
       <p className={styles.callLine}>{callText(blocked)}</p>
-      <p className={styles.reasonText}>{row.reason}</p>
       <div className={styles.reasonAction}>{action}</div>
+      <p className={styles.reasonText}>{row.reason}</p>
       {blocked.fallback && (
         <p className={styles.fallback}>
           Fallback: the skip-the-spec run has no source-write deny, so this example comes from run {blocked.runId}.

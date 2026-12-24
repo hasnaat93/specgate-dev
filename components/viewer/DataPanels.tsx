@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import type { RunData } from '../../shared/types';
 import type { TraceMatrix, TraceTest } from '../../plugin/gate/types';
 import { TRACE_STATEMENT, diffOutsideAllowed, highlightTags, joinTestReports, splitDiff } from '../../lib/viewer/model.mjs';
-import { Lamp, LampTag, Notice, ResponsiveTable, useIsRoomy, type LampState } from './ui';
+import { Lamp, LampTag, Notice, ResponsiveTable, TABLE_MIN_WIDTH, useContainerWidth, type LampState } from './ui';
 import s from './viewer.module.css';
 
 export function TestsPanel({ run }: { run: RunData }) {
@@ -143,10 +143,10 @@ function RowBody({ row }: { row: TraceMatrix['rows'][number] }) {
 
 export function TracePanel({ run }: { run: RunData }) {
   const trace = run.files.trace;
-  const roomy = useIsRoomy();
+  const [ref, roomy] = useContainerWidth<HTMLDivElement>(TABLE_MIN_WIDTH);
   if (!trace) return null;
   return (
-    <>
+    <div ref={ref}>
       <p className={s.statement}>The matrix {TRACE_STATEMENT}.</p>
       {trace.gaps.length > 0 ? (
         <Notice kind="check" title={`${trace.gaps.length} ${trace.gaps.length === 1 ? 'gap' : 'gaps'} found`}>
@@ -178,6 +178,6 @@ export function TracePanel({ run }: { run: RunData }) {
         </div>
       )}
       <p className={s.heur}>The code link is a heuristic: it lists changed src/main files whose name or content mentions the feature. It is not a coverage measurement.</p>
-    </>
+    </div>
   );
 }

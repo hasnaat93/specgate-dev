@@ -1,7 +1,7 @@
 'use client';
 // Shared pieces for the run viewer and the Plugin page. Lamp states are shape plus word plus colour (plan 5.3):
 // HELD = filled square (red), CLEAR = outlined square with a tick (green), CHECK = square split on the diagonal (amber).
-import { useSyncExternalStore, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
 import s from './ui.module.css';
 
 export type LampState = 'clear' | 'held' | 'check';
@@ -98,11 +98,30 @@ function mediaStore(minWidth: number) {
   };
 }
 const wideStore = mediaStore(1024);
-const roomyStore = mediaStore(720);
 /** Three-column run layout (rail, panel, tape). */
 export const useIsWide = () => useSyncExternalStore(wideStore.subscribe, wideStore.get, wideStore.server);
-/** Tables as tables; below this width they become cards. */
-export const useIsRoomy = () => useSyncExternalStore(roomyStore.subscribe, roomyStore.get, roomyStore.server);
+
+/**
+ * True while the element in `ref` is at least `min` px wide. The run page puts its panel between a 200 px rail and a 340 px tape,
+ * so the viewport width says little about how much room a table has; the width of its own container does.
+ */
+export function useContainerWidth<E extends HTMLElement>(min: number): [RefObject<E | null>, boolean] {
+  const ref = useRef<E>(null);
+  const [wide, setWide] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setWide(el.getBoundingClientRect().width >= min);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [min]);
+  return [ref, wide];
+}
+
+/** A table with three or four columns needs about this much width; narrower containers get cards. */
+export const TABLE_MIN_WIDTH = 820;
 
 export interface Column<T> {
   key: string;
@@ -112,38 +131,42 @@ export interface Column<T> {
 
 /** A table on wide screens, a list of cards on phones. No horizontal page scroll. */
 export function ResponsiveTable<T>({ columns, rows, rowKey, caption }: { columns: Column<T>[]; rows: T[]; rowKey: (row: T, i: number) => string; caption: string }) {
-  const roomy = useIsRoomy();
+  const [ref, roomy] = useContainerWidth<HTMLDivElement>(TABLE_MIN_WIDTH);
   if (!roomy) {
     return (
-      <ul className={s.cards} aria-label={caption}>
-        {rows.map((row, i) => (
-          <li key={rowKey(row, i)} className={s.card}>
-            <dl>
-              {columns.map((c) => (
-                <div key={c.key} className={s.cardRow}>
-                  <dt>{c.label}</dt>
-                  <dd>{c.render(row)}</dd>
-                </div>
-              ))}
-            </dl>
-          </li>
-        ))}
-      </ul>
+      <div ref={ref}>
+        <ul className={s.cards} aria-label={caption}>
+          {rows.map((row, i) => (
+            <li key={rowKey(row, i)} className={s.card}>
+              <dl>
+                {columns.map((c) => (
+                  <div key={c.key} className={s.cardRow}>
+                    <dt>{c.label}</dt>
+                    <dd>{c.render(row)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </div>
     );
   }
   return (
-    <div className={s.tableWrap}>
-      <table className={s.table}>
-        <caption className={s.srOnly}>{caption}</caption>
-        <thead>
-          <tr>{columns.map((c) => <th key={c.key} scope="col">{c.label}</th>)}</tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={rowKey(row, i)}>{columns.map((c) => <td key={c.key}>{c.render(row)}</td>)}</tr>
-          ))}
-        </tbody>
-      </table>
+    <div ref={ref}>
+      <div className={s.tableWrap}>
+        <table className={s.table}>
+          <caption className={s.srOnly}>{caption}</caption>
+          <thead>
+            <tr>{columns.map((c) => <th key={c.key} scope="col">{c.label}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <tr key={rowKey(row, i)}>{columns.map((c) => <td key={c.key}>{c.render(row)}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
