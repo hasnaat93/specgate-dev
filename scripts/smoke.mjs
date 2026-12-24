@@ -626,6 +626,15 @@ async function runViewport(browser, base, vp) {
     for (const k of pluginData.skills) check(body.includes(k.name), `plugin page lacks skill ${k.name}`);
     check(body.includes(`${pluginData.gateEval.passed}`) && body.includes(`${pluginData.gateEval.total}`), 'plugin page lacks the gate eval counts');
     if (!pluginData.modelEval) check(/No model eval result file yet/.test(body), 'with no model eval, the page must say so');
+    else {
+      // The real result file: the page must carry its model, date and every attempt's verdict, so nothing is hidden.
+      const ev = pluginData.modelEval;
+      check(body.includes(ev.model) && body.includes(ev.date), 'the model eval section lacks the model or the date');
+      const attempts = ev.cases.flatMap((c) => c.attempts);
+      const rows = await page.locator('section[aria-labelledby="model-eval"]').locator('table tbody tr, ul[aria-label] > li').count();
+      check(rows === attempts.length, `the model eval shows ${rows} attempt rows, the result file has ${attempts.length}`);
+      for (const v of new Set(attempts.map((a) => a.verdict))) check(body.includes(v), `the model eval section lacks the verdict ${v}`);
+    }
     check(!/\d\s?%/.test(body.split('Model eval')[1] ?? ''), 'a percentage appears in the model eval section');
     await layout(page, 'plugin');
     await contrast(page, 'plugin');
