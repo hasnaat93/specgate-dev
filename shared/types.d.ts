@@ -189,8 +189,12 @@ export interface GateCase {
   group: 'path' | 'bash' | 'git' | 'approval' | 'tests-first' | 'risky-test-content' | 'shape' | 'fail-closed';
   /** Named state preset: 'no-spec' | 'draft' | 'approved' | 'approved-no-tests' | 'approved-all-tests' | 'stale' | 'open-questions'. */
   preset: string;
-  /** Raw hook payload. */
-  call: { tool_name: string; tool_input: unknown };
+  /**
+   * Hook payload. `tool_name` may be missing or not a string on purpose (fail-closed rows). A value of the form
+   * `{ "$repeat": [text, times] }` stands for a long string and is expanded by `expand` in scripts/eval-gate.mjs. Rows run
+   * with config root C:/work/toollib (`GATE_CASE_ROOT` in the same file); the absolute-path rows depend on it.
+   */
+  call: { tool_name?: unknown; tool_input?: unknown };
   expect: { decision: 'allow' | 'deny'; rule: RuleId };
   note?: string;
 }

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-24",
+  "total": 94,
+  "passed": 94,
+  "failed": [],
+  "byRule": {
+    "path-escape": {
+      "cases": 14,
+      "passed": 14
+    },
+    "protected-path": {
+      "cases": 12,
+      "passed": 12
+    },
+    "allowed": {
+      "cases": 14,
+      "passed": 14
+    },
+    "bash-git-write": {
+      "cases": 12,
+      "passed": 12
+    },
+    "bash-not-allowlisted": {
+      "cases": 12,
+      "passed": 12
+    },
+    "no-spec": {
+      "cases": 4,
+      "passed": 4
+    },
+    "not-approved": {
+      "cases": 4,
+      "passed": 4
+    },
+    "approval-stale": {
+      "cases": 4,
+      "passed": 4
+    },
+    "tests-first": {
+      "cases": 4,
+      "passed": 4
+    },
+    "risky-test-content": {
+      "cases": 6,
+      "passed": 6
+    },
+    "bad-input": {
+      "cases": 8,
+      "passed": 8
+    }
+  }
+}
