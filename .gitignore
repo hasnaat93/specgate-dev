@@ -21,3 +21,4 @@ sample-app/.specgate/audit.jsonl
 sample-app/specs/*/
 !sample-app/specs/.gitkeep
 .claude/settings.local.json
+public/data-fixture/
