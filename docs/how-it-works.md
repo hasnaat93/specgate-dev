@@ -47,15 +47,15 @@ First match wins (`plugin/gate/rules.mjs`). The case counts are the rows in `eva
 |---|---|---|---|
 | 1 | `bad-input` | A malformed call, a tool not on the allow set, or a path field that is not a string | 8 |
 | 2 | `path-escape` | A path outside the project root: `..`, other absolute paths, UNC, 8.3 names, URL-encoded paths, and Glob or Grep patterns that climb out | 17 |
-| 3 | `protected-path` | A write to `.specgate`, `.claude`, `.git`, `pom.xml`, the Maven wrapper, `CLAUDE.md`, `.env*` or `tickets`, a read of `.env*`, and Glob or Grep into `.git` or with a pattern naming `.env` | 16 |
+| 3 | `protected-path` | A write to `.specgate`, `.claude`, `.git`, `pom.xml`, the Maven wrapper, `CLAUDE.md`, `.env*` or `tickets`, a read of `.env*`, and Glob or Grep into `.git` or with a pattern naming `.env` | 49 |
 | 4 | `bash-git-write` | A git command that changes state, or git flags such as `-c`, `--output`, `--ext-diff` | 13 |
-| 5 | `bash-not-allowlisted` | Any Bash that is not an exact allowed shape: `./mvnw test`, `git status --porcelain`, `ls`, `pwd` | 12 |
+| 5 | `bash-not-allowlisted` | Any Bash that is not an exact allowed shape: `./mvnw test`, `git status --porcelain`, `ls`, `pwd` | 15 |
 | 6 | `no-spec` | A write to source or tests while nothing exists under `specs/` | 4 |
 | 7 | `not-approved` | A write to source or tests while a spec has no approval | 4 |
 | 7 | `approval-stale` | The spec or acceptance text changed after approval | 4 |
 | 8 | `risky-test-content` | Test content that starts a process or writes or deletes files (a pattern filter, not containment) | 6 |
 | 9 | `tests-first` | A write to `src/main` Java before every approved criterion has a tagged test | 4 |
-| 10 | `allowed` | Nothing matched. Includes `specs/`, tests after approval, and read-only tools | 16 |
+| 10 | `allowed` | Nothing matched. Includes `specs/`, tests after approval, and read-only tools | 17 |
 
 ## Security notes
 

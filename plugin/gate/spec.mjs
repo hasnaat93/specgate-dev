@@ -136,7 +136,7 @@ export function parseSpec(text) {
     const loose = LOOSE_ITEM.exec(line);
     const kind = loose ? /** @type {'R' | 'A' | 'Q'} */ (loose[1].toUpperCase()) : null;
     if (kind !== null && !new RegExp(`^-\\s+${kind}-`).test(line)) {
-      spec.malformed.push({ line: n, text: line, why: `this looks like a ${kind}- item but is not written as ${ITEM_FORMS[kind]} at the start of the line (no indent, a "-" bullet, upper case, no bold, no table)` });
+      spec.malformed.push({ line: n, text: line, why: `this looks like a ${kind}- item but is not written as ${ITEM_FORMS[kind]} at the start of the line (no indent, a "-" bullet, upper case, no bold, no table). If it is ordinary prose that only starts with ${kind} and a number, reword it` });
       continue;
     }
     const before = spec.questions.length;

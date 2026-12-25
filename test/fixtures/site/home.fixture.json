@@ -108,6 +108,12 @@
       ".gitignore",
       ".ignore",
       ".rgignore",
+      ".gitattributes",
+      ".mcp.json",
+      ".github/**",
+      ".devcontainer/**",
+      ".vscode/**",
+      "CLAUDE.local.md",
       "tickets/**"
     ],
     "riskyTestPattern": "ProcessBuilder|Runtime\\.getRuntime|java\\.nio\\.file\\.Files\\.(write|delete|copy|move|createFile|createDirectories)|FileWriter|FileOutputStream|java\\.io\\.File\\b|System\\.exit",

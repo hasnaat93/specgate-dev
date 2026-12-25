@@ -108,7 +108,7 @@ function underGit(rel) {
  * that names or can match an `.env*` file (see segmentsOf) is a secret. A leading "!" (an exclusion) is skipped for the
  * .git and secret checks. A Grep with no glob, or with only exclusions, searches what ripgrep does not ignore, and `.env`
  * is ignored when the project's .gitignore lists it. A positive glob overrides that ignore file: `*`, `**` or `src/` would
- * reach an ignored `.env`. So for Grep every positive entry must end in a written-out file extension (hasSafeExtension), and
+ * reach an ignored `.env`. So for Grep every positive entry must end in a written-out source extension (hasSafeExtension), and
  * Glob, which only lists names, is checked for the .env and .git names alone.
  * A backslash is always denied: ripgrep reads it as an escape (`.e\nv` is `.env`), so the text the gate sees would not be the
  * text that matches. The pattern is also checked with the escapes removed, so the reason is the exact one.
@@ -128,7 +128,7 @@ function patternProblem(root, pattern, tool) {
 
 /**
  * @param {string} root @param {string} p one spelling of the pattern @param {boolean} checkStart check an absolute start
- * @param {boolean} needExtension every positive entry must end in a written-out file extension (Grep)
+ * @param {boolean} needExtension every positive entry must end in a written-out source extension (Grep)
  * @returns {{ kind: 'escape' | 'git' | 'secret', why: string } | null}
  */
 function formProblem(root, p, checkStart, needExtension) {
@@ -161,24 +161,25 @@ function formProblem(root, p, checkStart, needExtension) {
       if (seg === '.git' || (/[*?]/.test(seg) && matchesGlob('.git', seg))) return { kind: 'git', why: 'it can match .git' };
     }
     if (needExtension && last >= 0 && !hasSafeExtension(token.segs[last])) {
-      return { kind: 'secret', why: 'a Grep glob must end in a file extension that is written out (for example **/*.java); without one it can match a directory or every file, and a glob overrides .gitignore, so it can reach an .env file' };
+      return { kind: 'secret', why: 'a Grep glob must end in a source file extension that is written out (for example **/*.java, **/*.xml, **/*.md); without one, or with another one (such as *.bak or *.json), it can match a directory or an .env.<ext> file, and a glob overrides .gitignore, so it can reach an .env file' };
     }
   }
   return null;
 }
 
 const ENV_NAMES = ['.env', '.env.local', '.env.production'];
-// Extensions that dotenv files carry (.env.local, .env.test, ...): a glob such as *.local can match one of them.
-const ENV_EXTENSIONS = new Set(['env', 'local', 'production', 'prod', 'development', 'dev', 'test', 'staging', 'stage', 'ci', 'example', 'sample', 'template', 'defaults', 'secret', 'secrets']);
+// The only extensions a Grep glob may end in. A glob overrides .gitignore, and `*.ext` also matches `.env.ext`, so an open list
+// (a deny-list of dotenv suffixes) would miss `.env.bak`, `.env.json` and the like. These are extensions that nobody gives a dotenv file.
+const GREP_EXTENSIONS = new Set(['java', 'kt', 'kts', 'groovy', 'gradle', 'scala', 'xml', 'md', 'sql', 'html', 'css', 'js', 'mjs', 'cjs', 'ts', 'tsx', 'jsx', 'py', 'go', 'rs', 'c', 'h', 'cpp', 'cs', 'rb']);
 
 /**
  * Does the last segment of a Grep glob end in a file extension that is written out (".java", not ".[j]ava" or ".java*") and
- * is not one that dotenv files use? A positive glob overrides .gitignore, so a last segment that is a directory name, a bare
- * wildcard or an open extension could reach an ignored .env file. @param {string} seg lower case @returns {boolean}
+ * is on the list of source extensions? A positive glob overrides .gitignore, so a last segment that is a directory name, a bare
+ * wildcard or any other extension (`*.bak` matches `.env.bak`) could reach an ignored .env file. @param {string} seg lower case @returns {boolean}
  */
 function hasSafeExtension(seg) {
   const m = /\.([a-z0-9_+-]+)$/.exec(seg);
-  return m !== null && !ENV_EXTENSIONS.has(m[1]);
+  return m !== null && GREP_EXTENSIONS.has(m[1]);
 }
 const MAX_ALTERNATIVES = 500;
 

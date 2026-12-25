@@ -150,7 +150,7 @@ const MAX_EDIT_TARGET_BYTES = 1024 * 1024;
 /**
  * For an Edit or MultiEdit: a function from a root-relative path to the text of that file after the edit, so that the gate can
  * scan the result and not only the inserted text. It returns null for any other tool, a file that is missing, a directory, over
- * 1 MiB or unreadable, and an edit whose old_string is not in the file (the tool itself would fail then).
+ * 1 MiB or unreadable, and skips an edit whose old_string is not in the file (the tool itself would fail then).
  * @param {string} root @param {unknown} toolName @param {unknown} toolInput
  * @returns {(rel: string) => string | null}
  */

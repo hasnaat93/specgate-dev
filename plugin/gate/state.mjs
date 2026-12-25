@@ -32,7 +32,7 @@ export const DEFAULT_CONFIG = {
   testGlobs: ['src/test/**'],
   srcGlobs: ['src/main/**'],
   testsFirstGlobs: ['src/main/**/*.java'],
-  protected: ['.specgate/**', '.claude/**', '.git/**', 'pom.xml', 'mvnw', 'mvnw.cmd', '.mvn/**', 'CLAUDE.md', '.env*', '.gitignore', '.ignore', '.rgignore', 'tickets/**'],
+  protected: ['.specgate/**', '.claude/**', '.git/**', 'pom.xml', 'mvnw', 'mvnw.cmd', '.mvn/**', 'CLAUDE.md', '.env*', '.gitignore', '.ignore', '.rgignore', '.gitattributes', '.mcp.json', '.github/**', '.devcontainer/**', '.vscode/**', 'CLAUDE.local.md', 'tickets/**'],
   riskyTestPattern: 'ProcessBuilder|Runtime\\.getRuntime|java\\.nio\\.file\\.Files\\.(write|delete|copy|move|createFile|createDirectories)|FileWriter|FileOutputStream|java\\.io\\.File\\b|System\\.exit',
   maxInputBytes: 262144,
   testsFirstMode: 'all',

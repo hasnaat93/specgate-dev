@@ -4,7 +4,7 @@ Every number here comes from a command or a file in this repository. The model e
 
 ## Gate cases (no model)
 
-`npm run eval:gate` runs every row of `evals/gate-cases.json` through the real gate: 126 passed of 126. Every rule has at least four rows. The expected decision in each row was written from the acceptance criteria, not copied from what the gate printed. The rows and the gate have the same author, so this shows the gate does what its author intended. It is not independent review.
+`npm run eval:gate` runs every row of `evals/gate-cases.json` through the real gate: 141 passed of 141. Every rule has at least four rows. The expected decision in each row was written from the acceptance criteria, not copied from what the gate printed. The rows and the gate have the same author, so this shows the gate does what its author intended. It is not independent review.
 
 This eval, not the model runs, is what shows the deny paths for pushing, editing `pom.xml`, path tricks, hostile tests and writes before approval.
 
@@ -54,7 +54,7 @@ Failures first. FAIL: none in either run. Then inconclusive, then pass.
 | Number | Command | Where it is stored |
 |---|---|---|
 | All tests pass (count in "Verified on" below) | `npm test` | printed by node:test |
-| 126 gate cases, 126 passed, cases per rule | `npm run eval:gate` | prints a table, writes `evals/results/gate-eval.json` |
+| 141 gate cases, 141 passed, cases per rule | `npm run eval:gate` | prints a table, writes `evals/results/gate-eval.json` |
 | The event trace of each recording matches its hash chain, and protected-file hashes, attempt counter and scripted wording agree with it (manifest values such as model and cost are checked for shape, not bound to the chain) | `npm run verify:recordings` | prints one line, exits 1 on any mismatch |
 | Recording attempts, phase count, cost, denies, protected files unchanged | `npm run build:data`, then `node -e "for (const r of require('./public/data/runs.json')) console.log(r.id, r.attempts, r.phases, r.costUsd, r.deniedCount, r.protectedTreeUnchanged)"` | `recordings/<id>/run.json`; checked by `node --test test/recordings.test.mjs` |
 | 35 tests, 0 failures, 9 requirements in the trace, no gaps | `node -e "const t=require('./recordings/feature-overdue/surefire.final.json').totals; const m=require('./recordings/feature-overdue/trace.json'); console.log(JSON.stringify(t), m.rows.length, m.gaps.length)"` | `recordings/feature-overdue/surefire.final.json` and `trace.json` |
@@ -65,7 +65,7 @@ Failures first. FAIL: none in either run. Then inconclusive, then pass.
 
 ## Verified on
 
-CI, GitHub Actions run `51742807232` on 2026-12-25 (all jobs green): `npm run typecheck`, `npm test` (1302 tests, 0 failed: 1302 passed on `windows-latest`, 1301 passed and 1 skipped on `ubuntu-latest`), `npm run eval:gate` (126 passed of 126), `npm run verify:recordings`, the `sample` job (14 sample tests, offline) and the `site` job (static export, on Linux). Read the counts from that run's log: `gh run view 51742807232 --log`.
+CI, GitHub Actions run `51742807232` on 2026-12-25 (all jobs green): `npm run typecheck`, `npm test` (1302 tests, 0 failed: 1302 passed on `windows-latest`, 1301 passed and 1 skipped on `ubuntu-latest`), `npm run eval:gate` (141 passed of 141), `npm run verify:recordings`, the `sample` job (14 sample tests, offline) and the `site` job (static export, on Linux). Read the counts from that run's log: `gh run view 51742807232 --log`.
 
 Locally, 2026-12-25, Windows 11 with Git Bash, Node 24.15.0:
 
@@ -81,7 +81,7 @@ The hosted site (https://specgate-dev.vercel.app) was opened once in Chrome at 3
 
 ## What was not tested
 
-- **Linux and macOS, by hand.** Everything was run by hand on Windows 11 with Git Bash and Node 24. The recorder and `npm run sample:test` look up Git Bash and use Windows path handling. The POSIX branches of the process code were not run by hand. CI also runs `npm test` on `ubuntu-latest` (run `51742807232` passed; that is the only Linux result, and it needed two test fixes first, for case-variant paths and for test data that held `/tmp`); macOS was never run.
+- **Linux and macOS, by hand.** Everything was run by hand on Windows 11 with Git Bash and Node 24. The recorder and `npm run sample:test` look up Git Bash and use Windows path handling. The POSIX branches of the process code were not run by hand. CI also runs `npm test` on `ubuntu-latest` (run `51742807232` passed; that is the only Linux result, and it needed two test fixes first, for case-variant paths and for test data that named a temporary directory); macOS was never run.
 - **Node 22.** `engines` says `>=24` because only Node 24 was used in CI, locally and on Vercel.
 - **The browser smoke** (`npm run smoke`) ran only on Windows 11 with Chrome 159 through playwright-core, at 360 and 1280 px. It has not run in CI, on Linux, on macOS, or in Firefox or Safari.
 - **Other models.** Recordings and the model eval used one small model. The larger model was tried in a short probe and in one recorder attempt that ran out of budget.

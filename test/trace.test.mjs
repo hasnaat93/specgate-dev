@@ -196,3 +196,13 @@ test('stop: after approval an open question or a lint error blocks', () => {
 test('pure module: no node builtins', () => {
   assert.doesNotMatch(readFileSync(new URL('../plugin/gate/trace.mjs', import.meta.url), 'utf8'), /from\s+['"]node:/);
 });
+
+test('trace: a parameterised test with one failed run and one passed run counts as red before and as red after, not as skipped', () => {
+  const mixed = json('surefire/final-one-red.json');
+  const m = buildTrace({ ...base, baseline: mixed, final: mixed });
+  const t = m.rows[2].acs[0].tests.find((x) => x.method === 'sundayDoesNotCount');
+  assert.ok(t);
+  assert.equal(t.redBefore, true, 'one failed run makes the baseline red');
+  assert.equal(t.greenAfter, false);
+  assert.ok(m.gaps.some((g) => g.kind === 'test-red-after' && g.id === 'LoanOverdueTest#sundayDoesNotCount' && !/skipped/.test(g.message)));
+});

@@ -45,7 +45,7 @@ A rule change in `plugin/gate/` is not done until `evals/gate-cases.json` has ro
 
 ## Limits of the case file
 
-`test/gate.cases.test.mjs` also checks the shape of the whole file: between 75 and 95 rows, at least 4 rows for every rule, and a row count range for each group (for example `path` 20 to 30, `tests-first` 4 to 8). At 94 rows the file is near the top. If a real rule needs more rows, widen the range in that test in the same change and say why in the commit message. Do not delete a useful row to make room.
+`test/gate.cases.test.mjs` also checks the shape of the whole file: at least 75 rows, at least 4 rows for every rule, and a minimum row count for each group (for example `path` 20 and `tests-first` 4). Every number in the README and docs that counts the rows or the rows of a rule is checked against the file by `test/docs.test.mjs`, so update the prose when the count changes. Do not delete a useful row to make room.
 
 The case rows run the pure gate with no realpath callback. Symlink and 8.3 behaviour of the real hook is covered by `test/hook.contract.test.mjs`, not here.
 

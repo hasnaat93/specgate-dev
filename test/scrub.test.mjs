@@ -299,3 +299,9 @@ test('repo scan: no home path, user name, session id, temp path, non-public emai
   const hits = scanFiles(root, files, machinePersonal());
   assert.deepEqual(hits, [], `personal data found:\n${hits.join('\n')}`);
 });
+
+test('repo scan with the directories of a Linux runner: no file names the temp or home folder of the runner', () => {
+  // On a Windows machine the scan above cannot see these; on the Linux CI leg it is the same scan with the real values.
+  const hits = scanFiles(root, repoFiles(), { userNames: ['runner'], dirs: [['', 'tmp'].join('/'), ['', 'home', 'runner'].join('/')] });
+  assert.deepEqual(hits, [], `a Linux runner would report personal data:\n${hits.join('\n')}`);
+});

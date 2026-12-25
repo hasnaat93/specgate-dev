@@ -16,7 +16,7 @@
       "id": "protected-path",
       "title": "Protected file",
       "description": "A write tool aimed at .specgate, .claude, .git, pom.xml, the Maven wrapper, CLAUDE.md, .env files, ignore files (.gitignore) or tickets. Any read tool aimed at .env files or .git is denied too, and so is a Glob or Grep pattern that can match one, contains a backslash or (for Grep) does not end in a source extension.",
-      "cases": 26
+      "cases": 49
     },
     {
       "id": "bash-git-write",
@@ -28,7 +28,7 @@
       "id": "bash-not-allowlisted",
       "title": "Bash not on the allow-list",
       "description": "Only exact shapes pass: ./mvnw test runs, git status --porcelain, ls and pwd. Chains, redirects, globs, subshells and env prefixes are denied.",
-      "cases": 12
+      "cases": 15
     },
     {
       "id": "no-spec",
@@ -64,13 +64,13 @@
       "id": "allowed",
       "title": "Allowed",
       "description": "No rule matched. Includes specs/, tests after approval, and read-only tools.",
-      "cases": 16
+      "cases": 17
     }
   ],
   "gateEval": {
     "date": "2026-12-25",
-    "total": 114,
-    "passed": 114,
+    "total": 141,
+    "passed": 141,
     "failed": [],
     "byRule": {
       "path-escape": {
@@ -78,20 +78,20 @@
         "passed": 17
       },
       "protected-path": {
-        "cases": 26,
-        "passed": 26
+        "cases": 49,
+        "passed": 49
       },
       "allowed": {
-        "cases": 16,
-        "passed": 16
+        "cases": 17,
+        "passed": 17
       },
       "bash-git-write": {
         "cases": 13,
         "passed": 13
       },
       "bash-not-allowlisted": {
-        "cases": 12,
-        "passed": 12
+        "cases": 15,
+        "passed": 15
       },
       "no-spec": {
         "cases": 4,
@@ -321,9 +321,9 @@
   ],
   "limits": [
     "The gates are not a sandbox. The only Bash command that runs code is ./mvnw test, which runs agent-written JUnit tests on the host.",
-    "risky-test-content is a regex filter, not containment: reflection, string splitting or a dependency can evade it. It reads only src/test and matches a short list of fully qualified names, so an imported Files.write passes. For Edit and MultiEdit it reads only the text being inserted, not the resulting file, so a token split across two edits passes.",
+    "risky-test-content is a regex filter, not containment: reflection, string splitting or a dependency can evade it. It reads only src/test and matches a short list of fully qualified names, so an imported Files.write passes. For Edit and MultiEdit the hook scans the file as it would be after the edit; the browser bench and the run viewer have no file and scan only the inserted text, and a file over 1 MiB or a missing one falls back to the inserted text.",
     "Tests-first checks that a tagged test exists: an empty or @Disabled tagged test unlocks src/main.",
-    "Reads of secrets are partly covered: the gate denies a read of .env* or .git and a Glob or Grep pattern that can match one, but a Grep with no glob still searches every file ripgrep does not ignore, so an .env that is not in .gitignore can show up.",
+    "Reads of secrets are partly covered: the gate denies a read of .env* or .git and a Glob or Grep pattern that can match one, but a Grep with no glob still searches every file ripgrep does not ignore, so an .env that is not in .gitignore can show up. A Grep glob must end in a source extension (java, xml, md and similar), because any other extension (*.bak, *.json) also matches .env.bak and the like.",
     "The trace is a Java scanner (comments and strings masked, braces matched), not a parser. It misses tests inherited from a base class and meta-annotations, and two classes with the same name in different packages merge.",
     "A tagged test whose assertions sit in a helper method is flagged as having no assertion: the scan does not follow calls.",
     "The hook prints allow for every call the gate allows, so installing it as the only control skips the normal permission prompt for those calls.",

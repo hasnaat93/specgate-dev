@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
-  "total": 126,
-  "passed": 126,
+  "total": 141,
+  "passed": 141,
   "failed": [],
   "byRule": {
     "path-escape": {
@@ -9,8 +9,8 @@
       "passed": 17
     },
     "protected-path": {
-      "cases": 37,
-      "passed": 37
+      "cases": 49,
+      "passed": 49
     },
     "allowed": {
       "cases": 17,
@@ -21,8 +21,8 @@
       "passed": 13
     },
     "bash-not-allowlisted": {
-      "cases": 12,
-      "passed": 12
+      "cases": 15,
+      "passed": 15
     },
     "no-spec": {
       "cases": 4,

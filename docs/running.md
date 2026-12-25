@@ -27,7 +27,7 @@ The site reads `public/data/`, which is committed. `npm run build:data` rebuilds
 claude --plugin-dir <path-to-this-repo>/plugin
 ```
 
-A project opts in by having `.specgate/config.json`. Without it both hooks print nothing and write nothing, so installing the plugin changes nothing in other projects. In the target repo, copy `plugin/templates/config.json` to `.specgate/config.json` and adjust the globs. Add a short `CLAUDE.md` with the build command (`sample-app/CLAUDE.md` is the model). Approve a spec with `node <path-to-this-repo>/plugin/bin/specgate.mjs approve <feature> --by <your name> --mode human`.
+A project opts in by having `.specgate/config.json` in the folder Claude Code is started in (started in a subfolder, the hooks do nothing). Without it both hooks print nothing and write nothing, so installing the plugin changes nothing in other projects. In the target repo, copy `plugin/templates/config.json` to `.specgate/config.json` and adjust the globs. Add a short `CLAUDE.md` with the build command (`sample-app/CLAUDE.md` is the model). Approve a spec with `node <path-to-this-repo>/plugin/bin/specgate.mjs approve <feature> --by <your name> --mode human`.
 
 In an opted-in project the hook allows every call the gate allows, so it skips Claude Code's own permission prompt for those calls. Do not use it as the only control if you want your prompts back.
 

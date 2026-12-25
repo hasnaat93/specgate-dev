@@ -57,3 +57,28 @@ test('CI runs the node job on Linux as well as Windows, without cancelling the o
   assert.match(ci, /os: \[windows-latest, ubuntu-latest\]/);
   assert.match(ci, /fail-fast: false/);
 });
+
+test('every count of gate cases in the README and the docs is the number of rows in evals/gate-cases.json', () => {
+  const rows = JSON.parse(read('evals/gate-cases.json'));
+  const n = rows.length;
+  let seen = 0;
+  for (const file of ['README.md', ...docs.map((d) => `docs/${d}`)]) {
+    const text = read(file);
+    for (const m of text.matchAll(/(\d+) passed of (\d+)|(\d+) gate cases, (\d+) passed|eval:gate`:? (\d+) of (\d+)/g)) {
+      const nums = m.slice(1).filter(Boolean).map(Number);
+      seen += 1;
+      assert.ok(nums.every((x) => x === n), `${file}: "${m[0]}" but the case file has ${n} rows`);
+    }
+  }
+  assert.ok(seen >= 4, `only ${seen} gate case counts found: the pattern in this test may have drifted from the prose`);
+});
+
+test('the per-rule counts in the rule table of how-it-works.md are the rows of each rule in the case file', () => {
+  const rows = JSON.parse(read('evals/gate-cases.json'));
+  const table = [...read('docs/how-it-works.md').matchAll(/^\| \d+ \| `([a-z-]+)` \|.*\| (\d+) \|$/gm)];
+  assert.ok(table.length >= 11, `found ${table.length} rule rows`);
+  for (const [, rule, count] of table) {
+    const have = rows.filter((/** @type {{ rule: string }} */ r) => r.rule === rule).length;
+    assert.equal(Number(count), have, `how-it-works.md says ${count} cases for ${rule}, the case file has ${have}`);
+  }
+});

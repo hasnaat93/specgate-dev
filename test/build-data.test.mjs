@@ -238,3 +238,14 @@ test('the real plugin folder is readable: every rule, the three skills, the revi
   assert.ok(plugin.hookFiles.includes('plugin/hooks/pretool.mjs') && plugin.hookFiles.includes('plugin/hooks/stop.mjs'));
   assert.ok(plugin.install.recorderFlags.includes('--max-budget-usd <cap>'));
 });
+
+test('the committed public/data is what the build makes from the committed recordings, evals and plugin', () => {
+  const built = buildData(REPO);
+  const names = Object.keys(built).sort();
+  const committed = fs.readdirSync(path.join(REPO, 'public', 'data')).filter((f) => f.endsWith('.json')).sort();
+  assert.deepEqual(committed, names, 'public/data has other files than the build makes: run npm run build:data');
+  for (const name of names) {
+    const saved = JSON.parse(fs.readFileSync(path.join(REPO, 'public', 'data', name), 'utf8'));
+    assert.deepEqual(saved, JSON.parse(JSON.stringify(built[name])), `public/data/${name} is stale: run npm run build:data and commit it`);
+  }
+});

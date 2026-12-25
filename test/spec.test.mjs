@@ -279,3 +279,20 @@ test('31 words that only look like ids are prose, and an indented fence still hi
   const fenced = SPEC.replace('None.', '  ```\n  * Q-5 [OPEN] inside an indented fence\n  ```');
   assert.deepEqual(lintFeature(fenced, AC).errors, []);
 });
+
+test('an AC with Given and Then but no When is missing When, and one with When and Then but no Given is missing Given', () => {
+  const noWhen = lintFeature(SPEC, AC.replace('- When b\n- Then c\n## AC-2', '- Then c\n## AC-2'));
+  assert.deepEqual(codes(noWhen), ['ac-missing-gwt']);
+  assert.match(noWhen.errors[0].message, /\(missing: When\)$/);
+  const noGiven = lintFeature(SPEC, AC.replace('- Given a\n- When b\n- Then c\n## AC-2', '- When b\n- Then c\n## AC-2'));
+  assert.match(noGiven.errors[0].message, /\(missing: Given\)$/);
+});
+
+test('prose that starts with R, A or Q and a number is reported as a malformed item, and the message says to reword it', () => {
+  for (const line of ['- A4 paper is used for the printout.', '- Q3 numbers are due in March.', '1. A1 steak sauce']) {
+    const lint = lintFeature(SPEC.replace('None.', line), AC);
+    const err = lint.errors.find((e) => e.code === 'malformed-line');
+    assert.ok(err, `${line}: expected a malformed-line error, got ${codes(lint)}`);
+    assert.match(err.message, /reword it/);
+  }
+});

@@ -122,6 +122,15 @@ test('a stale approval counts as not approved: only the spec stage is checked, a
   assert.doesNotMatch(reason, /ac-without-test/);
 });
 
+test('a stale approval with no tests at all does not ask for tests: the tests-per-criterion check is for an approved spec only', () => {
+  const root = join(parent, 'stale without tests');
+  cpSync(projects['stale'], root, { recursive: true });
+  rmSync(join(root, 'src'), { recursive: true, force: true });
+  const reason = assertBlock(stop(root, {}));
+  assert.match(reason, /R-9/);
+  assert.doesNotMatch(reason, /ac-without-test/);
+});
+
 test('two features: the block names only the one with gaps', () => {
   const root = join(parent, 'two features');
   cpSync(projects['approved-all-tests'], root, { recursive: true });
