@@ -44,7 +44,7 @@ How to read the recordings:
 
 ## What was not tested
 
-- The hosted site was opened only through the smoke script on a local build. `vercel.json` sets `"framework": "nextjs"`, the site is a static export (`output: 'export'`), and the security headers in `vercel.json` were checked only as served by the smoke script's own server.
+- The hosted site was opened once in Chrome at 390 and 1280 px (home, runs, one run, Plugin page: status 200, no horizontal scroll, no console error, the headers present). The full smoke ran only against a local build. `vercel.json` sets `"framework": "nextjs"`, the site is a static export (`output: 'export'`).
 - Linux and macOS. Everything was run on Windows 11 with Git Bash and Node 24. The recorder and `npm run sample:test` look up Git Bash and use Windows path handling. The POSIX branches of the process code were not run. `npm test` has not been run on Linux or macOS.
 - GitHub Actions. `.github/workflows/ci.yml` runs the node and sample jobs on Windows and the site build on Linux. It does not run the browser smoke or `npm test` on Linux.
 - The browser smoke (`npm run smoke`) ran only on Windows 11 with Chrome 159 through playwright-core, at 360 and 1280 px. It has not run in CI, on Linux, on macOS, or in Firefox or Safari.
