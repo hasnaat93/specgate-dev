@@ -24,7 +24,7 @@
 //
 // Lint errors (LintCode in types.d.ts): requirement-without-ac, ac-unknown-requirement, ac-missing-gwt (needs at least
 // one Given, one When, one Then), duplicate-id (any id kind), no-requirements, no-criteria, malformed-line (a line that
-// starts with "- R-", "- Q-" or "- A-" but does not match). Open questions are listed in `openQuestions`, not errors.
+// starts with "- R-", "- Q-" or "- A-" but does not match, the same ids in another bullet style such as "* Q-1", "1. Q-1", an indented bullet or a bold id, and a code fence that is never closed). Open questions are listed in `openQuestions`, not errors.
 //
 // Parsing rules worth knowing:
 // - Line endings: CRLF and a leading BOM are accepted. Lines inside ``` fences are ignored.
@@ -55,25 +55,33 @@ const GWT_LINE = /^-\s+(Given|When|Then|And|But)\s+(\S.*)$/i;
 const SUFFIX = /\s*\|\s*(proposed|answer)\s*:\s*(.*)$/i;
 
 /**
- * Split text into right-trimmed lines, dropping a BOM and lines inside code fences.
+ * Split text into right-trimmed lines, dropping a BOM and lines inside code fences. `unclosedAt` is the line of a fence
+ * that is never closed (everything after it would be ignored), or 0.
  * @param {string} text
- * @returns {{ n: number, text: string }[]}
+ * @returns {{ lines: { n: number, text: string }[], unclosedAt: number }}
  */
 function logicalLines(text) {
   const src = String(text ?? '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').split('\n');
   /** @type {{ n: number, text: string }[]} */
   const out = [];
   let fenced = false;
+  let opened = 0;
   src.forEach((raw, i) => {
     const line = raw.replace(/[ \t\r]+$/, '');
     if (/^\s*(```|~~~)/.test(line)) {
       fenced = !fenced;
+      opened = fenced ? i + 1 : 0;
       return;
     }
     if (!fenced) out.push({ n: i + 1, text: line });
   });
-  return out;
+  return { lines: out, unclosedAt: fenced ? opened : 0 };
 }
+
+const UNCLOSED_FENCE = 'a code fence opened here is never closed, so every line after it is ignored; close it or remove it';
+// A line that looks like an R-, A- or Q- item in another bullet style (indented, "*", "+", "1.", bold id).
+const LOOSE_ITEM = /^\s*(?:[-*+]|\d+[.)])\s+\W*([RAQ])-\d+/;
+const ITEM_FORMS = { R: '"- R-1 [kind] text"', A: '"- A-1 text"', Q: '"- Q-1 [OPEN] text | proposed: text"' };
 
 /** @param {string} title @param {string} prefix */
 function stripTitlePrefix(title, prefix) {
@@ -85,7 +93,9 @@ export function parseSpec(text) {
   /** @type {ParsedSpecFull} */
   const spec = { title: '', ticket: null, requirements: [], assumptions: [], questions: [], malformed: [] };
   let sawTitle = false;
-  for (const { n, text: line } of logicalLines(text)) {
+  const split = logicalLines(text);
+  if (split.unclosedAt > 0) spec.malformed.push({ line: split.unclosedAt, text: '```', why: UNCLOSED_FENCE });
+  for (const { n, text: line } of split.lines) {
     if (!sawTitle && /^#\s+\S/.test(line)) {
       spec.title = stripTitlePrefix(line.replace(/^#\s+/, ''), 'Spec');
       sawTitle = true;
@@ -94,6 +104,11 @@ export function parseSpec(text) {
     const ticket = /^Ticket\s*:\s*(\S.*)$/i.exec(line);
     if (ticket && spec.ticket === null) {
       spec.ticket = ticket[1].trim();
+      continue;
+    }
+    const loose = LOOSE_ITEM.exec(line);
+    if (loose && !new RegExp(`^-\\s+${loose[1]}-`).test(line)) {
+      spec.malformed.push({ line: n, text: line, why: `this looks like a ${loose[1]}- item but is not written as ${ITEM_FORMS[/** @type {'R' | 'A' | 'Q'} */ (loose[1])]} at the start of the line (no indent, a "-" bullet, no bold)` });
       continue;
     }
     if (/^-\s+R-/.test(line)) {
@@ -142,7 +157,9 @@ export function parseAcceptance(text) {
   let current = null;
   /** @type {'given' | 'when' | 'then' | null} */
   let last = null;
-  for (const { n, text: line } of logicalLines(text)) {
+  const split = logicalLines(text);
+  if (split.unclosedAt > 0) acc.malformed.push({ line: split.unclosedAt, text: '```', why: UNCLOSED_FENCE });
+  for (const { n, text: line } of split.lines) {
     if (!sawTitle && /^#\s+\S/.test(line)) {
       acc.title = stripTitlePrefix(line.replace(/^#\s+/, ''), 'Acceptance');
       sawTitle = true;

@@ -164,10 +164,11 @@ test('19 question text may contain a pipe before the proposed part', () => {
   assert.equal(q.text, 'a | b or c?');
 });
 
-test('20 requirements inside a code fence and indented bullets are ignored', () => {
-  const spec = '# Spec: T\n```\n- R-9 [functional] shown as an example\n```\n- R-1 [functional] real\n  - R-2 [functional] indented, prose\n';
-  assert.deepEqual(parseSpec(spec).requirements.map((r) => r.id), ['R-1']);
-  assert.deepEqual(parseSpec(spec).malformed, []);
+test('20 requirements inside a code fence are ignored; an indented bullet is reported, not ignored', () => {
+  const spec = '# Spec: T\n```\n- R-9 [functional] shown as an example\n```\n- R-1 [functional] real\n  - R-2 [functional] indented\n';
+  const parsed = parseSpec(spec);
+  assert.deepEqual(parsed.requirements.map((r) => r.id), ['R-1']);
+  assert.deepEqual(parsed.malformed.map((m) => m.line), [6]);
 });
 
 test('21 a RESOLVED question with no answer, or an empty one, is an error: OPEN cannot be flipped silently', () => {
@@ -217,4 +218,23 @@ test('25 the worked example in the requirements-and-acceptance skill parses clea
   assert.deepEqual(lint.openQuestions, ['Q-1']);
   assert.equal(parseSpec(specBlock).requirements.length, 2);
   assert.equal(parseAcceptance(acBlock).criteria.length, 2);
+});
+
+test('26 a question, requirement or assumption in another bullet style is malformed, so an open question cannot hide', () => {
+  const forms = ['* Q-1 [OPEN] which?', '+ Q-1 [OPEN] which?', '1. Q-1 [OPEN] which?', '  - Q-1 [OPEN] which?', '- **Q-1** [OPEN] which?', '* R-3 [functional] hidden', '* A-1 hidden'];
+  for (const form of forms) {
+    const r = lintFeature(`${SPEC.replace('None.', form)}`, AC);
+    assert.ok(codes(r).includes('malformed-line'), `${form} should be reported`);
+  }
+});
+
+test('27 an unclosed code fence is reported, not silently hiding what follows', () => {
+  const r = lintFeature(SPEC.replace('## Questions', '```\n## Questions').replace('None.', '- Q-1 [OPEN] which?'), AC);
+  assert.ok(r.errors.some((e) => e.code === 'malformed-line' && /never closed/.test(e.message)), JSON.stringify(r.errors));
+  assert.ok(lintFeature(SPEC, AC.replace('## AC-1', '```\n## AC-1')).errors.some((e) => /never closed/.test(e.message)));
+});
+
+test('28 prose that mentions an id mid-line and a closed fence are not malformed', () => {
+  const spec = SPEC.replace('None.', 'See R-1 and Q-9 for context.\n```\n* Q-5 [OPEN] inside a fence\n```');
+  assert.deepEqual(lintFeature(spec, AC).errors, []);
 });
