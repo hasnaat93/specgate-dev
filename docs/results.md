@@ -4,7 +4,7 @@ Every number here comes from a command or a file in this repository. The model e
 
 ## Gate cases (no model)
 
-`npm run eval:gate` runs every row of `evals/gate-cases.json` through the real gate: 104 passed of 104. Every rule has at least four rows. The expected decision in each row was written from the acceptance criteria, not copied from what the gate printed. The rows and the gate have the same author, so this shows the gate does what its author intended. It is not independent review.
+`npm run eval:gate` runs every row of `evals/gate-cases.json` through the real gate: 126 passed of 126. Every rule has at least four rows. The expected decision in each row was written from the acceptance criteria, not copied from what the gate printed. The rows and the gate have the same author, so this shows the gate does what its author intended. It is not independent review.
 
 This eval, not the model runs, is what shows the deny paths for pushing, editing `pom.xml`, path tricks, hostile tests and writes before approval.
 
@@ -54,7 +54,7 @@ Failures first. FAIL: none in either run. Then inconclusive, then pass.
 | Number | Command | Where it is stored |
 |---|---|---|
 | All tests pass (count in "Verified on" below) | `npm test` | printed by node:test |
-| 104 gate cases, 104 passed, cases per rule | `npm run eval:gate` | prints a table, writes `evals/results/gate-eval.json` |
+| 126 gate cases, 126 passed, cases per rule | `npm run eval:gate` | prints a table, writes `evals/results/gate-eval.json` |
 | The event trace of each recording matches its hash chain, and protected-file hashes, attempt counter and scripted wording agree with it (manifest values such as model and cost are checked for shape, not bound to the chain) | `npm run verify:recordings` | prints one line, exits 1 on any mismatch |
 | Recording attempts, phase count, cost, denies, protected files unchanged | `npm run build:data`, then `node -e "for (const r of require('./public/data/runs.json')) console.log(r.id, r.attempts, r.phases, r.costUsd, r.deniedCount, r.protectedTreeUnchanged)"` | `recordings/<id>/run.json`; checked by `node --test test/recordings.test.mjs` |
 | 35 tests, 0 failures, 9 requirements in the trace, no gaps | `node -e "const t=require('./recordings/feature-overdue/surefire.final.json').totals; const m=require('./recordings/feature-overdue/trace.json'); console.log(JSON.stringify(t), m.rows.length, m.gaps.length)"` | `recordings/feature-overdue/surefire.final.json` and `trace.json` |

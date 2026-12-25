@@ -372,7 +372,7 @@ async function runViewport(browser, base, vp) {
     check(await page.locator('[data-tape] ol > li').count() === homeData.tape.length, 'tape row count differs from home.json');
     check(await page.locator('[data-blocked-rule]').getAttribute('data-blocked-rule') === blocked.gateRow.rule, 'reason panel shows another rule');
     check(normal(await page.locator('[data-blocked-rule]').innerText()).includes(normal(blocked.gateRow.reason)), 'reason panel lacks the recorded reason text');
-    check((await page.locator('body').innerText()).toLowerCase().includes('recorded model decisions, gate re-run live'), 'label "Recorded model decisions, gate re-run live" missing');
+    check((await page.locator('body').innerText()).toLowerCase().includes('recorded run: the model\'s decisions and the gate\'s answers as stored'), 'tape label "Recorded run" missing');
     check(normal(await page.locator('h1').innerText()).startsWith('For a Claude Code team'), 'first line is not the purpose sentence');
     const inView = await page.evaluate(() => {
       const row = /** @type {HTMLElement} */ (document.querySelector('[data-tape] li[data-selected="true"]'));

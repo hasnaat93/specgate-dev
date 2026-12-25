@@ -47,7 +47,7 @@ Not built: an MCP server, a Messages API driver (the agent loop is Claude Code's
 
 ## Results
 
-- **Gate cases, no model.** `npm run eval:gate`: 104 of 104 rows decided as expected. The expected values were written from the acceptance criteria, but by the same author as the gate, so this is not independent review.
+- **Gate cases, no model.** `npm run eval:gate`: 126 of 126 rows decided as expected. The expected values were written from the acceptance criteria, but by the same author as the gate, so this is not independent review.
 - **Tests.** `npm test`: 1216 tests, all passed, in GitHub Actions run `51737594858`. CI is green on the node, sample and site jobs.
 - **Three recorded runs** of real Claude Code with the real plugin, on `claude-haiku-5-5`, 2026-12-24, US$0.11 in all. In `feature-overdue` the final Maven run had 35 tests and 0 failures (14 baseline, 21 new), and every one of 9 requirements has a passing tagged test. In `skip-the-spec` the one edit of source was denied as `not-approved`. In `ambiguous-request` the agent asked five questions and wrote no code. Protected files were unchanged in all three.
 - **The recordings and the model eval were made with an earlier plugin** (commit `643df87`), not the one in this tree. Later commits changed the gate and the hook; what changed, and what the run viewer's reproduction check does and does not cover, is in [`docs/recording-notes.md`](docs/recording-notes.md#which-plugin-made-the-recordings).
