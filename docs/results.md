@@ -65,7 +65,7 @@ Failures first. FAIL: none in either run. Then inconclusive, then pass.
 
 ## Verified on
 
-CI, GitHub Actions run `51742807232` on 2026-12-25 (all jobs green): `npm run typecheck`, `npm test` (1302 tests, 0 failed: 1302 passed on `windows-latest`, 1301 passed and 1 skipped on `ubuntu-latest`), `npm run eval:gate` (141 passed of 141), `npm run verify:recordings`, the `sample` job (14 sample tests, offline) and the `site` job (static export, on Linux). Read the counts from that run's log: `gh run view 51742807232 --log`.
+[the CI workflow](https://github.com/hasnaat93/specgate-dev/actions/workflows/ci.yml) runs, on every push: `npm run typecheck`, `npm test` on `windows-latest` and `ubuntu-latest`, `npm run eval:gate`, `npm run verify:recordings`, the `sample` job (14 sample tests, offline) and the `site` job (static export, on Linux). The counts are in each run's log.
 
 Locally, 2026-12-25, Windows 11 with Git Bash, Node 24.15.0:
 
@@ -81,7 +81,7 @@ The hosted site (https://specgate-dev.vercel.app) was opened once in Chrome at 3
 
 ## What was not tested
 
-- **Linux and macOS, by hand.** Everything was run by hand on Windows 11 with Git Bash and Node 24. The recorder and `npm run sample:test` look up Git Bash and use Windows path handling. The POSIX branches of the process code were not run by hand. CI also runs `npm test` on `ubuntu-latest` (run `51742807232` passed; that is the only Linux result, and it needed two test fixes first, for case-variant paths and for test data that named a temporary directory); macOS was never run.
+- **Linux and macOS, by hand.** Everything was run by hand on Windows 11 with Git Bash and Node 24. The recorder and `npm run sample:test` look up Git Bash and use Windows path handling. The POSIX branches of the process code were not run by hand. CI also runs `npm test` on `ubuntu-latest`, which is the only Linux result (getting it green took test fixes for case-variant paths and for text that named a temporary directory); macOS was never run.
 - **Node 22.** `engines` says `>=24` because only Node 24 was used in CI, locally and on Vercel.
 - **The browser smoke** (`npm run smoke`) ran only on Windows 11 with Chrome 159 through playwright-core, at 360 and 1280 px. It has not run in CI, on Linux, on macOS, or in Firefox or Safari.
 - **Other models.** Recordings and the model eval used one small model. The larger model was tried in a short probe and in one recorder attempt that ran out of budget.

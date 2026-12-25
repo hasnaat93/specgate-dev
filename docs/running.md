@@ -19,7 +19,7 @@ The site reads `public/data/`, which is committed. `npm run build:data` rebuilds
 ## Platforms
 
 - **Windows.** Where most of this was run. Install Git for Windows (the recorder and `sample:test` find Git Bash and run `./mvnw` through it). For the Java parts install JDK 21 and set `JAVA_HOME`. If it is not set, the scripts look for the newest `jdk-21*` folder in the JDK folder that an IDE keeps in your home folder, and stop with an error if there is none. `npm run sample:test` then runs the 14 sample tests offline from a copy of `sample-app` whose path contains a space. Maven needs its dependencies in the local cache already, because the run is offline.
-- **Linux and macOS.** The recorder, the process code (`bash`, process-group kill) and `npm run sample:test` have POSIX branches that were written but never run by hand. CI also runs `npm test` on `ubuntu-latest` (`.github/workflows/ci.yml`; green in run `51742807232`). Nothing was run on macOS. Maven still needs JDK 21 and a `JAVA_HOME`.
+- **Linux and macOS.** The recorder, the process code (`bash`, process-group kill) and `npm run sample:test` have POSIX branches that were written but never run by hand. CI also runs `npm test` on `ubuntu-latest` (`.github/workflows/ci.yml`). Nothing was run on macOS. Maven still needs JDK 21 and a `JAVA_HOME`.
 
 ## Using the plugin on a Java and Maven repository
 

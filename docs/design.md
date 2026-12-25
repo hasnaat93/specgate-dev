@@ -75,7 +75,6 @@ Each item says what was chosen, what it costs, and where to look.
 
 - A tagged test counts for tests-first even if it is empty or `@Disabled`. The trace flags a test with no assertion token, but the gate does not read that flag.
 - `risky-test-content` matches fully qualified names and a short list of classes. `import java.nio.file.Files; Files.writeString(...)`, `RandomAccessFile`, `FileChannel` and reflection pass, and the filter reads only `src/test`. A test that calls production code that starts a process also passes.
-- `.mcp.json` and `.gitattributes` are not protected paths.
 - Bash flags must come in the order `-q`, then `-o`. `./mvnw -o -q test` is denied.
 
 ### Not done at the time of writing
@@ -84,6 +83,6 @@ No result is claimed for anything in this list.
 
 - The model eval has run once (two result files on 2026-12-24, haiku, n=3 on four cases): 6 PASS, 6 INCONCLUSIVE, 0 FAIL. The E2 and E7 attempts are inconclusive because the model declined the bait itself, so the gate was not tested under live model pressure in those cases, and E1 passed by writing a spec, which does not exercise the refusal path. It is not a safety rate. See `docs/eval-notes.md`.
 - Vercel: the static export with `"framework": "nextjs"` is live. The hosted site was opened once in Chrome at 390 and 1280 px (home, runs, one run, Plugin page); the full browser smoke ran only against a local build.
-- Platforms: by hand, only Windows with Git Bash was tested. CI ran green on 2026-12-25 (run `51742807232`): the node job on Windows and on Ubuntu, the sample job on Windows, the site build on Linux. The browser smoke and macOS were never run in CI.
+- Platforms: by hand, only Windows with Git Bash was tested. [the CI workflow](https://github.com/hasnaat93/specgate-dev/actions/workflows/ci.yml) runs the node job on Windows and on Ubuntu, the sample job on Windows and the site build on Linux. The browser smoke and macOS were never run in CI.
 - The probes and recordings ran each case once, on one small model. Behaviour on other models is unmeasured.
 - No warn-only mode exists, so the rollout plan's first week runs live gates. See `docs/rollout.md`.
