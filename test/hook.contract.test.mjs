@@ -17,7 +17,7 @@ import { PRESET_NAMES, presetState, testConfig } from '../plugin/gate/presets.mj
 import { realPathOf } from '../plugin/hooks/hook-core.mjs';
 import { expand, loadCases } from '../scripts/eval-gate.mjs';
 import {
-  PLUGIN_DIR, cleanEnv, envWith, materialisePreset, pretoolPath, runHook, shapeProblem, stopPath, tempDir,
+  PLUGIN_DIR, cleanEnv, envWith, materialisePreset, optIn, pretoolPath, runHook, shapeProblem, stopPath, tempDir,
 } from './fixtures/hooks/project.mjs';
 
 const parent = tempDir('specgate contract');
@@ -305,7 +305,7 @@ test('a junction inside the project that leads outside it is a path-escape; one 
   const root = join(parent, 'project links');
   mkdirSync(join(root, 'specs'), { recursive: true });
   mkdirSync(join(root, 'src', 'main'), { recursive: true });
-  mkdirSync(join(root, '.specgate'), { recursive: true });
+  optIn(root);
   const outside = join(parent, 'outside dir');
   mkdirSync(outside, { recursive: true });
   try {
@@ -356,4 +356,27 @@ test('fixtures: every captured hook input is decided by the real process as expe
     assert.equal(r.decision, want.decision, `${file}: ${r.reason}`);
     assert.equal(auditRows(root).at(-1).rule, want.rule, file);
   }
+});
+
+test('a project that has not opted in gets no output, no audit file and no .specgate folder, whatever the call', () => {
+  const root = join(parent, 'project not opted in');
+  mkdirSync(root, { recursive: true });
+  const payloads = [
+    { tool_name: 'TodoWrite', tool_input: {} },
+    { tool_name: 'WebFetch', tool_input: { url: 'https://example.invalid' } },
+    { tool_name: 'mcp__x__y', tool_input: {} },
+    { tool_name: 'Bash', tool_input: { command: 'npm test' } },
+    { tool_name: 'Write', tool_input: { file_path: 'src/main/A.java', content: 'x' } },
+  ];
+  for (const payload of payloads) {
+    const r = pretool(root, payload);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.stdout, '', `${payload.tool_name} printed ${r.stdout}`);
+  }
+  for (const raw of ['', 'not json', '[]']) {
+    const r = pretool(root, null, { raw });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.stdout, '', `raw ${JSON.stringify(raw)} printed ${r.stdout}`);
+  }
+  assert.equal(existsSync(join(root, '.specgate')), false);
 });

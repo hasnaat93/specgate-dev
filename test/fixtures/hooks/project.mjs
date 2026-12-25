@@ -47,6 +47,11 @@ function javaTests(count) {
   ].join('\n');
 }
 
+/** Opt a project in to the hooks: they act only where .specgate/config.json exists. @param {string} root */
+export function optIn(root) {
+  write(root, '.specgate/config.json', readFileSync(join(PLUGIN_DIR, 'templates', 'config.json'), 'utf8'));
+}
+
 /**
  * Write the project files of one preset (see plugin/gate/presets.mjs) into `root`, the default config included.
  * Approval is written the way `specgate approve` writes it (hashes of the text on disk), then the stale preset edits the spec.
@@ -54,6 +59,7 @@ function javaTests(count) {
  */
 export function materialisePreset(root, preset) {
   mkdirSync(join(root, 'specs'), { recursive: true });
+  optIn(root);
   const spec = presetState(preset);
   if (spec.features.length === 0) return;
   const dir = join(root, 'specs', PRESET_FEATURE);

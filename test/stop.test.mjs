@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { hashText } from '../plugin/gate/state.mjs';
 import { PRESET_NAMES } from '../plugin/gate/presets.mjs';
-import { PLUGIN_DIR, PRESET_FEATURE, cleanEnv, envWith, materialisePreset, runHook, stopPath, tempDir, write } from './fixtures/hooks/project.mjs';
+import { PLUGIN_DIR, PRESET_FEATURE, cleanEnv, envWith, materialisePreset, optIn, runHook, stopPath, tempDir, write } from './fixtures/hooks/project.mjs';
 
 const parent = tempDir('specgate stop');
 after(() => rmSync(parent, { recursive: true, force: true }));
@@ -63,6 +63,7 @@ test('before approval: a clean draft is allowed', () => {
 test('before approval: a missing acceptance.md blocks once, naming the gap, and the second call allows', () => {
   const root = join(parent, 'half spec');
   mkdirSync(join(root, 'specs', 'f'), { recursive: true });
+  optIn(root);
   cpSync(join(projects['draft'], 'specs', PRESET_FEATURE, 'spec.md'), join(root, 'specs', 'f', 'spec.md'));
   const first = stop(root, { stop_hook_active: false });
   const reason = assertBlock(first);
@@ -76,6 +77,7 @@ test('before approval: a missing acceptance.md blocks once, naming the gap, and 
 test('before approval: a requirement with no acceptance criterion is a structural gap and blocks', () => {
   const root = join(parent, 'uncovered');
   cpSync(join(projects['draft'], 'specs'), join(root, 'specs'), { recursive: true });
+  optIn(root);
   const spec = join(root, 'specs', PRESET_FEATURE, 'spec.md');
   writeFileSync(spec, `${readFileSync(spec, 'utf8')}\n- R-9 [functional] Nothing covers this.\n`);
   assert.match(assertBlock(stop(root, {})), /R-9/);
@@ -181,4 +183,11 @@ test('a plugin dir with a space works', () => {
   cpSync(PLUGIN_DIR, copy, { recursive: true });
   assertBlock(stop(projects['approved-no-tests'], {}, { plugin: copy }));
   write(parent, 'marker.txt', 'x');
+});
+
+test('a project that has not opted in (no .specgate/config.json) is left alone, even with a gap', () => {
+  const root = join(parent, 'not opted in');
+  mkdirSync(join(root, 'specs', 'f'), { recursive: true });
+  cpSync(join(projects['draft'], 'specs', PRESET_FEATURE, 'spec.md'), join(root, 'specs', 'f', 'spec.md'));
+  assertAllow(stop(root, {}));
 });

@@ -14,7 +14,7 @@
 // A path that cannot be resolved for a reason other than "does not exist" (access denied, link loop) returns '' which
 // the gate treats as a deny (path-escape). It never throws and never returns null.
 
-import { appendFileSync, mkdirSync, realpathSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, realpathSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 import { evaluateToolCall } from '../gate/gate.mjs';
 import { approvalStatus } from '../gate/approval.mjs';
@@ -116,6 +116,19 @@ export function mapAliases(toolInput, realRoot, aliases) {
   return out;
 }
 
+/**
+ * A project opts in by having .specgate/config.json. Without it both hooks do nothing: no decision, no audit file, so
+ * Claude Code's own permission flow applies and an installed plugin leaves other projects alone.
+ * @param {string} root @returns {boolean}
+ */
+export function isOptedIn(root) {
+  try {
+    return existsSync(join(root, '.specgate', 'config.json'));
+  } catch {
+    return false;
+  }
+}
+
 /** @param {string} reason @returns {{ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: string } }} */
 export function denyOutput(reason) {
   return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } };
@@ -172,9 +185,10 @@ export function gateToolCall(args) {
 }
 
 /**
- * The whole PreToolUse hook minus I/O. Never throws; every failure is a deny.
+ * The whole PreToolUse hook minus I/O. Never throws; every failure is a deny. Returns null, meaning "no opinion", when the
+ * project has not opted in (no .specgate/config.json); nothing is written then.
  * @param {{ raw: string, oversize: boolean, env: Record<string, string | undefined>, cwd: string, now?: Date }} args
- * @returns {ReturnType<typeof denyOutput> | ReturnType<typeof allowOutput>}
+ * @returns {ReturnType<typeof denyOutput> | ReturnType<typeof allowOutput> | null}
  */
 export function handlePreToolUse(args) {
   /** @type {unknown} */
@@ -183,6 +197,7 @@ export function handlePreToolUse(args) {
   let project = null;
   /** @param {import('../gate/types.js').RuleId} rule @param {string} reason @param {string} tool */
   const fail = (rule, reason, tool) => {
+    if (project && !isOptedIn(project.real)) return null;
     if (project) {
       try {
         const config = loadConfig(project.real);
@@ -222,6 +237,7 @@ export function handlePreToolUse(args) {
     const obj = /** @type {Record<string, unknown>} */ (input);
     project = resolveProject(args.env, obj, args.cwd);
     const tool = typeof obj.tool_name === 'string' ? obj.tool_name.slice(0, 100) : '(not a string)';
+    if (project && !isOptedIn(project.real)) return null;
     if (!project) return fail('bad-input', 'The project directory could not be found (CLAUDE_PROJECT_DIR and the hook cwd are missing or do not exist), so the call is denied. Stop and report this to the user.', tool);
     const out = gateToolCall({ toolName: obj.tool_name, toolInput: obj.tool_input, toolUseId: obj.tool_use_id, project, audit: true, now: args.now });
     return out.decision === 'allow' ? allowOutput(out.reason) : denyOutput(out.reason);
@@ -255,7 +271,7 @@ export function handleStop(args) {
     const obj = /** @type {Record<string, unknown>} */ (input);
     if (obj.stop_hook_active === true) return null;
     const project = resolveProject(args.env, obj, args.cwd);
-    if (!project) return null;
+    if (!project || !isOptedIn(project.real)) return null;
     const config = loadConfig(project.real);
     const state = loadState(project.real, config);
     /** @type {string[]} */

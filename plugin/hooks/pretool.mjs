@@ -71,7 +71,7 @@ async function finish() {
   try {
     const { handlePreToolUse } = await import('./hook-core.mjs');
     const output = handlePreToolUse({ raw: Buffer.concat(chunks).toString('utf8'), oversize, env: process.env, cwd: process.cwd() });
-    if (!written) {
+    if (!written && output !== null) {
       written = true;
       process.stdout.write(JSON.stringify(output));
     }
