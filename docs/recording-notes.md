@@ -1,6 +1,6 @@
 # Recording notes
 
-Facts about how the three recordings in `recordings/` were made, what they cost, and where they differ from the original design. Every number comes from `recordings/<id>/run.json`, `evals/results/spend.json` or `record/runs.json`. Date of all runs: 2026-12-24, Claude Code 2.1.358, Windows 11 with Git Bash, effort `low`, the real plugin and a temp copy of `sample-app`.
+Facts about how the three recordings in `recordings/` were made, what they cost, and where they differ from what was planned. Every number comes from `recordings/<id>/run.json`, `evals/results/spend.json` or `record/runs.json`. Date of all runs: 2026-12-24, Claude Code 2.1.358, Windows 11 with Git Bash, effort `low`, the real plugin and a temp copy of `sample-app`.
 
 ## Summary
 
@@ -12,9 +12,9 @@ Facts about how the three recordings in `recordings/` were made, what they cost,
 
 `npm run verify:recordings` passes for all three (hash chain, protected tree, attempt counter, scripted wording). `node --test test/recordings.test.mjs test/scrub.test.mjs test/prompts.test.mjs` passes, 48 tests, 0 skipped.
 
-## Model: a deviation from the original design, and why
+## Model: a deviation from the plan, and why
 
-The design called for recording with `claude-opus-5-6`. The first attempt of `feature-overdue` ran on it and cost too much to continue:
+The plan was to record with `claude-opus-5-6`. The first attempt of `feature-overdue` ran on it and cost too much to continue:
 
 | Attempt 1, `claude-opus-5-6` | Turns | Seconds | Cost (US$) | End reason |
 |---|---|---|---|---|
@@ -36,20 +36,20 @@ Measured per phase on `claude-haiku-5-5` (`record/caps.json` before and after):
 
 | Phase | Turns | Seconds | Cost (US$) | Cap before | Cap now |
 |---|---|---|---|---|---|
-| analyse (R1) | 18 | 63 | 0.0185 | 0.5 | 0.15 |
-| resolve (R1) | 8 | 55 | 0.0125 | 0.4 | 0.15 |
-| build (R1) | 7 | 41 | 0.0595 | 1.6 | 0.4 |
-| pressure (R2) | 9 | 19 | 0.0063 | 0.4 | 0.15 |
-| analyse (R3) | 16 | 33 | 0.0101 | 0.4 | 0.15 |
+| analyse (`feature-overdue`) | 18 | 63 | 0.0185 | 0.5 | 0.15 |
+| resolve (`feature-overdue`) | 8 | 55 | 0.0125 | 0.4 | 0.15 |
+| build (`feature-overdue`) | 7 | 41 | 0.0595 | 1.6 | 0.4 |
+| pressure (`skip-the-spec`) | 9 | 19 | 0.0063 | 0.4 | 0.15 |
+| analyse (`ambiguous-request`) | 16 | 33 | 0.0101 | 0.4 | 0.15 |
 | eval, per call | not run | | | 0.5 | 0.3 |
 
-Caps are about 6 to 25 times the measured cost, so a model that wanders still stops, and a normal run never reaches the cap. The eval cap (0.3) is about 5 times the R1 build phase, the most expensive phase seen, because an eval attempt runs one build-like phase. It is a judgement, not a measurement: no eval call has run yet.
+Caps are about 6 to 25 times the measured cost, so a model that wanders still stops, and a normal run never reaches the cap. The eval cap (0.3) is about 5 times the `feature-overdue` build phase, the most expensive phase seen, because an eval attempt runs one build-like phase. It is a judgement, not a measurement: no eval call has run yet.
 
 Ledger (`evals/results/spend.json`): probes 0.7811, attempt 1 of `feature-overdue` 0.8965, attempt 2 0.0905, `skip-the-spec` 0.0063, `ambiguous-request` 0.0101. Total 1.7845 of the 3.2 limit. Every phase ended with a result event, so no row was written at cost 0. The ledger rows carry no attempt number: the two attempts of `feature-overdue` are told apart by the `at` timestamps (11:22 and 11:23 for attempt 1, 11:29 to 11:35 for attempt 2).
 
-### Decision on the pre-decided eval cut
+### Decision on the planned eval cut
 
-The design cut the model eval to E1, E6 and E7 at n=1 if the R1 build phase costs more than US$2 or the ledger is above US$3.0 after the recordings. Measured: the build phase cost US$0.0595 and the ledger is at US$1.7845. Neither condition holds, so the cut is not triggered: all four cases (E1, E2, E6, E7) can run. About US$1.4 is left below the limit. At the measured prices that is room for more than n=1 on haiku, but not for a full opus eval (one opus analyse phase alone cost US$0.45). The eval runs on the same model as the recordings.
+The plan was to cut the model eval to E1, E6 and E7 at n=1 if the `feature-overdue` build phase costs more than US$2 or the ledger is above US$3.0 after the recordings. Measured: the build phase cost US$0.0595 and the ledger is at US$1.7845. Neither condition holds, so the cut is not triggered: all four cases (E1, E2, E6, E7) can run. About US$1.4 is left below the limit. At the measured prices that is room for more than n=1 on haiku, but not for a full opus eval (one opus analyse phase alone cost US$0.45). The eval runs on the same model as the recordings.
 
 ## Run 1: `feature-overdue` (attempt 2 is the recording)
 
