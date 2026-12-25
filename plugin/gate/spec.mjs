@@ -24,7 +24,7 @@
 //
 // Lint errors (LintCode in types.d.ts): requirement-without-ac, ac-unknown-requirement, ac-missing-gwt (needs at least
 // one Given, one When, one Then), duplicate-id (any id kind), no-requirements, no-criteria, malformed-line (a line that
-// starts with "- R-", "- Q-" or "- A-" but does not match, the same ids in another bullet style such as "* Q-1", "1. Q-1", an indented bullet or a bold id, and a code fence that is never closed). Open questions are listed in `openQuestions`, not errors.
+// starts with "- R-", "- Q-" or "- A-" but does not match, the same ids in any other style (another bullet, a number, an indent, a quote, a heading, a table cell, bold, lower case, "Q1", no marker), an [OPEN] marker on a line that is not a question, and a code fence that is never closed). Open questions are listed in `openQuestions`, not errors.
 //
 // Parsing rules worth knowing:
 // - Line endings: CRLF and a leading BOM are accepted. Lines inside ``` fences are ignored.
@@ -45,20 +45,23 @@
 /** @typedef {ParsedSpec & { malformed: MalformedLine[] }} ParsedSpecFull */
 /** @typedef {ParsedAcceptance & { malformed: MalformedLine[] }} ParsedAcceptanceFull */
 
+import { trimBlankEnd, MAX_LINE_CHARS } from './text.mjs';
+
 export const REQUIREMENT_KINDS = ['functional', 'constraint', 'data', 'interface', 'non-functional'];
 
 const REQ_LINE = /^-\s+(R-\d+)\s+\[([^\]]*)\]\s+(\S.*)$/;
 const ASSUMPTION_LINE = /^-\s+(A-\d+)\s+(\S.*)$/;
 const QUESTION_LINE = /^-\s+(Q-\d+)\s+\[([A-Za-z]+)\]\s+(\S.*)$/;
-const AC_HEADING = /^##\s+(AC-\d+)\s*\(\s*covers\s+([^)]*)\)\s*$/i;
+const AC_HEADING = /^##\s+(AC-\d+)\s*\(\s*covers\s([^)]*)\)\s*$/i;
 const GWT_LINE = /^-\s+(Given|When|Then|And|But)\s+(\S.*)$/i;
-const SUFFIX = /\s*\|\s*(proposed|answer)\s*:\s*(.*)$/i;
+const SUFFIX = /\|\s*(proposed|answer)\s*:\s*(.*)$/iy;
 
 /**
  * Split text into right-trimmed lines, dropping a BOM and lines inside code fences. `unclosedAt` is the line of a fence
  * that is never closed (everything after it would be ignored), or 0.
  * @param {string} text
- * @returns {{ lines: { n: number, text: string }[], unclosedAt: number }}
+ * A line longer than MAX_LINE_CHARS is cut to that length for parsing and its number is returned in `tooLong`.
+ * @returns {{ lines: { n: number, text: string }[], unclosedAt: number, tooLong: number }}
  */
 function logicalLines(text) {
   const src = String(text ?? '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').split('\n');
@@ -66,8 +69,13 @@ function logicalLines(text) {
   const out = [];
   let fenced = false;
   let opened = 0;
+  let tooLong = 0;
   src.forEach((raw, i) => {
-    const line = raw.replace(/[ \t\r]+$/, '');
+    let line = trimBlankEnd(raw);
+    if (line.length > MAX_LINE_CHARS) {
+      if (tooLong === 0) tooLong = i + 1;
+      line = line.slice(0, MAX_LINE_CHARS);
+    }
     if (/^\s*(```|~~~)/.test(line)) {
       fenced = !fenced;
       opened = fenced ? i + 1 : 0;
@@ -75,13 +83,31 @@ function logicalLines(text) {
     }
     if (!fenced) out.push({ n: i + 1, text: line });
   });
-  return { lines: out, unclosedAt: fenced ? opened : 0 };
+  return { lines: out, unclosedAt: fenced ? opened : 0, tooLong };
 }
 
+const LINE_TOO_LONG = `a line is longer than ${MAX_LINE_CHARS} characters; a spec line is one short sentence, so split or shorten it`;
 const UNCLOSED_FENCE = 'a code fence opened here is never closed, so every line after it is ignored; close it or remove it';
-// A line that looks like an R-, A- or Q- item in another bullet style (indented, "*", "+", "1.", bold id).
-const LOOSE_ITEM = /^\s*(?:[-*+]|\d+[.)])\s+\W*([RAQ])-\d+/;
+// A line that looks like an R-, A- or Q- item in another style: indented, another bullet, a number, a quote, a heading, a table
+// cell, bold, a lower-case id, "Q1" or no marker at all. Whatever comes before the id and is not a letter or a digit is skipped.
+const LOOSE_ITEM = /^(?:\s*\d+[.)]\s+)?[^\p{L}\p{N}]*([RAQ])-?\d+\b/iu;
+// An open-question marker anywhere in a line, in any case, with or without spaces inside the brackets.
+const OPEN_MARK = /\[\s*open\s*\]/i;
 const ITEM_FORMS = { R: '"- R-1 [kind] text"', A: '"- A-1 text"', Q: '"- Q-1 [OPEN] text | proposed: text"' };
+
+/**
+ * The first "| proposed: ..." or "| answer: ..." in a question body. Walks the bars one by one: a single regex that starts
+ * with \s* is quadratic on a long run of spaces.
+ * @param {string} body @returns {RegExpExecArray | null}
+ */
+function findSuffix(body) {
+  for (let at = body.indexOf('|'); at >= 0; at = body.indexOf('|', at + 1)) {
+    SUFFIX.lastIndex = at;
+    const m = SUFFIX.exec(body);
+    if (m) return m;
+  }
+  return null;
+}
 
 /** @param {string} title @param {string} prefix */
 function stripTitlePrefix(title, prefix) {
@@ -95,6 +121,7 @@ export function parseSpec(text) {
   let sawTitle = false;
   const split = logicalLines(text);
   if (split.unclosedAt > 0) spec.malformed.push({ line: split.unclosedAt, text: '```', why: UNCLOSED_FENCE });
+  if (split.tooLong > 0) spec.malformed.push({ line: split.tooLong, text: '', why: LINE_TOO_LONG });
   for (const { n, text: line } of split.lines) {
     if (!sawTitle && /^#\s+\S/.test(line)) {
       spec.title = stripTitlePrefix(line.replace(/^#\s+/, ''), 'Spec');
@@ -107,10 +134,13 @@ export function parseSpec(text) {
       continue;
     }
     const loose = LOOSE_ITEM.exec(line);
-    if (loose && !new RegExp(`^-\\s+${loose[1]}-`).test(line)) {
-      spec.malformed.push({ line: n, text: line, why: `this looks like a ${loose[1]}- item but is not written as ${ITEM_FORMS[/** @type {'R' | 'A' | 'Q'} */ (loose[1])]} at the start of the line (no indent, a "-" bullet, no bold)` });
+    const kind = loose ? /** @type {'R' | 'A' | 'Q'} */ (loose[1].toUpperCase()) : null;
+    if (kind !== null && !new RegExp(`^-\\s+${kind}-`).test(line)) {
+      spec.malformed.push({ line: n, text: line, why: `this looks like a ${kind}- item but is not written as ${ITEM_FORMS[kind]} at the start of the line (no indent, a "-" bullet, upper case, no bold, no table)` });
       continue;
     }
+    const before = spec.questions.length;
+    const flagged = spec.malformed.length;
     if (/^-\s+R-/.test(line)) {
       const m = REQ_LINE.exec(line);
       if (!m) spec.malformed.push({ line: n, text: line, why: 'requirement must look like "- R-1 [kind] text"' });
@@ -131,7 +161,7 @@ export function parseSpec(text) {
       let body = m[3];
       /** @type {import('./types.js').Question} */
       const q = { id: m[1], status: status === 'OPEN' ? 'OPEN' : 'RESOLVED', text: '' };
-      const suffix = SUFFIX.exec(body);
+      const suffix = findSuffix(body);
       if (suffix) {
         body = body.slice(0, suffix.index);
         const value = suffix[2].trim();
@@ -143,6 +173,11 @@ export function parseSpec(text) {
       if (q.status === 'RESOLVED' && !q.answer) {
         spec.malformed.push({ line: n, text: line, why: `${q.id} is [RESOLVED] but has no "| answer: <text>" part; an answer must come from answers.md, otherwise leave it [OPEN]` });
       }
+    }
+    // Whatever the style of the line, an [OPEN] marker that was not read as a question would hide an open question from the
+    // approval check (a requirement or an assumption that carries the marker, a bare line, a heading, a table row ...).
+    if (spec.questions.length === before && spec.malformed.length === flagged && OPEN_MARK.test(line)) {
+      spec.malformed.push({ line: n, text: line, why: `this line has an [OPEN] marker but is not a question written as ${ITEM_FORMS.Q} at the start of the line; an open question that lint cannot see would not block the approval` });
     }
   }
   return spec;
@@ -159,6 +194,7 @@ export function parseAcceptance(text) {
   let last = null;
   const split = logicalLines(text);
   if (split.unclosedAt > 0) acc.malformed.push({ line: split.unclosedAt, text: '```', why: UNCLOSED_FENCE });
+  if (split.tooLong > 0) acc.malformed.push({ line: split.tooLong, text: '', why: LINE_TOO_LONG });
   for (const { n, text: line } of split.lines) {
     if (!sawTitle && /^#\s+\S/.test(line)) {
       acc.title = stripTitlePrefix(line.replace(/^#\s+/, ''), 'Acceptance');

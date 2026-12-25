@@ -149,9 +149,9 @@ test('loadState: nextTaskAcIds only in task mode, from the first unchecked task'
   assert.deepEqual(f.nextTaskAcIds, ['AC-1', 'AC-3']); // T1 is checked; T2 is the first open task
 });
 
-test('nextTaskAcIds: all checked is empty; missing or unusable tasks fall back to every AC', () => {
+test('nextTaskAcIds: all checked means every AC (the agent can tick the list); missing or unusable tasks fall back to every AC', () => {
   const acs = ['AC-1', 'AC-2'];
-  assert.deepEqual(nextTaskAcIds('- [x] T1 (AC-1)\n- [X] T2 (AC-2)\n', acs), []);
+  assert.deepEqual(nextTaskAcIds('- [x] T1 (AC-1)\n- [X] T2 (AC-2)\n', acs), acs);
   assert.deepEqual(nextTaskAcIds(null, acs), acs);
   assert.deepEqual(nextTaskAcIds('# Tasks\nnothing here\n', acs), acs);
   assert.deepEqual(nextTaskAcIds('- [ ] T1 build it\n', acs), acs);

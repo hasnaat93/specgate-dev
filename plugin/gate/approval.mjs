@@ -9,6 +9,8 @@
 // approval never matches an empty current hash (a feature whose spec.md or acceptance.md is missing), so deleting a
 // file after approval makes the approval stale, never clear.
 
+import { trimBlankEnd } from './text.mjs';
+
 /** @typedef {import('./types.js').ApprovalStatus} ApprovalStatus */
 
 /** @param {string} text @returns {string} */
@@ -17,7 +19,7 @@ export function normaliseForHash(text) {
     .replace(/^\uFEFF/, '')
     .replace(/\r\n/g, '\n')
     .split('\n')
-    .map((l) => l.replace(/[ \t]+$/, ''));
+    .map(trimBlankEnd);
   while (lines.length > 0 && lines[lines.length - 1] === '') lines.pop();
   return lines.join('\n') + '\n';
 }

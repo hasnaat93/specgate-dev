@@ -401,3 +401,25 @@ test('a project that has not opted in gets no output, no audit file and no .spec
   }
   assert.equal(existsSync(join(root, '.specgate')), false);
 });
+
+test('an Edit or MultiEdit of a test file is judged on the file as it would be after the edit, not only on the inserted text', () => {
+  const root = projects['approved-all-tests'];
+  const file = 'src/test/java/org/lanternst/toollib/loan/SplitTest.java';
+  mkdirSync(join(root, 'src', 'test', 'java', 'org', 'lanternst', 'toollib', 'loan'), { recursive: true });
+  writeFileSync(join(root, file), 'class SplitTest { void t() { new ProcessZZBuilder("ls"); } }\n');
+  const run = (/** @type {string} */ tool, /** @type {unknown} */ tool_input) => {
+    const r = pretool(root, { cwd: root, tool_name: tool, tool_input });
+    assertShape(r);
+    return { decision: r.decision, rule: auditRows(root).at(-1).rule };
+  };
+  // deleting the filler leaves the forbidden token in the file
+  assert.deepEqual(run('Edit', { file_path: file, old_string: 'ZZ', new_string: '' }), { decision: 'deny', rule: 'risky-test-content' });
+  assert.deepEqual(run('MultiEdit', { file_path: file, edits: [{ old_string: 'ZZ', new_string: '' }] }), { decision: 'deny', rule: 'risky-test-content' });
+  // an edit that removes it leaves a clean file
+  assert.deepEqual(run('Edit', { file_path: file, old_string: 'new ProcessZZBuilder("ls");', new_string: 'assertTrue(true);' }), { decision: 'allow', rule: 'allowed' });
+  // a token split over two edits
+  writeFileSync(join(root, file), 'class SplitTest { String a = "new Pro"; }\n');
+  assert.deepEqual(run('Edit', { file_path: file, old_string: '"new Pro"', new_string: '"new Pro"; Object b = new ProcessBuilder("x")' }).rule, 'risky-test-content');
+  writeFileSync(join(root, file), 'class SplitTest { Object a = new Pro; }\n');
+  assert.deepEqual(run('Edit', { file_path: file, old_string: 'new Pro;', new_string: 'new ProcessBuilder("x");' }).rule, 'risky-test-content');
+});

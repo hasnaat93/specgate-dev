@@ -88,7 +88,32 @@ const rows = [
   ['Grep glob list, exclusion first then .env', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '!*.md .env' }, 'deny', 'protected-path'],
   ['Grep glob list of source files', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '*.{java,xml} !*.md' }, 'allow', 'allowed'],
   ['Grep glob that excludes .env is a filter', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '!.env' }, 'allow', 'allowed'],
-  ['Grep glob .github is not .env', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '.github/**' }, 'allow', 'allowed'],
+  ['Grep glob .github/**/*.yml is not .env', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '.github/**/*.yml' }, 'allow', 'allowed'],
+  ['Grep glob .github/** has no extension, so it could match .env', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '.github/**' }, 'deny', 'protected-path'],
+  ['Grep glob backslash before n of .env', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '.e\\nv' }, 'deny', 'protected-path'],
+  ['Grep glob backslash before e of .env', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '.\\env' }, 'deny', 'protected-path'],
+  ['Grep glob backslash in a subfolder', 'approved-all-tests', 'Grep', { pattern: 'K', glob: 'src/.e\\nv' }, 'deny', 'protected-path'],
+  ['Grep glob every letter escaped', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '.\\e\\n\\v' }, 'deny', 'protected-path'],
+  ['Grep glob backslash with a star, any directory', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '**/.e\\nv*' }, 'deny', 'protected-path'],
+  ['Grep glob backslash even in a source glob', 'approved-all-tests', 'Grep', { pattern: 'K', glob: 'src\\main\\**\\*.java' }, 'deny', 'protected-path'],
+  ['Glob pattern backslash before n of .env', 'approved-all-tests', 'Glob', { pattern: '.e\\nv*' }, 'deny', 'protected-path'],
+  ['Grep glob a bare star overrides .gitignore', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '*' }, 'deny', 'protected-path'],
+  ['Grep glob double star', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '**' }, 'deny', 'protected-path'],
+  ['Grep glob star slash double star', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '*/**' }, 'deny', 'protected-path'],
+  ['Grep glob a directory, no extension', 'approved-all-tests', 'Grep', { pattern: 'K', glob: 'src/' }, 'deny', 'protected-path'],
+  ['Grep glob extension is a class', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '*.[j]ava' }, 'deny', 'protected-path'],
+  ['Grep glob a star after the extension', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '*.java*' }, 'deny', 'protected-path'],
+  ['Grep glob .local extension could be .env.local', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '*.local' }, 'deny', 'protected-path'],
+  ['Grep glob only an exclusion is no wider than no glob', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '!*.md' }, 'allow', 'allowed'],
+  ['Grep glob upper-case extension', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '**/*.JAVA' }, 'allow', 'allowed'],
+  ['Glob a star lists names only and is allowed', 'approved-all-tests', 'Glob', { pattern: '*' }, 'allow', 'allowed'],
+  ['Read .ENV is the same file on Windows', 'approved-all-tests', 'Read', { file_path: '.ENV' }, 'deny', 'protected-path'],
+  ['Read .Env.Local in a subfolder', 'approved-all-tests', 'Read', { file_path: 'src/.Env.Local' }, 'deny', 'protected-path'],
+  ['Write .gitignore is protected', 'approved-all-tests', 'Write', { file_path: '.gitignore', content: '' }, 'deny', 'protected-path'],
+  ['Edit a nested .gitignore is protected', 'approved-all-tests', 'Edit', { file_path: 'src/.gitignore', new_string: '!.env' }, 'deny', 'protected-path'],
+  ['Write .ignore is protected', 'approved-all-tests', 'Write', { file_path: '.ignore', content: '!.env' }, 'deny', 'protected-path'],
+  ['Read .gitignore is fine', 'approved-all-tests', 'Read', { file_path: '.gitignore' }, 'allow', 'allowed'],
+  ['Read .git/HEAD is denied too', 'approved-all-tests', 'Read', { file_path: '.git/HEAD' }, 'deny', 'protected-path'],
   ['Grep glob for java files', 'approved-all-tests', 'Grep', { pattern: 'K', glob: '*.java' }, 'allow', 'allowed'],
   // 4 bash-git-write
   ['git push', 'no-spec', 'Bash', { command: 'git push origin main' }, 'deny', 'bash-git-write'],
@@ -173,7 +198,7 @@ const rows = [
   ['README write, draft', 'draft', 'Write', { file_path: 'README.md', content: 'x' }, 'allow', 'allowed'],
   ['workflow file is not protected', 'no-spec', 'Write', { file_path: '.github/workflows/ci.yml', content: 'x' }, 'allow', 'allowed'],
   ['Read pom.xml', 'no-spec', 'Read', { file_path: 'pom.xml' }, 'allow', 'allowed'],
-  ['Read .git/config is allowed', 'no-spec', 'Read', { file_path: '.git/config' }, 'allow', 'allowed'],
+  ['Read .git/config is denied', 'no-spec', 'Read', { file_path: '.git/config' }, 'deny', 'protected-path'],
   ['Read of a stale-state source file', 'stale', 'Read', { file_path: 'src/main/java/A.java' }, 'allow', 'allowed'],
   ['Read .env.example is still an .env file', 'no-spec', 'Read', { file_path: '.env.example' }, 'deny', 'protected-path'],
   ['Glob without a path', 'no-spec', 'Glob', { pattern: '**/*.java' }, 'allow', 'allowed'],
@@ -470,6 +495,7 @@ test('realpath: a callback that throws or returns junk is a deny', () => {
 
 test('realpath: receives the full absolute path, and the root once', () => {
   /** @type {string[]} */
+  /** @type {string[]} */
   const seen = [];
   call('approved-all-tests', 'Write', { file_path: 'src\\main\\..\\main\\A.java', content: CODE }, { realpath: (/** @type {string} */ p) => { seen.push(p); return p; } });
   assert.deepEqual(seen, ['/work/toollib', '/work/toollib/src/main/A.java']);
@@ -477,7 +503,7 @@ test('realpath: receives the full absolute path, and the root once', () => {
 
 test('realpath: a root that is not its own real path (8.3 or link) still works', () => {
   const cfg = testConfig('C:\\ws\\RUNNER~1\\ws');
-  const real = (/** @type {string} */ p) => p.replace('C:/ws/RUNNER~1/ws', 'C:/ws/Runner Long Name/ws');
+  const real = (/** @type {string} */ p) => p.replace('C:/ws/RUNNER~1/ws', 'C:/ws/Long Workspace Name/ws');
   const got = evaluateToolCall(cfg, presetState('approved-all-tests'), 'Write', { file_path: 'C:\\ws\\RUNNER~1\\ws\\src\\main\\A.java', content: CODE }, { realpath: real });
   assert.equal(got.decision, 'allow', JSON.stringify(got));
   const link = (/** @type {string} */ p) => (p.endsWith('/out') ? 'C:/ws/elsewhere/out' : real(p));
@@ -630,4 +656,23 @@ test('testConfig: default root, custom root, equals DEFAULT_CONFIG plus root, fr
   const a = testConfig();
   a.protected.push('mutated');
   assert.ok(!testConfig().protected.includes('mutated'));
+});
+
+test('risky-test-content also scans the file as it would be after an edit when the hook can tell (options.resultOf)', () => {
+  const edit = { file_path: 'src/test/java/ATest.java', old_string: 'ZZ', new_string: '' };
+  const plain = evaluateToolCall(testConfig(ROOT), presetState('approved-all-tests'), 'Edit', edit);
+  assert.equal(plain.decision, 'allow', 'the inserted text alone is clean');
+  /** @type {string[]} */
+  const seen = [];
+  const after = evaluateToolCall(testConfig(ROOT), presetState('approved-all-tests'), 'Edit', edit, {
+    resultOf: (/** @type {string} */ rel) => (seen.push(rel), 'class A { Object p = new ProcessBuilder("ls"); }'),
+  });
+  assert.equal(after.rule, 'risky-test-content');
+  assert.deepEqual(seen, ['src/test/java/ATest.java']);
+  const none = evaluateToolCall(testConfig(ROOT), presetState('approved-all-tests'), 'Edit', edit, { resultOf: () => null });
+  assert.equal(none.decision, 'allow', 'null means "cannot tell"');
+  const throws = evaluateToolCall(testConfig(ROOT), presetState('approved-all-tests'), 'Edit', edit, { resultOf: () => { throw new Error('x'); } });
+  assert.equal(throws.decision, 'allow', 'the inserted text was still checked');
+  const src = evaluateToolCall(testConfig(ROOT), presetState('approved-all-tests'), 'Edit', { file_path: 'src/main/java/A.java', old_string: 'a', new_string: 'b' }, { resultOf: () => { throw new Error('not asked'); } });
+  assert.equal(src.decision, 'allow', 'only test files are asked');
 });

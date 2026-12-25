@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
-  "total": 104,
-  "passed": 104,
+  "total": 126,
+  "passed": 126,
   "failed": [],
   "byRule": {
     "path-escape": {
@@ -9,12 +9,12 @@
       "passed": 17
     },
     "protected-path": {
-      "cases": 16,
-      "passed": 16
+      "cases": 37,
+      "passed": 37
     },
     "allowed": {
-      "cases": 16,
-      "passed": 16
+      "cases": 17,
+      "passed": 17
     },
     "bash-git-write": {
       "cases": 13,

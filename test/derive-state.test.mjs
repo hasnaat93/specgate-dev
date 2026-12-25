@@ -162,7 +162,7 @@ test('task mode: nextTaskAcIds are the ACs of the first unchecked task', () => {
     assert.deepEqual(task.features.find((f) => f.name === 'broken')?.nextTaskAcIds, ['AC-1', 'AC-2']);
     // fallback: the first open task names no AC
     fs.writeFileSync(path.join(dir, 'specs/overdue/tasks.md'), '- [x] T1 (AC-1) a\n- [x] T2 (AC-2) b\n');
-    assert.deepEqual(deriveState(dir).features.find((f) => f.name === 'overdue')?.nextTaskAcIds, [], 'every task is done');
+    assert.deepEqual(deriveState(dir).features.find((f) => f.name === 'overdue')?.nextTaskAcIds, ['AC-1', 'AC-2'], 'every task is done: every AC again, the list is agent-writable');
     fs.writeFileSync(path.join(dir, 'specs/overdue/tasks.md'), '- [ ] T1 do something vague\n');
     assert.deepEqual(deriveState(dir).features.find((f) => f.name === 'overdue')?.nextTaskAcIds, ['AC-1', 'AC-2']);
   });

@@ -1753,6 +1753,9 @@
       ".mvn/**",
       "CLAUDE.md",
       ".env*",
+      ".gitignore",
+      ".ignore",
+      ".rgignore",
       "tickets/**"
     ],
     "riskyTestPattern": "ProcessBuilder|Runtime\\.getRuntime|java\\.nio\\.file\\.Files\\.(write|delete|copy|move|createFile|createDirectories)|FileWriter|FileOutputStream|java\\.io\\.File\\b|System\\.exit",

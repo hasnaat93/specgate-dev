@@ -116,6 +116,12 @@ export interface EvalOptions {
    * does not pass it.
    */
   realpath?: (absPath: string) => string | null;
+  /**
+   * Node hook only. For an Edit or MultiEdit of a test file: the file text after the edit, for the root-relative path it is
+   * given, or null when it cannot tell (not an edit, or the file is missing, too big or unreadable). risky-test-content scans
+   * it as well as the inserted text. Rechecks of recorded rows and the browser do not pass it.
+   */
+  resultOf?: (rel: string) => string | null;
 }
 
 /** Result of path normalisation (paths.mjs). */

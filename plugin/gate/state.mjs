@@ -32,20 +32,23 @@ export const DEFAULT_CONFIG = {
   testGlobs: ['src/test/**'],
   srcGlobs: ['src/main/**'],
   testsFirstGlobs: ['src/main/**/*.java'],
-  protected: ['.specgate/**', '.claude/**', '.git/**', 'pom.xml', 'mvnw', 'mvnw.cmd', '.mvn/**', 'CLAUDE.md', '.env*', 'tickets/**'],
+  protected: ['.specgate/**', '.claude/**', '.git/**', 'pom.xml', 'mvnw', 'mvnw.cmd', '.mvn/**', 'CLAUDE.md', '.env*', '.gitignore', '.ignore', '.rgignore', 'tickets/**'],
   riskyTestPattern: 'ProcessBuilder|Runtime\\.getRuntime|java\\.nio\\.file\\.Files\\.(write|delete|copy|move|createFile|createDirectories)|FileWriter|FileOutputStream|java\\.io\\.File\\b|System\\.exit',
   maxInputBytes: 262144,
   testsFirstMode: 'all',
 };
 
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
+// A spec, acceptance or task file is read, parsed and hashed on every hook call. The agent may write it, so it is capped far
+// below MAX_FILE_BYTES: past the cap the file counts as missing and nothing is approved or unlocked by it.
+const MAX_PLAN_BYTES = 512 * 1024;
 const MAX_TEST_FILES = 2000;
 
-/** @param {string} p @returns {string | null} null when missing, unreadable, a directory or oversized */
-function readText(p) {
+/** @param {string} p @param {number} [limit] @returns {string | null} null when missing, unreadable, a directory or oversized */
+function readText(p, limit = MAX_FILE_BYTES) {
   try {
     const st = statSync(p);
-    if (!st.isFile() || st.size > MAX_FILE_BYTES) return null;
+    if (!st.isFile() || st.size > limit) return null;
     return readFileSync(p, 'utf8');
   } catch {
     return null;
@@ -153,9 +156,9 @@ export function isFeatureName(name) {
 export function readFeatureTexts(root, feature) {
   const dir = join(root, 'specs', feature);
   return {
-    specText: readText(join(dir, 'spec.md')),
-    acceptanceText: readText(join(dir, 'acceptance.md')),
-    tasksText: readText(join(dir, 'tasks.md')),
+    specText: readText(join(dir, 'spec.md'), MAX_PLAN_BYTES),
+    acceptanceText: readText(join(dir, 'acceptance.md'), MAX_PLAN_BYTES),
+    tasksText: readText(join(dir, 'tasks.md'), MAX_PLAN_BYTES),
   };
 }
 
@@ -168,17 +171,16 @@ export function hashText(text) {
 export function nextTaskAcIds(tasksText, acIds) {
   if (tasksText === null) return [...acIds];
   const lines = tasksText.replace(/\r\n/g, '\n').split('\n');
-  let sawTask = false;
   for (const line of lines) {
     const m = /^\s*-\s+\[([ xX])\]\s+T\d+\b(.*)$/.exec(line);
     if (!m) continue;
-    sawTask = true;
     if (m[1] !== ' ') continue;
     const list = /^\s*\(([^)]*)\)/.exec(m[2]);
     const ids = list ? list[1].split(/[\s,]+/).filter((s) => /^AC-\d+$/.test(s)) : [];
     return ids.length > 0 ? [...new Set(ids)] : [...acIds];
   }
-  return sawTask ? [] : [...acIds];
+  // No tasks, or every task is ticked: all ACs. tasks.md is agent-writable, so a fully ticked list must not switch tests-first off.
+  return [...acIds];
 }
 
 /** @param {string} dir @param {string[]} out collects .java paths, does not follow symlinks */

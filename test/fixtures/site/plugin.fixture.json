@@ -15,7 +15,7 @@
     {
       "id": "protected-path",
       "title": "Protected file",
-      "description": "A write tool aimed at .specgate, .claude, .git, pom.xml, the Maven wrapper, CLAUDE.md, .env files or tickets. Glob and Grep into .git are denied too.",
+      "description": "A write tool aimed at .specgate, .claude, .git, pom.xml, the Maven wrapper, CLAUDE.md, .env files, ignore files (.gitignore) or tickets. Any read tool aimed at .env files or .git is denied too, and so is a Glob or Grep pattern that can match one, contains a backslash or (for Grep) does not end in a source extension.",
       "cases": 10
     },
     {

@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseSpec, parseAcceptance, lintFeature, REQUIREMENT_KINDS } from '../plugin/gate/spec.mjs';
+import { canApprove } from '../plugin/gate/approval.mjs';
 
 /** @param {string} dir @param {string} file */
 const fx = (dir, file) => readFileSync(new URL(`./fixtures/spec/${dir}/${file}`, import.meta.url), 'utf8');
@@ -237,4 +238,44 @@ test('27 an unclosed code fence is reported, not silently hiding what follows', 
 test('28 prose that mentions an id mid-line and a closed fence are not malformed', () => {
   const spec = SPEC.replace('None.', 'See R-1 and Q-9 for context.\n```\n* Q-5 [OPEN] inside a fence\n```');
   assert.deepEqual(lintFeature(spec, AC).errors, []);
+});
+
+test('29 an open question in any style is seen: an error, never a silent zero', () => {
+  const forms = [
+    '### Q-1 [OPEN] which currency?',
+    '- q-2 [OPEN] which timezone?',
+    '- r-2 [functional] hidden',
+    'Q-1 [OPEN] which?',
+    '**Q-1** [OPEN] which?',
+    '| Q-1 | [OPEN] |',
+    '> - Q-1 [OPEN] which?',
+    '- Q1 [OPEN] which?',
+    '-Q-1 [OPEN] which?',
+    '- A-1 [OPEN] which?',
+    '- A-2 a note [open] here',
+    '- R-3 [functional] show [ OPEN ] items',
+    'Anything at all [OPEN]',
+    '<!-- - Q-1 [OPEN] which? -->',
+  ];
+  for (const form of forms) {
+    const r = lintFeature(SPEC.replace('None.', form), AC);
+    assert.ok(codes(r).includes('malformed-line'), `${form} should be reported`);
+    assert.equal(canApprove(r).ok, false, `${form} must not be approvable`);
+  }
+});
+
+test('30 an [OPEN] marker is reported once, and a well-formed question is still just an open question', () => {
+  const r = lintFeature(SPEC.replace('None.', '- Q-1 [OPEN]'), AC);
+  assert.equal(codes(r).filter((c) => c === 'malformed-line').length, 1);
+  const ok = lintFeature(SPEC.replace('None.', '- Q-1 [OPEN] which? | proposed: yes'), AC);
+  assert.deepEqual(ok.errors, []);
+  assert.deepEqual(ok.openQuestions, ['Q-1']);
+});
+
+test('31 words that only look like ids are prose, and an indented fence still hides its lines', () => {
+  for (const prose of ['R2D2 is a robot.', 'AC-1 is covered below.', 'Ask Q about it later.']) {
+    assert.deepEqual(lintFeature(SPEC.replace('None.', prose), AC).errors, [], prose);
+  }
+  const fenced = SPEC.replace('None.', '  ```\n  * Q-5 [OPEN] inside an indented fence\n  ```');
+  assert.deepEqual(lintFeature(fenced, AC).errors, []);
 });

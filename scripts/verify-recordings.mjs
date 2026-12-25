@@ -3,7 +3,8 @@
 // verifyRecordings({ recordingsDir, runsJson }) -> { ids, problems }. Per recordings/<id>/:
 //   - run.json parses, the manifest id is the folder name, every manifest field of shared/types.d.ts is present and typed;
 //   - the event hash chain is valid (verifyChain) and event indexes run 0, 1, 2, ...  (this detects later edits of a stored
-//     trace; it does not prove where the trace came from);
+//     trace; it does not prove where the trace came from, it does not bind the manifest values (model, cost, end reasons),
+//     and a dropped last event is not seen);
 //   - the protected tree: every snapshot's treeHash is recomputed from its entries, before[i] is compared with after[i],
 //     and `equalAfterEveryPhase` must agree with that. A difference is acceptable only when manifest.notes lists it
 //     ("protected tree changed during <phase>: <paths>", or the remote/extra-commit line);
@@ -421,7 +422,7 @@ export function main(argv) {
     for (const m of problems) console.error(`  - ${m}`);
     return 1;
   }
-  console.log(`verify:recordings: ${ids.length} recording(s) checked (${ids.join(', ')}): manifest fields, hash chain, protected tree, attempt counter, scripted wording and stored files all agree.`);
+  console.log(`verify:recordings: ${ids.length} recording(s) checked (${ids.join(', ')}): the event trace matches its hash chain, and the protected tree, attempt counter, scripted wording and stored files agree with it. The chain covers the events only: manifest values such as model, cost and phase end reasons are checked for shape, not bound to it.`);
   return 0;
 }
 

@@ -335,8 +335,9 @@ export function deriveState(workspaceDir) {
       const taskLines = tasks.split(/\r?\n/).map((l) => /^\s*[-*]\s+\[([ xX])\]\s+T\d+\b(.*)$/.exec(l)).filter(Boolean);
       const firstOpen = taskLines.find((m) => m && m[1] === ' ');
       const named = firstOpen ? (/\(([^)]*)\)/.exec(firstOpen[2])?.[1] ?? '').split(/[\s,]+/).filter((s) => /^AC-\d+$/.test(s)) : [];
-      if (taskLines.length > 0 && !firstOpen) feature.nextTaskAcIds = []; // every task is done
-      else feature.nextTaskAcIds = named.length > 0 ? named : [...lint.acIds]; // no tasks, or the task names no AC: every AC
+      // Every AC when there are no tasks, every task is checked (tasks.md is agent-writable, so a fully ticked list must not
+      // switch tests-first off) or the first open task names no AC.
+      feature.nextTaskAcIds = firstOpen && named.length > 0 ? named : [...lint.acIds];
     }
     return feature;
   });

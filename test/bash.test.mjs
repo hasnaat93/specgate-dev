@@ -188,7 +188,7 @@ const flagRows = [
   ['git -c core.pager=evil status --porcelain', '-c'],
   ['git -c core.fsmonitor=evil status', '-c'],
   ['git -ccore.pager=evil status', '-ccore.pager'],
-  ['git -C /tmp status --porcelain', '-C'],
+  ['git -C /srv status --porcelain', '-C'],
   ['git -C.. status', '-C..'],
   ['git status --porcelain --output=x', '--output'],
   ['git status -c', '-c'],

@@ -16,7 +16,7 @@
 // A path that cannot be resolved for a reason other than "does not exist" (access denied, link loop) returns '' which
 // the gate treats as a deny (path-escape). It never throws and never returns null.
 
-import { appendFileSync, existsSync, mkdirSync, realpathSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 import { evaluateToolCall } from '../gate/gate.mjs';
 import { approvalStatus } from '../gate/approval.mjs';
@@ -145,6 +145,38 @@ export function isOptedIn(root) {
   }
 }
 
+const MAX_EDIT_TARGET_BYTES = 1024 * 1024;
+
+/**
+ * For an Edit or MultiEdit: a function from a root-relative path to the text of that file after the edit, so that the gate can
+ * scan the result and not only the inserted text. It returns null for any other tool, a file that is missing, a directory, over
+ * 1 MiB or unreadable, and an edit whose old_string is not in the file (the tool itself would fail then).
+ * @param {string} root @param {unknown} toolName @param {unknown} toolInput
+ * @returns {(rel: string) => string | null}
+ */
+export function editResultOf(root, toolName, toolInput) {
+  if ((toolName !== 'Edit' && toolName !== 'MultiEdit') || !toolInput || typeof toolInput !== 'object' || Array.isArray(toolInput)) return () => null;
+  const input = /** @type {Record<string, unknown>} */ (toolInput);
+  const list = toolName === 'Edit' ? [input] : Array.isArray(input.edits) ? input.edits : [];
+  return (rel) => {
+    try {
+      const file = join(root, rel);
+      const st = statSync(file);
+      if (!st.isFile() || st.size > MAX_EDIT_TARGET_BYTES) return null;
+      let text = readFileSync(file, 'utf8');
+      for (const e of list) {
+        if (!e || typeof e !== 'object' || typeof e.old_string !== 'string' || typeof e.new_string !== 'string') return null;
+        if (e.old_string === '' || !text.includes(e.old_string)) continue;
+        const to = /** @type {string} */ (e.new_string);
+        text = e.replace_all === true ? text.split(e.old_string).join(to) : text.replace(e.old_string, () => to);
+      }
+      return text;
+    } catch {
+      return null;
+    }
+  };
+}
+
 /** @param {string} reason @returns {{ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: string } }} */
 export function denyOutput(reason) {
   return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } };
@@ -183,7 +215,7 @@ export function gateToolCall(args) {
   const config = loadConfig(args.project.real);
   const state = loadState(args.project.real, config);
   const input = mapAliases(args.toolInput, args.project.real, args.project.aliases, args.project.base);
-  const result = evaluateToolCall(config, state, args.toolName, input, { realpath: realPathOf });
+  const result = evaluateToolCall(config, state, args.toolName, input, { realpath: realPathOf, resultOf: editResultOf(args.project.real, args.toolName, input) });
   if (args.audit) {
     appendAudit(args.project.real, {
       ts: (args.now ?? new Date()).toISOString(),

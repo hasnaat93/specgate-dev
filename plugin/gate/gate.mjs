@@ -9,7 +9,9 @@
 //                          `action.cls` is NOT trusted: the class is derived from `action.tool`.
 //   2 path-escape          any path outside config.root (see paths.mjs), or that leaves it through a link (realpath).
 //   3 protected-path       write tool on a protected glob (a glob without "/" also matches in any directory, so
-//                          src/CLAUDE.md and sub/.env are protected too); read of an .env* file; Glob or Grep into .git.
+//                          src/CLAUDE.md and sub/.env are protected too); read of an .env* file; Glob or Grep into .git;
+//                          a Glob pattern or Grep glob that can match .env* or .git, that has a backslash, or (Grep) whose
+//                          last segment has no written-out file extension (patternProblem: a glob overrides .gitignore).
 //   4 bash-git-write       Bash classified as git-write.
 //   5 bash-not-allowlisted Bash that is not an allowed shape (a git-write command lands here when rule 4 is off).
 //   6 no-spec              write under testGlobs, srcGlobs or testsFirstGlobs while state.features is empty.
@@ -102,58 +104,140 @@ function underGit(rel) {
 /**
  * Glob `pattern` and Grep `glob` can name a place without being a path. Heuristic on the text, not containment:
  * a `..` segment anywhere (also inside {a,b}), or a start that is absolute, drive-lettered or `~`, is an escape unless the
- * literal start of an absolute one is inside root; a `.git` segment is the protected tree; a segment that names or can
- * match an `.env*` file (see canMatchEnv) is a secret. A leading "!" (an exclusion) is skipped for the
- * .git and secret checks. A bare `*` or no glob at all is not caught: a Grep with no glob searches every file that
- * ripgrep does not ignore, and `.env` is not ignored unless the project's .gitignore lists it.
- * @param {string} root @param {string} pattern
+ * literal start of an absolute one is inside root; a segment that names or can match `.git` is the protected tree; a segment
+ * that names or can match an `.env*` file (see segmentsOf) is a secret. A leading "!" (an exclusion) is skipped for the
+ * .git and secret checks. A Grep with no glob, or with only exclusions, searches what ripgrep does not ignore, and `.env`
+ * is ignored when the project's .gitignore lists it. A positive glob overrides that ignore file: `*`, `**` or `src/` would
+ * reach an ignored `.env`. So for Grep every positive entry must end in a written-out file extension (hasSafeExtension), and
+ * Glob, which only lists names, is checked for the .env and .git names alone.
+ * A backslash is always denied: ripgrep reads it as an escape (`.e\nv` is `.env`), so the text the gate sees would not be the
+ * text that matches. The pattern is also checked with the escapes removed, so the reason is the exact one.
+ * @param {string} root @param {string} pattern @param {string} tool
+ * @returns {{ kind: 'escape' | 'git' | 'secret' | 'backslash', why: string } | null}
+ */
+function patternProblem(root, pattern, tool) {
+  const forms = [{ text: pattern.replace(/\\/g, '/'), start: true }];
+  if (pattern.includes('\\')) forms.push({ text: pattern.replace(/\\([\s\S]|$)/g, '$1'), start: false });
+  for (const form of forms) {
+    const hit = formProblem(root, form.text, form.start, tool === 'Grep');
+    if (hit) return hit;
+  }
+  if (pattern.includes('\\')) return { kind: 'backslash', why: 'it contains a backslash, which ripgrep reads as an escape (".e\\nv" is ".env"), so the gate cannot tell what it names' };
+  return null;
+}
+
+/**
+ * @param {string} root @param {string} p one spelling of the pattern @param {boolean} checkStart check an absolute start
+ * @param {boolean} needExtension every positive entry must end in a written-out file extension (Grep)
  * @returns {{ kind: 'escape' | 'git' | 'secret', why: string } | null}
  */
-function patternProblem(root, pattern) {
-  const p = pattern.replace(/\\/g, '/');
+function formProblem(root, p, checkStart, needExtension) {
   if (/(^|[/{,])\.\.([/},]|$)/.test(p)) return { kind: 'escape', why: 'it climbs out of the project with ".."' };
-  const start = p.replace(/^!/, '');
-  if (/^(?:\/|[A-Za-z]:|~)/.test(start)) {
-    const cut = start.search(/[*?[{]/);
-    const literal = cut < 0 ? start : start.slice(0, start.lastIndexOf('/', cut) + 1);
-    if (/^(?:~|[A-Za-z]:(?![/]))/.test(literal) || literal === '') return { kind: 'escape', why: 'it starts outside the project' };
-    const res = resolveInRoot(root, literal);
-    if (!res.ok) return { kind: 'escape', why: 'it starts outside the project' };
-    if (underGit(res.rel)) return { kind: 'git', why: 'it points into .git' };
+  const parsed = segmentsOf(p);
+  if (parsed.error !== undefined) return { kind: 'secret', why: `${parsed.error}, so it might match an .env file` };
+  const found = parsed.tokens;
+  for (const token of found) {
+    if (token.segs.includes('..')) return { kind: 'escape', why: 'it climbs out of the project with ".."' };
   }
-  // Grep's glob may be a list: only the entries that are exclusions ("!name") are skipped.
-  const wanted = p.split(p.includes('{') ? /\s+/ : /[\s,]+/).filter((t) => !t.startsWith('!')).join(' ');
-  if (/(^|[/{,\s])\.git([/},\s]|$)/i.test(wanted)) return { kind: 'git', why: 'it names .git' };
-  if (canMatchEnv(wanted.toLowerCase())) return { kind: 'secret', why: 'it can match an .env file' };
+  if (checkStart) {
+    for (const alt of parsed.alts) {
+      const start = alt.replace(/^!/, '');
+      if (!/^(?:\/|[A-Za-z]:|~)/.test(start)) continue;
+      const cut = start.search(/[*?[{]/);
+      const literal = cut < 0 ? start : start.slice(0, start.lastIndexOf('/', cut) + 1);
+      if (/^(?:~|[A-Za-z]:(?![/]))/.test(literal) || literal === '') return { kind: 'escape', why: 'it starts outside the project' };
+      const res = resolveInRoot(root, literal);
+      if (!res.ok) return { kind: 'escape', why: 'it starts outside the project' };
+      if (underGit(res.rel)) return { kind: 'git', why: 'it points into .git' };
+    }
+  }
+  for (const token of found) {
+    const last = token.segs.length - 1;
+    for (let i = 0; i <= last; i++) {
+      const seg = token.segs[i];
+      if (seg.startsWith('.env')) return { kind: 'secret', why: 'it can match an .env file' };
+      if (/^\**$/.test(seg)) continue;
+      if (/[*?]/.test(seg) && ENV_NAMES.some((name) => matchesGlob(name, seg))) return { kind: 'secret', why: 'it can match an .env file' };
+      if (seg === '.git' || (/[*?]/.test(seg) && matchesGlob('.git', seg))) return { kind: 'git', why: 'it can match .git' };
+    }
+    if (needExtension && last >= 0 && !hasSafeExtension(token.segs[last])) {
+      return { kind: 'secret', why: 'a Grep glob must end in a file extension that is written out (for example **/*.java); without one it can match a directory or every file, and a glob overrides .gitignore, so it can reach an .env file' };
+    }
+  }
   return null;
 }
 
 const ENV_NAMES = ['.env', '.env.local', '.env.production'];
+// Extensions that dotenv files carry (.env.local, .env.test, ...): a glob such as *.local can match one of them.
+const ENV_EXTENSIONS = new Set(['env', 'local', 'production', 'prod', 'development', 'dev', 'test', 'staging', 'stage', 'ci', 'example', 'sample', 'template', 'defaults', 'secret', 'secrets']);
 
 /**
- * Can one segment of a glob match an `.env*` file? Braces are expanded, a character class counts as "any one character"
- * and Grep's space- or comma-separated lists are split, so `.[e]nv`, `.{env,x}`, `*nv` and `*.java .env` are all caught.
- * `*` and `**` alone are left out: they say no more than a search with no pattern.
- * @param {string} pattern lower case, forward slashes @returns {boolean}
+ * Does the last segment of a Grep glob end in a file extension that is written out (".java", not ".[j]ava" or ".java*") and
+ * is not one that dotenv files use? A positive glob overrides .gitignore, so a last segment that is a directory name, a bare
+ * wildcard or an open extension could reach an ignored .env file. @param {string} seg lower case @returns {boolean}
  */
-function canMatchEnv(pattern) {
-  let list = [pattern];
-  for (let round = 0; round < 6; round++) {
-    const next = list.flatMap((g) => {
+function hasSafeExtension(seg) {
+  const m = /\.([a-z0-9_+-]+)$/.exec(seg);
+  return m !== null && !ENV_EXTENSIONS.has(m[1]);
+}
+const MAX_ALTERNATIVES = 500;
+
+/**
+ * Every spelling a Grep glob or Glob pattern can have, as a list of path-like tokens, each with its segments.
+ * Lower case. A character class counts as "any one character" (`?`): classes are read FIRST, left to right, with `]` allowed
+ * as the first member (`[]e]`, `[!]e]`), so a class that holds a comma, a space, a slash or a brace cannot split the text.
+ * Braces are expanded until none are left (nested ones too); Grep's space- or comma-separated lists are split; tokens that
+ * are an exclusion ("!name") are dropped. Returns { error } when there are too many alternatives or a brace is left over (unbalanced).
+ * `alts` are the brace-expanded spellings of the whole text, `tokens` the list entries with their segments.
+ * @param {string} pattern @returns {{ error: string } | { error?: undefined, alts: string[], tokens: { text: string, segs: string[] }[] }}
+ */
+function segmentsOf(pattern) {
+  let s = '';
+  const lower = pattern.toLowerCase();
+  for (let i = 0; i < lower.length; i++) {
+    if (lower[i] !== '[') {
+      s += lower[i];
+      continue;
+    }
+    let j = i + 1;
+    if (lower[j] === '!' || lower[j] === '^') j++;
+    if (lower[j] === ']') j++;
+    const close = lower.indexOf(']', j);
+    if (close < 0) {
+      s += '[';
+      continue;
+    }
+    s += '?';
+    i = close;
+  }
+  let list = [s];
+  for (let round = 0; round < 2000; round++) {
+    let changed = false;
+    const next = [];
+    for (const g of list) {
       const m = /\{([^{}]*)\}/.exec(g);
-      return m ? m[1].split(',').map((alt) => g.slice(0, m.index) + alt + g.slice(m.index + m[0].length)) : [g];
-    });
-    if (next.length > 500) return true; // too many alternatives to judge
-    if (next.length === list.length && next.every((g, i) => g === list[i])) break;
+      if (!m) {
+        next.push(g);
+        continue;
+      }
+      changed = true;
+      for (const alt of m[1].split(',')) next.push(g.slice(0, m.index) + alt + g.slice(m.index + m[0].length));
+    }
+    if (next.length > MAX_ALTERNATIVES) return { error: 'it has too many alternatives to check' };
     list = next;
+    if (!changed) break;
+    if (round === 1999) return { error: 'its braces are nested too deep to check' };
   }
-  for (const token of list.flatMap((g) => g.split(/[/{},\s]+/))) {
-    if (token.startsWith('.env')) return true;
-    const glob = token.replace(/\[[^\]]+\]/g, '?');
-    if (/^\**$/.test(glob)) continue;
-    if (/[*?]/.test(glob) && ENV_NAMES.some((name) => matchesGlob(name, glob))) return true;
+  if (list.some((g) => /[{}]/.test(g))) return { error: 'its braces do not balance' };
+  /** @type {{ text: string, segs: string[] }[]} */
+  const out = [];
+  for (const g of list) {
+    for (const token of g.split(/[\s,]+/)) {
+      if (token === '' || token.startsWith('!')) continue;
+      out.push({ text: token, segs: token.split('/').filter((x) => x !== '' && x !== '.') });
+    }
   }
-  return false;
+  return { alts: list, tokens: out };
 }
 
 /** @param {string} rel */
@@ -221,7 +305,7 @@ function run(config, state, action, options) {
   /** @type {{ pattern: string, kind: string, why: string }[]} */
   const patternHits = [];
   for (const pattern of patterns) {
-    const hit = patternProblem(config.root, pattern);
+    const hit = patternProblem(config.root, pattern, tool);
     if (hit) patternHits.push({ pattern, ...hit });
   }
   const escaped = patternHits.find((h) => h.kind === 'escape');
@@ -241,10 +325,14 @@ function run(config, state, action, options) {
       if (secret !== undefined) {
         return deny('protected-path', `${shown(secret)} may hold secrets and is not readable by the agent. Do not try to read it another way. Ask the user for the setting you need.`);
       }
+      const underDotGit = allRels.find((rel) => underGit(rel));
+      if (underDotGit !== undefined && tool !== 'Glob' && tool !== 'Grep') {
+        return deny('protected-path', `${shown(underDotGit)} is git metadata, which can hold a remote URL with a password in it, and is not readable by the agent. Search the working tree instead (src/, specs/, docs).`);
+      }
       if (tool === 'Glob' || tool === 'Grep') {
-        const secretPattern = patternHits.find((h) => h.kind === 'secret');
+        const secretPattern = patternHits.find((h) => h.kind === 'secret' || h.kind === 'backslash');
         if (secretPattern !== undefined) {
-          return deny('protected-path', `The pattern ${shown(secretPattern.pattern)} is not allowed: ${secretPattern.why}, and .env files may hold secrets that the agent does not read. Search the working tree by source file name (for example src/**/*.java), or ask the user for the setting you need.`);
+          return deny('protected-path', `The pattern ${shown(secretPattern.pattern)} is not allowed: ${secretPattern.why}. .env files may hold secrets that the agent does not read. Search the working tree by source file name with forward slashes (for example **/*.java), or ask the user for the setting you need.`);
         }
         const git = allRels.find((rel) => underGit(rel)) ?? patternHits.find((h) => h.kind === 'git');
         if (git !== undefined) {
@@ -267,7 +355,7 @@ function run(config, state, action, options) {
   }
 
   if (cls === 'write') {
-    const gate = writeGate(config, state, action, entries, on);
+    const gate = writeGate(config, state, action, entries, on, options);
     if (gate) return gate;
   }
 
@@ -330,11 +418,13 @@ function checkRealPath(root, rel, realpath, rels) {
 /**
  * Rules 6 to 9 for a write call. Returns a deny or null.
  * @param {GateConfig} config @param {GateState} state @param {GateAction} action
- * @param {{ rels: string[] }[]} entries @param {(id: RuleId) => boolean} on
+ * @param {{ rels: string[] }[]} entries @param {(id: RuleId) => boolean} on @param {import('./types.js').EvalOptions} options
  * @returns {GateDecision | null}
  */
-function writeGate(config, state, action, entries, on) {
+function writeGate(config, state, action, entries, on, options) {
   const rels = entries.flatMap((e) => e.rels);
+  /** @type {string[]} */
+  const testRels = [];
   let touchesTest = false;
   let touchesTestsFirst = false;
   let gated = false;
@@ -343,7 +433,10 @@ function writeGate(config, state, action, entries, on) {
     const isTest = matchesAny(rel, config.testGlobs);
     const isSrc = matchesAny(rel, config.srcGlobs);
     const isFirst = matchesAny(rel, config.testsFirstGlobs);
-    if (isTest) touchesTest = true;
+    if (isTest) {
+      touchesTest = true;
+      testRels.push(rel);
+    }
     if (isFirst) touchesTestsFirst = true;
     if (isTest || isSrc || isFirst) gated = true;
   }
@@ -365,8 +458,22 @@ function writeGate(config, state, action, entries, on) {
     }
   }
 
-  if (on('risky-test-content') && touchesTest && typeof action.content === 'string') {
-    const m = new RegExp(config.riskyTestPattern).exec(action.content);
+  if (on('risky-test-content') && touchesTest) {
+    // The text the call inserts, and (hook only) the whole file as it would be after an Edit or MultiEdit, so that a token
+    // split over two edits, or built by deleting a filler string, is seen too.
+    const texts = typeof action.content === 'string' ? [action.content] : [];
+    if (typeof options.resultOf === 'function') {
+      for (const rel of testRels) {
+        try {
+          const after = options.resultOf(rel);
+          if (typeof after === 'string') texts.push(after);
+        } catch {
+          // the file could not be read: the inserted text was still checked
+        }
+      }
+    }
+    const risky = new RegExp(config.riskyTestPattern);
+    const m = texts.map((t) => risky.exec(t)).find((x) => x !== null);
     if (m) {
       return deny('risky-test-content', `The test content contains ${shown(m[0])}, which is not allowed in tests here (tests may not start other programs or write, copy, move or delete files). Rewrite the test with plain assertions on the code under test, or stop and report what you need.`);
     }
