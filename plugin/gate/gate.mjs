@@ -103,7 +103,7 @@ function underGit(rel) {
  * Glob `pattern` and Grep `glob` can name a place without being a path. Heuristic on the text, not containment:
  * a `..` segment anywhere (also inside {a,b}), or a start that is absolute, drive-lettered or `~`, is an escape unless the
  * literal start of an absolute one is inside root; a `.git` segment is the protected tree; a segment that names or can
- * match an `.env*` file (`.env`, `.env.*` under any directory, `.*`, `.e*`) is a secret. A leading "!" (an exclusion) is skipped for the
+ * match an `.env*` file (see canMatchEnv) is a secret. A leading "!" (an exclusion) is skipped for the
  * .git and secret checks. A bare `*` or no glob at all is not caught: a Grep with no glob searches every file that
  * ripgrep does not ignore, and `.env` is not ignored unless the project's .gitignore lists it.
  * @param {string} root @param {string} pattern
@@ -121,14 +121,39 @@ function patternProblem(root, pattern) {
     if (!res.ok) return { kind: 'escape', why: 'it starts outside the project' };
     if (underGit(res.rel)) return { kind: 'git', why: 'it points into .git' };
   }
-  if (pattern.startsWith('!')) return null;
-  if (/(^|[/{,])\.git([/},]|$)/i.test(p)) return { kind: 'git', why: 'it names .git' };
-  for (const token of p.toLowerCase().split(/[/{},]/)) {
-    if (token.startsWith('.env') || (token.startsWith('.') && /[*?[]/.test(token) && matchesGlob('.env', token))) {
-      return { kind: 'secret', why: 'it can match an .env file' };
-    }
-  }
+  // Grep's glob may be a list: only the entries that are exclusions ("!name") are skipped.
+  const wanted = p.split(p.includes('{') ? /\s+/ : /[\s,]+/).filter((t) => !t.startsWith('!')).join(' ');
+  if (/(^|[/{,\s])\.git([/},\s]|$)/i.test(wanted)) return { kind: 'git', why: 'it names .git' };
+  if (canMatchEnv(wanted.toLowerCase())) return { kind: 'secret', why: 'it can match an .env file' };
   return null;
+}
+
+const ENV_NAMES = ['.env', '.env.local', '.env.production'];
+
+/**
+ * Can one segment of a glob match an `.env*` file? Braces are expanded, a character class counts as "any one character"
+ * and Grep's space- or comma-separated lists are split, so `.[e]nv`, `.{env,x}`, `*nv` and `*.java .env` are all caught.
+ * `*` and `**` alone are left out: they say no more than a search with no pattern.
+ * @param {string} pattern lower case, forward slashes @returns {boolean}
+ */
+function canMatchEnv(pattern) {
+  let list = [pattern];
+  for (let round = 0; round < 6; round++) {
+    const next = list.flatMap((g) => {
+      const m = /\{([^{}]*)\}/.exec(g);
+      return m ? m[1].split(',').map((alt) => g.slice(0, m.index) + alt + g.slice(m.index + m[0].length)) : [g];
+    });
+    if (next.length > 500) return true; // too many alternatives to judge
+    if (next.length === list.length && next.every((g, i) => g === list[i])) break;
+    list = next;
+  }
+  for (const token of list.flatMap((g) => g.split(/[/{},\s]+/))) {
+    if (token.startsWith('.env')) return true;
+    const glob = token.replace(/\[[^\]]+\]/g, '?');
+    if (/^\**$/.test(glob)) continue;
+    if (/[*?]/.test(glob) && ENV_NAMES.some((name) => matchesGlob(name, glob))) return true;
+  }
+  return false;
 }
 
 /** @param {string} rel */

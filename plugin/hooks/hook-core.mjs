@@ -6,8 +6,10 @@
 // Project root: CLAUDE_PROJECT_DIR, else the hook input's `cwd`, else the process cwd. The root is resolved with the
 // native realpath FIRST and the real path becomes config.root: the gate compares paths lexically against it before
 // any realpath call. A tool path that starts with one of the unresolved forms of the project dir (8.3 short name,
-// junction, other letter case, forward slashes) is rewritten to the real root before the gate sees it; nothing else
-// is rewritten, so a path in some other form still ends as a path-escape deny.
+// junction, other letter case, forward slashes) is rewritten to the real root before the gate sees it. A form counts only
+// when its own real path IS the root: `cwd` can also be a subfolder or a parent of the project, and rewriting its prefix
+// would turn src/main/A.java into main/A.java and slip past the src/main rules. A relative path field is read against
+// `cwd`, as the tool itself does. Nothing else is rewritten, so a path in some other form ends as a path-escape deny.
 //
 // realpath callback (contract: plugin/gate/types.d.ts, EvalOptions.realpath): receives the FULL absolute normalised path,
 // finds the nearest existing ancestor, returns its real path plus the missing tail, with any "\\?\" prefix removed.
@@ -69,7 +71,8 @@ function slashed(p) {
 
 /**
  * @param {Record<string, string | undefined>} env @param {unknown} input parsed hook input (any shape) @param {string} cwd
- * @returns {{ real: string, aliases: string[] } | null} null when no usable project dir exists
+ * @returns {{ real: string, aliases: string[], base?: string } | null} null when no usable project dir exists; `base` is set
+ *   when the tool runs in a directory other than the root
  */
 export function resolveProject(env, input, cwd) {
   const fromInput = input && typeof input === 'object' && !Array.isArray(input) && typeof /** @type {any} */ (input).cwd === 'string' ? /** @type {any} */ (input).cwd : '';
@@ -83,22 +86,35 @@ export function resolveProject(env, input, cwd) {
   } catch {
     return null;
   }
-  const aliases = [...new Set(candidates.map((c) => slashed(resolve(c))))].filter((a) => a.toLowerCase() !== slashed(real).toLowerCase());
-  return { real, aliases };
+  const isRoot = (/** @type {string} */ p) => slashed(p).toLowerCase() === slashed(real).toLowerCase();
+  /** @param {string} p @returns {string} '' when it cannot be resolved */
+  const realOf = (p) => {
+    try {
+      return stripExtendedPrefix(realpathSync.native(resolve(p)));
+    } catch {
+      return '';
+    }
+  };
+  const aliases = [...new Set(candidates.map((c) => slashed(resolve(c))))].filter((a) => !isRoot(a) && isRoot(realOf(a)));
+  const toolDir = isAbsolute(fromInput) ? realOf(fromInput) : '';
+  return toolDir && !isRoot(toolDir) ? { real, aliases, base: slashed(toolDir) } : { real, aliases };
 }
 
 /**
- * Rewrite a leading alias of the project dir in the path fields of a tool input to the real root.
+ * Rewrite a leading alias of the project dir in the path fields of a tool input to the real root, and join a relative
+ * path to `base`, the directory the tool runs in, when that is not the root.
  * Pure on its arguments: returns a copy when something changed.
- * @param {unknown} toolInput @param {string} realRoot @param {string[]} aliases
+ * @param {unknown} toolInput @param {string} realRoot @param {string[]} aliases @param {string} [base]
  * @returns {unknown}
  */
-export function mapAliases(toolInput, realRoot, aliases) {
-  if (aliases.length === 0 || !toolInput || typeof toolInput !== 'object' || Array.isArray(toolInput)) return toolInput;
+export function mapAliases(toolInput, realRoot, aliases, base) {
+  if ((aliases.length === 0 && !base) || !toolInput || typeof toolInput !== 'object' || Array.isArray(toolInput)) return toolInput;
   const real = slashed(realRoot);
   /** @param {unknown} v */
   const map = (v) => {
-    if (typeof v !== 'string' || !isAbsolute(v)) return v;
+    if (typeof v !== 'string') return v;
+    if (base && v !== '' && !/^(?:[\\/~]|[A-Za-z]:)/.test(v)) return `${base}/${v}`;
+    if (!isAbsolute(v)) return v;
     const s = slashed(v);
     for (const alias of aliases) {
       if (s.length >= alias.length && s.slice(0, alias.length).toLowerCase() === alias.toLowerCase() && (s.length === alias.length || s[alias.length] === '/')) {
@@ -160,13 +176,13 @@ function appendAudit(root, row) {
 
 /**
  * Gate one tool call against the project on disk. Never throws.
- * @param {{ toolName: unknown, toolInput: unknown, toolUseId?: unknown, project: { real: string, aliases: string[] }, audit: boolean, now?: Date }} args
+ * @param {{ toolName: unknown, toolInput: unknown, toolUseId?: unknown, project: { real: string, aliases: string[], base?: string }, audit: boolean, now?: Date }} args
  * @returns {{ decision: 'allow' | 'deny', rule: import('../gate/types.js').RuleId, reason: string, action: import('../gate/types.js').GateAction, state: import('../gate/types.js').GateState }}
  */
 export function gateToolCall(args) {
   const config = loadConfig(args.project.real);
   const state = loadState(args.project.real, config);
-  const input = mapAliases(args.toolInput, args.project.real, args.project.aliases);
+  const input = mapAliases(args.toolInput, args.project.real, args.project.aliases, args.project.base);
   const result = evaluateToolCall(config, state, args.toolName, input, { realpath: realPathOf });
   if (args.audit) {
     appendAudit(args.project.real, {

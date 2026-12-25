@@ -300,6 +300,28 @@ test('why the alias mapping exists: Claude Code sends file_path in the 8.3 spell
   assert.equal(viaHook.decision, 'allow');
 });
 
+test('a cwd that is a subfolder or a parent of the project does not change the decision', () => {
+  const root = join(parent, 'project cwd');
+  mkdirSync(join(root, 'src', 'main'), { recursive: true });
+  optIn(root);
+  const rows = [
+    // [cwd in the hook input, file_path, rule]
+    [join(root, 'src'), `${fwd(root)}/src/main/A.java`, 'no-spec'],
+    [join(root, 'src'), 'main/A.java', 'no-spec'],
+    [join(root, 'src'), '../pom.xml', 'protected-path'],
+    [join(root, 'src'), `${fwd(root)}/.specgate/approvals.json`, 'protected-path'],
+    [parent, `${fwd(root)}/src/main/A.java`, 'no-spec'],
+    [parent, `${fwd(root)}/.specgate/approvals.json`, 'protected-path'],
+    [parent, 'elsewhere.txt', 'path-escape'],
+  ];
+  for (const [cwd, file_path, rule] of rows) {
+    const r = pretool(root, { cwd, tool_name: 'Write', tool_input: { file_path, content: 'x' } });
+    assertShape(r);
+    assert.equal(r.decision, 'deny', `${cwd} ${file_path}`);
+    assert.equal(auditRows(root).at(-1).rule, rule, `${cwd} ${file_path}`);
+  }
+});
+
 test('a junction inside the project that leads outside it is a path-escape; one that leads to a protected dir is protected', (t) => {
   const root = join(parent, 'project links');
   mkdirSync(join(root, 'specs'), { recursive: true });
