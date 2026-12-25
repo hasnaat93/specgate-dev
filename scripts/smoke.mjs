@@ -72,6 +72,7 @@ function preflight() {
   need('runs/index.html');
   need('404.html');
   need('icon.svg');
+  need('favicon.ico');
   const dataDir = path.join(REPO, 'public', 'data');
   const dataFiles = fs.readdirSync(dataDir).filter((f) => f.endsWith('.json'));
   if (dataFiles.length === 0) p.push('public/data has no json files');
@@ -272,7 +273,7 @@ async function metaTags(/** @type {import('playwright-core').Page} */ page, /** 
     desc: /** @type {HTMLMetaElement | null} */ (document.querySelector('meta[name="description"]'))?.content ?? '',
     ogTitle: /** @type {HTMLMetaElement | null} */ (document.querySelector('meta[property="og:title"]'))?.content ?? '',
     ogDesc: /** @type {HTMLMetaElement | null} */ (document.querySelector('meta[property="og:description"]'))?.content ?? '',
-    icon: /** @type {HTMLLinkElement | null} */ (document.querySelector('link[rel~="icon"]'))?.href ?? '',
+    icons: [...document.querySelectorAll('link[rel~="icon"]')].map((l) => /** @type {HTMLLinkElement} */ (l).href),
     lang: document.documentElement.lang,
     h1: document.querySelectorAll('h1').length,
     viewport: /** @type {HTMLMetaElement | null} */ (document.querySelector('meta[name="viewport"]'))?.content ?? '',
@@ -284,11 +285,16 @@ async function metaTags(/** @type {import('playwright-core').Page} */ page, /** 
   check(m.lang === 'en', `${label}: html lang is "${m.lang}"`);
   check(m.h1 === 1, `${label}: ${m.h1} h1 elements, expected 1`);
   check(m.viewport.includes('width=device-width'), `${label}: no viewport meta`);
-  check(m.icon !== '', `${label}: no favicon link`);
-  if (m.icon) {
-    const r = await page.request.get(m.icon);
-    check(r.status() === 200 && (r.headers()['content-type'] ?? '').includes('svg'), `${label}: favicon ${m.icon} is not an svg (HTTP ${r.status()})`);
+  check(m.icons.length > 0, `${label}: no favicon link`);
+  let svg = false;
+  for (const icon of m.icons) {
+    const r = await page.request.get(icon);
+    check(r.status() === 200, `${label}: favicon ${icon} answers HTTP ${r.status()}`);
+    if ((r.headers()['content-type'] ?? '').includes('svg')) svg = true;
   }
+  if (m.icons.length > 0) check(svg, `${label}: no icon link is an svg`);
+  const ico = await page.request.get(new URL('/favicon.ico', page.url()).href);
+  check(ico.status() === 200 && (ico.headers()['content-type'] ?? '').includes('icon'), `${label}: /favicon.ico answers HTTP ${ico.status()} as ${ico.headers()['content-type'] ?? 'nothing'}`);
 }
 
 /** Keyboard: Tab from the top of the page, record every stop, and check each shows a focus ring. */
@@ -489,7 +495,7 @@ async function runViewport(browser, base, vp) {
   // ---- runs list and client-side navigation
   await step(`${tag} runs: list, client navigation`, async () => {
     await page.goto(`${base}/`);
-    await page.locator('header nav a', { hasText: 'Recorded runs' }).click();
+    await page.locator('header nav a', { hasText: 'Runs' }).click();
     await page.waitForURL('**/runs/');
     await page.waitForSelector('h2 a');
     const ids = await page.locator('h2 a').evaluateAll((as) => as.map((a) => /** @type {HTMLAnchorElement} */ (a).getAttribute('href')));
@@ -528,6 +534,13 @@ async function runViewport(browser, base, vp) {
       await tapTargets(page, `${r.id} header`);
       await metaTags(page, `run ${r.id}`);
 
+      if (!wide) {
+        // On a phone the tape is the first stage, and one control takes the visitor to it from the top of the page.
+        await page.locator('button[data-jump-tape]').click();
+        const top = await page.locator('[data-panel="tape"]').first().evaluate((el) => el.getBoundingClientRect().top);
+        check(top >= 0 && top < 700, `after "Go to the gate tape" the tape starts ${Math.round(top)} px from the top of the screen`);
+        await page.evaluate(() => window.scrollTo(0, 0));
+      }
       const stages = await page.locator('button[data-stage]').evaluateAll((bs) => bs.map((b) => b.getAttribute('data-stage') ?? ''));
       check(stages.length >= 11, `only ${stages.length} stage tabs: ${stages.join(',')}`);
       check(wide ? !stages.includes('tape') : stages.includes('tape'), wide ? 'the tape must be a column, not a tab, on wide screens' : 'the tape must be a tab on a phone');
@@ -591,10 +604,11 @@ async function runViewport(browser, base, vp) {
       const hit = stops.find((s) => s.stage !== '');
       check(hit, 'Tab never reached a stage tab');
       if (!hit) return;
+      const first = await page.locator('button[data-stage][aria-current="step"]').getAttribute('data-stage');
       await page.keyboard.press('Tab');
       await page.keyboard.press('Enter');
       const cur = await page.locator('button[data-stage][aria-current="step"]').getAttribute('data-stage');
-      check(cur !== 'request', `Enter on the second stage tab left "${cur}" current`);
+      check(cur !== first, `Enter on the second stage tab left "${cur}" current`);
     });
 
     const deniedRule = rows.find((/** @type {any} */ e) => e.gate.decision === 'deny' && e.gate.rule !== 'allowed')?.gate.rule;

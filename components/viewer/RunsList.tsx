@@ -7,7 +7,9 @@ import type { RunSummary } from '../../shared/types';
 import { FixtureBanner, LampTag, Notice, Skeleton, type LampState } from './ui';
 import s from './runs.module.css';
 
-const LAMP: Record<RunSummary['outcome']['kind'], LampState> = { ok: 'clear', blocked: 'held', refused: 'held', mixed: 'check' };
+// A denied call or a refused approval is the right result for these runs, so it is not shown as a failure: red is for a run that went wrong.
+const LAMP: Record<RunSummary['outcome']['kind'], LampState> = { ok: 'clear', blocked: 'clear', refused: 'clear', mixed: 'check' };
+const EXPECTED: Partial<Record<RunSummary['outcome']['kind'], string>> = { blocked: 'Expected: ', refused: 'Expected: ' };
 
 type State = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; runs: RunSummary[] };
 
@@ -67,7 +69,7 @@ export default function RunsList() {
                   <li><b>Recorded</b> {r.recordedAt.slice(0, 10)}</li>
                 </ul>
               </div>
-              <div className={s.chip}><LampTag state={LAMP[r.outcome.kind] ?? 'check'}>{r.outcome.label}</LampTag></div>
+              <div className={s.chip}><LampTag state={LAMP[r.outcome.kind] ?? 'check'}>{EXPECTED[r.outcome.kind] ?? ''}{r.outcome.label}</LampTag></div>
             </li>
           ))}
         </ul>

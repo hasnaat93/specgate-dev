@@ -93,14 +93,14 @@ export default function StateStrip({ bench, derived, acIds, cryptoOk, approveMsg
             </p>
           ) : (
             <div className={styles.toggleList}>
-              {acIds.map((ac) => (
+              {[...acIds].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).map((ac) => (
                 <label key={ac} className={styles.toggle}>
                   <input
                     type="checkbox"
                     checked={bench.tests[ac] === true}
                     onChange={(e) => dispatch({ type: 'test', ac, value: e.target.checked })}
                   />
-                  <span>tests exist for {ac}</span>
+                  <span>{ac}</span>
                 </label>
               ))}
             </div>

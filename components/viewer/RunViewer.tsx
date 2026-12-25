@@ -71,7 +71,9 @@ const SWITCHABLE = RULES.filter((r) => r.id !== 'allowed');
 function ReadyViewer({ run }: { run: RunData }) {
   const wide = useIsWide();
   const stages = useMemo(() => buildStages(run), [run]);
-  const [stage, setStage] = useState<string>('request');
+  // Nothing chosen yet: the request on a wide screen, the gate tape on a narrow one (there it is the evidence, and it comes first).
+  const [chosen, setStage] = useState<string | null>(null);
+  const stage = chosen ?? (wide ? 'request' : 'tape');
   const [disabled, setDisabled] = useState<RuleId[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [showTranscript, setShowTranscript] = useState(false);
@@ -132,6 +134,14 @@ function ReadyViewer({ run }: { run: RunData }) {
         <p className={s.reproNote}>
           This re-runs the shared gate with each call&apos;s recorded state and config. It shows the decision rules give the same answers as when the run was made. It is not independent verification. It does not re-run the input shape check, the hook (including its file-system link check) or the Maven tests, and the plugin has changed since these runs were recorded (see the recording notes).
         </p>
+
+        {!wide ? (
+          <p>
+            <button type="button" className={s.toggle} data-jump-tape onClick={() => { choose('tape'); document.getElementById('run-stages')?.scrollIntoView(); }}>
+              Go to the gate tape ({shown.total} calls)
+            </button>
+          </p>
+        ) : null}
 
         <details className={s.details} data-rules>
           <summary>Rules applied ({WHAT_IF_LABEL})</summary>
@@ -207,20 +217,9 @@ function ReadyViewer({ run }: { run: RunData }) {
         ) : null}
       </header>
 
-      <div className={s.shell}>
+      <div className={s.shell} id="run-stages">
         <nav className={s.rail} aria-label="Run stages">
           <ul className={s.railList}>
-            {stages.map((x) => (
-              <li key={x.id}>
-                <button type="button" className={s.stageBtn} data-stage={x.id} aria-current={active === x.id ? 'step' : undefined} onClick={() => choose(x.id)}>
-                  <Lamp state={x.lamp} />
-                  <span className={s.stageText}>
-                    <span className={s.stageName}>{x.label}</span>
-                    <span className={s.stageWord}>{x.word} · {x.note}</span>
-                  </span>
-                </button>
-              </li>
-            ))}
             {!wide ? (
               <li>
                 <button type="button" className={s.stageBtn} data-stage="tape" aria-current={active === 'tape' ? 'step' : undefined} onClick={() => choose('tape')}>
@@ -232,6 +231,17 @@ function ReadyViewer({ run }: { run: RunData }) {
                 </button>
               </li>
             ) : null}
+            {stages.map((x) => (
+              <li key={x.id}>
+                <button type="button" className={s.stageBtn} data-stage={x.id} aria-current={active === x.id ? 'step' : undefined} onClick={() => choose(x.id)}>
+                  <Lamp state={x.lamp} />
+                  <span className={s.stageText}>
+                    <span className={s.stageName}>{x.label}</span>
+                    <span className={s.stageWord}>{x.word} · {x.note}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
           </ul>
         </nav>
 

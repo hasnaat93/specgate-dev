@@ -23,10 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <Link className="brand" href="/" prefetch={false}>specgate-dev</Link>
             <nav aria-label="Main">
-              <Link href="/" prefetch={false}>Try the gate</Link>
-              <Link href="/runs/" prefetch={false}>Recorded runs</Link>
-              <Link href="/plugin/" prefetch={false}>Plugin and evals</Link>
-              <a href={REPO_URL} target="_blank" rel="noopener noreferrer">Source (GitHub)</a>
+              <Link href="/" prefetch={false}>Gate</Link>
+              <Link href="/runs/" prefetch={false}>Runs</Link>
+              <Link href="/plugin/" prefetch={false}>Plugin</Link>
+              <a href={REPO_URL} target="_blank" rel="noopener noreferrer">Source</a>
             </nav>
           </div>
         </header>

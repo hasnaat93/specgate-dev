@@ -21,12 +21,37 @@ export default function Tape({ state, onRetry, action }: { state: TapeState; onR
   const home = state.status === 'ready' ? state.home : null;
   const selectedIndex = home?.blocked?.eventIndex;
 
-  // Scroll the selected line into view inside the tape only, never the page.
+  // Show the selected line inside the tape only, never scroll the page. The window starts and ends on row boundaries: the box is
+  // made exactly as tall as the whole rows that fit, so no row is cut in half under the heading or at the bottom.
   useEffect(() => {
     const box = scroller.current;
     const row = selectedRef.current;
     if (!box || !row) return;
-    box.scrollTop = Math.max(0, row.offsetTop - box.clientHeight / 2 + row.clientHeight / 2);
+    const fit = () => {
+      box.style.maxHeight = '';
+      const limit = parseFloat(getComputedStyle(box).maxHeight) - 2; // minus the two 1 px borders
+      const rows = Array.from(box.querySelectorAll('li'));
+      const at = rows.indexOf(row);
+      if (!Number.isFinite(limit) || at < 0 || box.scrollHeight <= limit + 2) return;
+      const high = (i: number) => rows[i].offsetHeight;
+      let first = at;
+      let last = Math.min(rows.length - 1, at + 2);
+      let sum = 0;
+      for (let i = first; i <= last; i += 1) sum += high(i);
+      while (first > 0 && sum + high(first - 1) <= limit) {
+        first -= 1;
+        sum += high(first);
+      }
+      while (last < rows.length - 1 && sum + high(last + 1) <= limit) {
+        last += 1;
+        sum += high(last);
+      }
+      box.style.maxHeight = `${sum + 2}px`;
+      box.scrollTop = rows[first].offsetTop;
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
   }, [home, selectedIndex]);
 
   return (

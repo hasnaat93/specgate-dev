@@ -14,7 +14,7 @@
 .tapeHead h2 { margin: 0; font-size: 18px; }
 .tapeLabel { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--tape-muted); }
 .tapeRun { font-family: var(--font-mono); font-size: 13px; color: var(--tape-muted); overflow-wrap: anywhere; }
-.scroll { max-height: 280px; overflow-y: auto; overflow-x: hidden; border-top: 1px solid #2B3B47; border-bottom: 1px solid #2B3B47; }
+.scroll { position: relative; max-height: 280px; overflow-y: auto; overflow-x: hidden; border-top: 1px solid #2B3B47; border-bottom: 1px solid #2B3B47; }
 .rows { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: 13px; }
 .row {
   display: grid; align-items: baseline; gap: 0 10px; padding: 6px 8px; border-left: 3px solid transparent;
