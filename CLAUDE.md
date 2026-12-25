@@ -31,7 +31,7 @@ A Claude Code plugin that holds an agent to a human-approved spec with hooks, pl
 - Every rule change needs a gate case. Add or change rows in `evals/gate-cases.json` in the same commit, then run `npm run eval:gate` and `node --test test/gate.cases.test.mjs`. The expected value comes from the acceptance criteria or from the rule you intend, never from running the gate and copying what it printed. Steps are in `.claude/skills/add-gate-case/SKILL.md`.
 - `plugin/gate/` is shared by the hooks and the browser. Every file in it must stay free of Node built-ins, except `hash.mjs` and `state.mjs`, which are the Node adapters. Hashes and real paths are passed in. Do not import `node:` modules into a pure file.
 - Rule ids are stable. Tests, traces, gate cases and the UI use them. Add a rule in `plugin/gate/rules.mjs` and `gate.mjs` together.
-- The hook must fail closed. A hook that throws lets the tool call proceed, so `plugin/hooks/pretool.mjs` catches everything and prints a deny.
+- The PreToolUse hook must fail closed (the Stop hook fails open on purpose). A hook that throws lets the tool call proceed, so `plugin/hooks/pretool.mjs` catches everything and prints a deny.
 - Do not widen the Bash allow-list for convenience. Each shape is an exact regex and has gate cases.
 
 ## Site

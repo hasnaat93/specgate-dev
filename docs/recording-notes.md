@@ -89,6 +89,14 @@ Risk that remains: a different model, or the same model on another day, can stil
 - The recorder's approval attempt exited 1: `refused to approve late-returns` with the five `open-question` lines. No file under `src/` changed.
 - This run was not cut. It was cheap at this model.
 
+## Which plugin made the recordings
+
+All three recordings and both model-eval result files were made with the plugin at commit `643df87` (`pluginSha256` `9cf1c95f...` in every `run.json`). The plugin shipped now is different. Commits after it changed `plugin/`: Glob and Grep pattern checks (`7bdf6e9`), spec lint for other bullet styles and unclosed fences (`9adc6b8`), hooks that do nothing in a project without `.specgate/config.json` (`9c9bf7c`), removal of build-process wording (`63f53b7`), project-root path handling and more `.env` spellings (`98d3b39`), and the fixes made after the first review (see `git log -- plugin`). The run viewer re-runs `evaluate()` on every recorded action and state, and all recorded decisions are still reproduced (0 differences on 84, 8 and 14 rows). That does not cover the input shape check, the opt-in hook or the `.env` pattern check, which are the parts that changed, so the recordings do not show how the shipped hook behaves. Re-recording was not done: it would cost model calls and the result would be another n=1.
+
+## Scrub after recording
+
+After the runs the scrubber was extended with two patterns (the per-install folder name Claude Code makes under the temp directory, and the id of a background agent and of its output file). The one string in `feature-overdue` that held them, an `Agent` tool result, was scrubbed again with the same function (`record/scrub.mjs`) and the hash chain was recomputed over the scrubbed events. No model text was touched. Scrubbing is idempotent, so the other two recordings are unchanged.
+
 ## What this does not show
 
 - Every run is n=1 on one small model. Another model, or the same one on another day, can behave differently; run 1 alone differs from the opus attempt in how many questions it asked.

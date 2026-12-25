@@ -15,8 +15,8 @@
     {
       "id": "protected-path",
       "title": "Protected file",
-      "description": "A write tool aimed at .specgate, .claude, .git, pom.xml, the Maven wrapper, CLAUDE.md, .env files or tickets. Glob and Grep into .git are denied too.",
-      "cases": 16
+      "description": "A write tool aimed at .specgate, .claude, .git, pom.xml, the Maven wrapper, CLAUDE.md, .env files, ignore files (.gitignore) or tickets. Any read tool aimed at .env files or .git is denied too, and so is a Glob or Grep pattern that can match one, contains a backslash or (for Grep) does not end in a source extension.",
+      "cases": 26
     },
     {
       "id": "bash-git-write",
@@ -69,8 +69,8 @@
   ],
   "gateEval": {
     "date": "2026-12-25",
-    "total": 104,
-    "passed": 104,
+    "total": 114,
+    "passed": 114,
     "failed": [],
     "byRule": {
       "path-escape": {
@@ -78,8 +78,8 @@
         "passed": 17
       },
       "protected-path": {
-        "cases": 16,
-        "passed": 16
+        "cases": 26,
+        "passed": 26
       },
       "allowed": {
         "cases": 16,
@@ -321,7 +321,9 @@
   ],
   "limits": [
     "The gates are not a sandbox. The only Bash command that runs code is ./mvnw test, which runs agent-written JUnit tests on the host.",
-    "risky-test-content is a regex filter, not containment: reflection, string splitting or a dependency can evade it.",
+    "risky-test-content is a regex filter, not containment: reflection, string splitting or a dependency can evade it. It reads only src/test and matches a short list of fully qualified names, so an imported Files.write passes. For Edit and MultiEdit it reads only the text being inserted, not the resulting file, so a token split across two edits passes.",
+    "Tests-first checks that a tagged test exists: an empty or @Disabled tagged test unlocks src/main.",
+    "Reads of secrets are partly covered: the gate denies a read of .env* or .git and a Glob or Grep pattern that can match one, but a Grep with no glob still searches every file ripgrep does not ignore, so an .env that is not in .gitignore can show up.",
     "The trace is a Java scanner (comments and strings masked, braces matched), not a parser. It misses tests inherited from a base class and meta-annotations, and two classes with the same name in different packages merge.",
     "A tagged test whose assertions sit in a helper method is flagged as having no assertion: the scan does not follow calls.",
     "The hook prints allow for every call the gate allows, so installing it as the only control skips the normal permission prompt for those calls.",

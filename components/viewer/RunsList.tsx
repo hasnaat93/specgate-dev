@@ -34,7 +34,7 @@ export default function RunsList() {
     <div className="wrap">
       <div className={s.head}>
         <h1>Recorded runs</h1>
-        <p className={s.lead}>Each run is real Claude Code working in a temporary copy of the sample app, with the plugin installed. The model decisions are recorded; the gate, the tests and the trace run live. Label on every run: &quot;Recorded model decisions, live tools&quot;.</p>
+        <p className={s.lead}>Each run is real Claude Code working in a temporary copy of the sample app, with the plugin installed. The model decisions, the test results and the trace are stored files from the recording; the gate decisions are re-run in your browser. Label on every run: &quot;Recorded model decisions, gate re-run live&quot;.</p>
       </div>
       <FixtureBanner base={DATA_BASE} />
       {state.status === 'loading' ? <Skeleton label="Loading runs" /> : null}

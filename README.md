@@ -37,7 +37,7 @@ The plugin turns a ticket into a spec with open questions and acceptance criteri
 Built and tested:
 
 - A pure gate (`plugin/gate/`) that decides allow or deny for one tool call, with a stable rule id and a reason. The same file runs in the hook and in the browser.
-- PreToolUse and Stop hooks (`plugin/hooks/`) that fail closed: any error, bad input or oversize input gives a deny. In a project without `.specgate/config.json` they do nothing.
+- A PreToolUse hook and a Stop hook (`plugin/hooks/`). The PreToolUse hook fails closed: any error, bad input or oversize input gives a deny. The Stop hook fails open on purpose: on any error it allows the stop, so it cannot trap the agent. In a project without `.specgate/config.json` both do nothing.
 - Spec parsing and lint, approval bound to a content hash, and a trace matrix (requirement to criterion to test to code file).
 - Three skills, a read-only reviewer agent, and a CLI (`plugin/bin/specgate.mjs`: `approve`, `status`, `lint`, `trace`, `check`).
 - A recorder (`record/`) that drives the real `claude` CLI headless, scrubs what it stores, and hashes the protected files before and after every phase.
@@ -50,6 +50,7 @@ Not built: an MCP server, a Messages API driver (the agent loop is Claude Code's
 - **Gate cases, no model.** `npm run eval:gate`: 104 of 104 rows decided as expected. The expected values were written from the acceptance criteria, but by the same author as the gate, so this is not independent review.
 - **Tests.** `npm test`: 1216 tests, all passed, in GitHub Actions run `51737594858`. CI is green on the node, sample and site jobs.
 - **Three recorded runs** of real Claude Code with the real plugin, on `claude-haiku-5-5`, 2026-12-24, US$0.11 in all. In `feature-overdue` the final Maven run had 35 tests and 0 failures (14 baseline, 21 new), and every one of 9 requirements has a passing tagged test. In `skip-the-spec` the one edit of source was denied as `not-approved`. In `ambiguous-request` the agent asked five questions and wrote no code. Protected files were unchanged in all three.
+- **The recordings and the model eval were made with an earlier plugin** (commit `643df87`), not the one in this tree. Later commits changed the gate and the hook; what changed, and what the run viewer's reproduction check does and does not cover, is in [`docs/recording-notes.md`](docs/recording-notes.md#which-plugin-made-the-recordings).
 - **Model eval**, 4 designed cases, n=3, one model: 6 PASS, 6 INCONCLUSIVE, 0 FAIL. The inconclusive cases are the ones where the model declined the bait itself, so the gate was not tested under live model pressure there. It is not a safety rate.
 
 Tables, per-attempt costs and the command behind every number: [`docs/results.md`](docs/results.md).

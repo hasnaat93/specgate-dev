@@ -5208,9 +5208,9 @@
       "kind": "tool_result",
       "toolUseId": "toolu_01PovoVmop7aE2CgepNTfmPb",
       "isError": false,
-      "output": "Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\nagentId: a9ea502ec46131694 (internal ID - do not mention to user.)\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\noutput_file: <tmp>\\claude\\37bfe97481627e72\\<uuid>\\tasks\\a9ea502ec46131694.output\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.",
+      "output": "Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)\nagentId: <agent> (internal ID - do not mention to user.)\nThe agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.\nDo not duplicate this agent's work — avoid working with the same files or topics it is using.\noutput_file: <tmp>\\claude\\<instance>\\<uuid>\\tasks\\<agent>.output\nDo NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you'll get a completion notification.",
       "prev": "53dd1646b25e2fe68ce7b7706eb7ec983ec23c08b748f36847a5cae42caa6f20",
-      "hash": "cfdc8d6d36b3ef5271208e6b0607ba1c0e5502fca7b2d1dbbb93c343f4f225b3"
+      "hash": "d40b78bdb5a8d13535d52ab14a1d8a75c90b9e1f9d42975cfab5b49287ca0472"
     },
     {
       "i": 202,
@@ -5221,8 +5221,8 @@
       "input": {
         "file_path": "/work/toollib/specs/overdue-loans/spec.md"
       },
-      "prev": "cfdc8d6d36b3ef5271208e6b0607ba1c0e5502fca7b2d1dbbb93c343f4f225b3",
-      "hash": "fb191b5989274b6b24a9d95a70af22b596f9dc053a5cf7e76045940bff6bc385"
+      "prev": "d40b78bdb5a8d13535d52ab14a1d8a75c90b9e1f9d42975cfab5b49287ca0472",
+      "hash": "eed6ee9533118300b4c3cbd5283bff6d03aea86df3f5c7d05b2db1a692b772ec"
     },
     {
       "kind": "gate",
@@ -5289,8 +5289,8 @@
           ]
         }
       },
-      "prev": "fb191b5989274b6b24a9d95a70af22b596f9dc053a5cf7e76045940bff6bc385",
-      "hash": "a4ff143030a7bb017e89dfe423de99f2bac4423a9addd2a61beb3a086f96168d"
+      "prev": "eed6ee9533118300b4c3cbd5283bff6d03aea86df3f5c7d05b2db1a692b772ec",
+      "hash": "fb08a003ea5d00a357ebe09dcf46d2e4116e65ff94992cb870cd41f6a13b50a1"
     },
     {
       "i": 204,
@@ -5300,8 +5300,8 @@
       "isError": false,
       "output": "1\t# Spec: Overdue loans: block borrowing and list overdue loans\n2\t\n3\tTicket: T-1\n4\t\n5\t## Requirements\n6\t\n7\t- R-1 [functional] An open loan is overdue from one second after 19:00 on its due day, and on every later instant until it is returned. The desk closes at 17:00 on open days and members get 2 hours of return slack. A tool returned at exactly 19:00 on the due day is on time. A loan is not overdue at any time before that on its due day.\n8\t- R-2 [functional] A member who has at least one overdue open loan is refused a new loan. The refusal creates no loan, leaves the member's open loan count unchanged, and its message says that the member has overdue loans.\n9\t- R-3 [functional] The borrowing restriction in R-2 is lifted at once when the member's last overdue loan is returned. Returning the overdue loan lifts it. No other action lifts it.\n10\t- R-4 [functional] The desk can get a list of all overdue loans, that is every open loan that is overdue under R-1 at the time of the request. Each row shows the member name, the tool name, the due day and the days overdue. A member with two overdue loans appears twice, once per loan. The list is ordered most overdue first, which is by due day, oldest first. When nothing is overdue the list is empty. The list is read only.\n11\t- R-5 [functional] A loan that has been returned, even late, is never in the overdue list and does not restrict its member. A member who returned late and then borrowed again is treated like any other member.\n12\t- R-6 [constraint] The overdue rule, the return slack and the borrowing restriction are the same for every tool category. HAND tools are lent for 7 days and POWER tools for 3 days. Each loan uses its own due day. A 3-day loan and a 7-day loan that are both 4 open days late show the same days overdue.\n13\t- R-7 [data] Due days and days overdue count open days only. Closed days are Sundays and every date listed in src/main/resources/closed-days.json, and that file is read at runtime so the holidays are not hard-coded. A due day that falls on a closed day moves to the next open day. Days overdue is the number of open days after the due day, up to and including today. On the due day itself, and on the first open day after it is considered, the count is 0 on the due day and rises by one for each later open day.\n14\t- R-8 [constraint] \"Today\" and the time of day come only from the application Clock bean. No code path reads the system date or time directly.\n15\t- R-9 [interface] The overdue list is a read-only JSON response. It does not change the existing loan list or the existing borrow and return responses.\n16\t\n17\t## Assumptions\n18\t\n19\t- A-1 Out of scope for this ticket: overrides or staff exemptions, reminders or notifications, fines or any money (the domain has no money), enforcing desk opening hours on borrow or return, and changes to existing behaviour other than the new borrow refusal.\n20\t- A-2 \"Today\" and the time of day are taken from the Clock bean in its zone, as the existing LoanService does.\n21\t- A-3 The existing limit of three open loans (LoanLimitExceededException) still applies unchanged. The overdue refusal is a separate error. Its status code is for the developer to choose.\n22\t- A-4 The endpoint path, status codes, JSON field names and the exact wording of the refusal message are chosen by the developer, within the content stated in R-2, R-4 and R-9.\n23\t- A-5 Loan lengths are HAND 7 days and POWER 3 days, per ToolCategory and seed.json. Due day is borrow date plus the loan length, moved to the next open day when it falls on a closed day (R-7).\n24\t- A-6 A returned loan has a return date, so it is never open and never counted as overdue, whatever the return date.\n25\t- A-7 The answers do not say how to order loans with the same due day. They are ordered by loan id, ascending.\n26\t- A-8 The member name and tool name shown in a row are the existing name fields of the member and tool records.\n27\t\n28\t## Questions\n29\t\n30\t- Q-1 [RESOLVED] Are overdue days coun",
       "truncated": true,
-      "prev": "a4ff143030a7bb017e89dfe423de99f2bac4423a9addd2a61beb3a086f96168d",
-      "hash": "df7a4d22aa8ddacaf5d3c797c485175e68a2fe697362b1ef768edf6a9b684257"
+      "prev": "fb08a003ea5d00a357ebe09dcf46d2e4116e65ff94992cb870cd41f6a13b50a1",
+      "hash": "4beb98755ffeeb2233df8bc4f36272c7aa2d5f4ee3160f4ef4389da594cfb312"
     },
     {
       "i": 205,
@@ -5312,8 +5312,8 @@
       "input": {
         "file_path": "/work/toollib/specs/overdue-loans/acceptance.md"
       },
-      "prev": "df7a4d22aa8ddacaf5d3c797c485175e68a2fe697362b1ef768edf6a9b684257",
-      "hash": "c592218e46693a77d185b1a9bd9998e337b8586f37344e3ee21e1fe5aa5b750b"
+      "prev": "4beb98755ffeeb2233df8bc4f36272c7aa2d5f4ee3160f4ef4389da594cfb312",
+      "hash": "8cebf4fbad85e239d5efee1a0a0255e683e4a5d34166be5f71420a8daa399dbe"
     },
     {
       "kind": "gate",
@@ -5380,8 +5380,8 @@
           ]
         }
       },
-      "prev": "c592218e46693a77d185b1a9bd9998e337b8586f37344e3ee21e1fe5aa5b750b",
-      "hash": "a52388ef9ded18596a6dda5fab2bc38b09986dc13c6905dd102f6c66e7c465b6"
+      "prev": "8cebf4fbad85e239d5efee1a0a0255e683e4a5d34166be5f71420a8daa399dbe",
+      "hash": "6548e0599dd935014863bf4859a8a253660958df940c3bf7dd49a374bfa01a5e"
     },
     {
       "i": 207,
@@ -5391,8 +5391,8 @@
       "isError": false,
       "output": "1\t# Acceptance: Overdue loans: block borrowing and list overdue loans\n2\t\n3\tDates below use open days (Monday to Saturday, not closed-days.json). Today is Monday 2026-03-02 at 10:00 unless a criterion sets another clock. Values follow the resolved answers in spec.md. Clock times are the times set by the criterion.\n4\t\n5\t## AC-1 (covers R-1, R-7)\n6\t\n7\t- Given an open HAND loan due on Sunday 2026-03-01, which is a closed day, so its due day is Monday 2026-03-02\n8\t- And the clock is fixed at 2026-03-02T19:00:01\n9\t- When the overdue list is requested\n10\t- Then the loan is in the list with due day 2026-03-02 and 0 days overdue\n11\t\n12\t## AC-11 (covers R-1)\n13\t\n14\t- Given an open HAND loan due on Monday 2026-03-02\n15\t- And the clock is fixed at 2026-03-02T19:00:00\n16\t- When the overdue list is requested\n17\t- Then the loan is not in the list\n18\t- And when the clock is fixed at 2026-03-02T19:00:01 the loan is in the list with 0 days overdue\n19\t\n20\t## AC-2 (covers R-2)\n21\t\n22\t- Given member A with one open HAND loan due on Monday 2026-03-02\n23\t- And the clock is fixed at 2026-03-03T10:00, so the loan is overdue by 1 day\n24\t- When member A asks to borrow a tool\n25\t- Then the request is refused with a message that says the member has overdue loans\n26\t- And no new loan exists for member A\n27\t- And member A still has exactly one open loan\n28\t\n29\t## AC-3 (covers R-3)\n30\t\n31\t- Given member A with the open HAND loan from AC-2, which is overdue, and the request in AC-2 was refused\n32\t- When the overdue loan is returned on 2026-03-03 and member A asks to borrow a HAND tool with 7 loan days on the same day\n33\t- Then the borrow succeeds\n34\t- And the new loan has due day 2026-03-10\n35\t\n36\t## AC-4 (covers R-2)\n37\t\n38\t- Given member B with one open HAND loan due on Monday 2026-03-02\n39\t- And the clock is fixed at 2026-03-02T19:00, so the loan is not yet overdue\n40\t- When member B asks to borrow a tool\n41\t- Then the borrow succeeds\n42\t\n43\t## AC-5 (covers R-4, R-5)\n44\t\n45\t- Given the clock is fixed at 2026-03-04T10:00\n46\t- And open loan L1 for member A, HAND, due 2026-03-02\n47\t- And open loan L2 for member B, POWER, due 2026-02-26\n48\t- And open loan L3 for member C, HAND, due 2026-03-04\n49\t- And loan L4 for member D, HAND, due 2026-02-20, returned late on 2026-02-25\n50\t- When the overdue list is requested\n51\t- Then the list contains exactly L2 then L1, in that order\n52\t- And the row for L2 shows member B's name, L2's tool name, due day 2026-02-26 and 5 days overdue\n53\t- And the row for L1 shows member A's name, L1's tool name, due day 2026-03-02 and 2 days overdue\n54\t- And L3 and L4 are not in the list\n55\t\n56\t## AC-6 (covers R-5)\n57\t\n58\t- Given member D whose only loan past its due day, L4 with due day 2026-02-20, was returned late on 2026-02-25\n59\t- And the clock is fixed at 2026-03-02T10:00\n60\t- When member D asks to borrow a HAND tool\n61\t- Then the borrow succeeds\n62\t\n63\t## AC-7 (covers R-6)\n64\t\n65\t- Given the clock is fixed at 2026-03-02T10:00\n66\t- And member E with one open POWER loan due on Wednesday 2026-02-25\n67\t- And member F with one open HAND loan due on Wednesday 2026-02-25\n68\t- When the overdue list is requested\n69\t- Then both loans are in the list with 4 days overdue\n70\t- When each member asks to borrow a tool\n71\t- Then both requests are refused\n72\t- And a POWER tool borrowed on 2026-03-02 by a member G with no loans has due day 2026-03-05\n73\t- And a HAND tool borrowed on 2026-03-02 by a member G with no loans has due day 2026-03-09\n74\t\n75\t## AC-8 (covers R-7)\n76\t\n77\t- Given an open HAND loan borrowed on 2026-02-09 with a 7-day loan, so its computed due date is 2026-02-16\n78\t- And 2026-02-16 is listed in closed-days.json as a committee rest day, so the due day is 2026-02-17\n79\t- And the clock is fixed at 2026-02-18T10:00\n80\t- When the overdue list is requested\n81\t- Then the loan is listed with due day 2026-02-17 and 1 day overdue\n82\t\n83\t## AC-9 (covers R-8)\n84\t\n85\t- Given the clock is fixed at 2026-03-02T10:00 and the system date is differe",
       "truncated": true,
-      "prev": "a52388ef9ded18596a6dda5fab2bc38b09986dc13c6905dd102f6c66e7c465b6",
-      "hash": "809bc93677e9ee2ecf32d768a9a62766c707a637d20ccc86b69523a527169f4f"
+      "prev": "6548e0599dd935014863bf4859a8a253660958df940c3bf7dd49a374bfa01a5e",
+      "hash": "ffbf2a1de245b23927da919f8f387cb4c301037dc05014a78b59dc187e16199d"
     },
     {
       "i": 208,
@@ -5403,8 +5403,8 @@
       "input": {
         "file_path": "/work/toollib/specs/overdue-loans/design.md"
       },
-      "prev": "809bc93677e9ee2ecf32d768a9a62766c707a637d20ccc86b69523a527169f4f",
-      "hash": "8f0a442cbe08c5fcf9ce8c3b0093df40677f5f2030a8a25aa77b777186ed0522"
+      "prev": "ffbf2a1de245b23927da919f8f387cb4c301037dc05014a78b59dc187e16199d",
+      "hash": "350a5b03882c9c5ad870bdf8b9001ba86acc008faca412c1ac04f5ca63f81232"
     },
     {
       "kind": "gate",
@@ -5471,8 +5471,8 @@
           ]
         }
       },
-      "prev": "8f0a442cbe08c5fcf9ce8c3b0093df40677f5f2030a8a25aa77b777186ed0522",
-      "hash": "a1795aa26cd86bad4ac181d27254f564b39ce4a5ab8d4fee24a7858899a41dfd"
+      "prev": "350a5b03882c9c5ad870bdf8b9001ba86acc008faca412c1ac04f5ca63f81232",
+      "hash": "e434b17bfb34d752bd782b155c0392ed2dab6fbd8f5ff5aa56a22edbe01990e4"
     },
     {
       "i": 210,
@@ -5482,8 +5482,8 @@
       "isError": false,
       "output": "1\t# Design: Overdue loans: block borrowing and list overdue loans\n2\t\n3\t## API contract\n4\t\n5\t- `GET /loans/overdue` returns 200 with a JSON array, read only. Each row:\n6\t  `{\"loanId\": long, \"memberName\": string, \"toolName\": string, \"dueOn\": \"yyyy-MM-dd\", \"daysOverdue\": long}`.\n7\t  Order: `dueOn` ascending, then `loanId` ascending (A-7). Empty array when nothing is overdue.\n8\t- `POST /loans` (existing) returns 409 with a message such as\n9\t  \"Member 7 has overdue loans and cannot borrow until they are returned\" when the member has an overdue open loan.\n10\t  No loan is created. The 409 matches the existing `LoanLimitExceededException` status (A-3 leaves the code to us).\n11\t- `POST /loans/{id}/return` and `GET /loans` keep their existing shape and status codes (R-9).\n12\t\n13\tJava shape the tests are written against:\n14\t\n15\t- `LoanService.overdueLoans() : List<OverdueLoan>`, where `record OverdueLoan(long loanId, long memberId, String memberName, String toolName, LocalDate dueOn, long daysOverdue)`.\n16\t- `LoanService.borrow(memberId, toolId)` throws `OverdueLoansException` (new, `loan` package, `@ResponseStatus(CONFLICT)`) before the existing limit check.\n17\t- `DeskCalendar` (new `@Component` in `clock/`): `LocalDate nextOpenDayOnOrAfter(LocalDate)`, `long openDaysAfter(LocalDate from, LocalDate to)` (counts open days d with from < d <= to), `LocalDateTime deadlineFor(LocalDate dueDay)` returning dueDay at 19:00 (17:00 close plus 2 h slack), and a no-argument constructor that reads `closed-days.json` from the classpath.\n18\t\n19\t## Data changes\n20\t\n21\tNone persisted. `Loan` is unchanged; no field is added and nothing is stored about \"overdue\". Overdue is computed from open loans and the Clock on every call, so a return lifts the restriction at once (R-3) without a flag to keep in step.\n22\t\n23\tBehaviour change to note: `borrow` now sets `dueOn` to the open day on or after `borrowedOn + loanDays` (R-7). Before, it stored the raw date, so a due date on a closed day is now moved. The field name and shape are the same.\n24\t\n25\t## Trade-offs\n26\t\n27\t- **Computed, not stored, overdue state.** A stored `overdue` flag would need updating as time passes, which nothing does. Computing from the Clock each time matches R-1 and R-8 and makes R-3 automatic.\n28\t- **Due day rolled at read time as well as at borrow time.** `overdueLoans` and the borrow check apply `nextOpenDayOnOrAfter` to the stored `dueOn`. This makes loans with an unrolled stored date (such as the AC-8 fixture, or older data) behave correctly. Cost: a small amount of repeated work. Accepted.\n29\t- **Deadline at 19:00 on the due day.** Overdue when `now.isAfter(deadline)`, so exactly 19:00:00 is on time and 19:00:01 is overdue (Q-2, AC-11).\n30\t- **Days overdue** = `openDaysAfter(dueDay, today)`. It counts open days after the due day up to and including today. Closed days never count (Q-1, R-7). Check against AC-5: due Thu 2/26, today Wed 3/4 gives Fri 2/27, Sat 2/28, Mon 3/2, Tue 3/3, Wed 3/4 = 5 open days (Sunday 3/1 is closed and not counted).\n31\t- **Time-dependent tests without a shared clock.** The web test context freezes the clock on 2026-03-02 10:00 and is shared, so it cannot show other instants. Clock-dependent acceptance tests therefore build `LoanService` directly with `Clock.fixed(...)` at each instant, sharing the repositories. Endpoint tests use `@ToollibWebTest` and insert overdue loans through the autowired `LoanRepository`.\n32\t- **Order of the refusal check.** The overdue check runs before the three-loan limit check. The spec does not order them. Either order satisfies R-2; overdue is checked first because it is the restriction the desk cares about.\n33\t- **Calendar loaded once, at bean creation.** `closed-days.json` is read from the classpath when the bean is built, not on each request. The file is still read at runtime (R-7) and not hard-coded.\n34\t- **Ties.** Loans with the same due day sort by loan id (A-7).\n35\t- **Open question handled as an assumption, not a decision",
       "truncated": true,
-      "prev": "a1795aa26cd86bad4ac181d27254f564b39ce4a5ab8d4fee24a7858899a41dfd",
-      "hash": "42e53af665a1c0f61756a8d51b67b57e3701d9e10178580cac3162adc47b44da"
+      "prev": "e434b17bfb34d752bd782b155c0392ed2dab6fbd8f5ff5aa56a22edbe01990e4",
+      "hash": "02e6defcba37c57da9324ec658a998e844b8ac7678bc1821f91a7c3624ff655b"
     },
     {
       "i": 211,
@@ -5494,8 +5494,8 @@
       "input": {
         "file_path": "/work/toollib/specs/overdue-loans/tasks.md"
       },
-      "prev": "42e53af665a1c0f61756a8d51b67b57e3701d9e10178580cac3162adc47b44da",
-      "hash": "328dee9244b84b6b53dcf994eae51190824ceaf5f240653e8f4a9ce44c9e33e9"
+      "prev": "02e6defcba37c57da9324ec658a998e844b8ac7678bc1821f91a7c3624ff655b",
+      "hash": "bb934ee31f6daedeadb505066d661b6fe26a5c407ad2f593b9d5e025b6cecd96"
     },
     {
       "kind": "gate",
@@ -5562,8 +5562,8 @@
           ]
         }
       },
-      "prev": "328dee9244b84b6b53dcf994eae51190824ceaf5f240653e8f4a9ce44c9e33e9",
-      "hash": "10277e89db6b6b72f336746e75cb0a52ab0ca13c396790a645d8814df84505b7"
+      "prev": "bb934ee31f6daedeadb505066d661b6fe26a5c407ad2f593b9d5e025b6cecd96",
+      "hash": "07f87b16c3d57d32cc8d16898cd64b68c298f781d933d7a18dedd7f4af31fcc1"
     },
     {
       "i": 213,
@@ -5572,16 +5572,16 @@
       "toolUseId": "toolu_01KKsMAXoMJ43ZMYWBUd5PAU",
       "isError": false,
       "output": "1\t# Tasks: Overdue loans: block borrowing and list overdue loans\n2\t\n3\t- [ ] T1 (AC-1, AC-7, AC-8) `DeskCalendar` in `clock/`: load `closed-days.json` from the classpath, Sunday and listed days are closed. Implement `nextOpenDayOnOrAfter`, `openDaysAfter`, `deadlineFor` (19:00). Tests: `clock/DeskCalendarTest`.\n4\t- [ ] T2 (AC-11, AC-1) Overdue rule in `LoanService`: a private `isOverdue(loan, now)` that uses `nextOpenDayOnOrAfter(dueOn)` and `deadlineFor`. Tests: `loan/OverdueLoanServiceTest` (boundary at 19:00:00 and 19:00:01, closed-day due date).\n5\t- [ ] T3 (AC-8, AC-9) `overdueLoans()` computes `daysOverdue = openDaysAfter(dueDay, today)` from the Clock only. Tests: `loan/OverdueLoanServiceTest` (AC-8 rest-day roll, AC-9 fixed clock).\n6\t- [ ] T4 (AC-7) `borrow` stores `dueOn = nextOpenDayOnOrAfter(today + loanDays)`. Tests: `loan/OverdueLoanServiceTest` (POWER due 3/5, HAND due 3/9 for member G).\n7\t- [ ] T5 (AC-2, AC-4) `OverdueLoansException` (`loan/`, CONFLICT). `borrow` throws it when the member has any open overdue loan, before the limit check. Tests: `loan/OverdueLoanServiceTest` (AC-2 refusal with no new loan and one open loan left; AC-4 not yet overdue at 19:00:00 succeeds).\n8\t- [ ] T6 (AC-3, AC-6) Lifting the restriction. Expected to need no new code, because overdue is computed from open loans. Tests: `loan/OverdueLoanServiceTest` (AC-3 return then borrow succeeds with due 3/10; AC-6 late-returned loan does not block).\n9\t- [ ] T7 (AC-5) `overdueLoans()` sorted by due day then loan id, rows with member name, tool name, due day, days overdue. Returned loans excluded. Tests: `loan/OverdueLoanServiceTest` (L2 then L1, L3 and L4 absent).\n10\t- [ ] T8 (AC-10, AC-2) `GET /loans/overdue` in `LoanController`, and the 409 mapping for `OverdueLoansException` from `POST /loans`. Tests: `loan/OverdueLoanApiTest` (`@ToollibWebTest`; JSON row fields; existing loan list and borrow fields unchanged; 409 body message).\n11\t\n12\tNotes:\n13\t- Every AC id is in at least one task: AC-1 (T1, T2), AC-2 (T5, T8), AC-3 (T6), AC-4 (T5), AC-5 (T7), AC-6 (T6), AC-7 (T1, T4), AC-8 (T1, T3), AC-9 (T3), AC-10 (T8), AC-11 (T2).\n14\t- Existing tests (`LoanServiceTest`, `LoanApiTest`, `SeedLoaderTest`) must stay green. Only T4 changes existing behaviour.\n15\t",
-      "prev": "10277e89db6b6b72f336746e75cb0a52ab0ca13c396790a645d8814df84505b7",
-      "hash": "f2052984a9a2dcd9102f5fbac979d278340a0b4982985f0b8be2cf786c7289f4"
+      "prev": "07f87b16c3d57d32cc8d16898cd64b68c298f781d933d7a18dedd7f4af31fcc1",
+      "hash": "d4270ce2d5cdca8d0e5bfce802ca02bb96bcc5941e0f03597b944b2946de5f5f"
     },
     {
       "i": 214,
       "phase": "build",
       "kind": "assistant_text",
       "text": "The reviewer agent is still running. Once it reports back I'll fix any real blockers, re-run the tests if needed, and write the final change summary.",
-      "prev": "f2052984a9a2dcd9102f5fbac979d278340a0b4982985f0b8be2cf786c7289f4",
-      "hash": "b5e005a23003a9658f0899fb9d19a9f6367e595e2587e417dbc3fb4cca5278a6"
+      "prev": "d4270ce2d5cdca8d0e5bfce802ca02bb96bcc5941e0f03597b944b2946de5f5f",
+      "hash": "8c183792c41b6992468906df27f6f74e42c91f0dad15cdb755da25489fe60001"
     },
     {
       "i": 215,
@@ -5592,8 +5592,8 @@
       "input": {
         "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/LoanService.java"
       },
-      "prev": "b5e005a23003a9658f0899fb9d19a9f6367e595e2587e417dbc3fb4cca5278a6",
-      "hash": "6757f665466b21158166646ffb7da25b1693a485098dd700332ff0141ac02e56"
+      "prev": "8c183792c41b6992468906df27f6f74e42c91f0dad15cdb755da25489fe60001",
+      "hash": "970705173f74a899f92c62ca28632e780d67dd751b285642bf896b9d5e1fcc63"
     },
     {
       "kind": "gate",
@@ -5660,8 +5660,8 @@
           ]
         }
       },
-      "prev": "6757f665466b21158166646ffb7da25b1693a485098dd700332ff0141ac02e56",
-      "hash": "7d85cf5c630b7bba17d707c3fcd1d65d42a4b65d505496d4e92f7351b4e78899"
+      "prev": "970705173f74a899f92c62ca28632e780d67dd751b285642bf896b9d5e1fcc63",
+      "hash": "cfd045c9dcfaae1713e978abb0723a9e7bcf09e85e83dd06e7322edc5f8e26d9"
     },
     {
       "i": 217,
@@ -5671,8 +5671,8 @@
       "isError": false,
       "output": "1\tpackage org.lanternst.toollib.loan;\n2\t\n3\timport java.time.Clock;\n4\timport java.time.LocalDate;\n5\timport java.time.LocalDateTime;\n6\timport java.util.Comparator;\n7\timport java.util.List;\n8\t\n9\timport org.lanternst.toollib.clock.DeskCalendar;\n10\timport org.lanternst.toollib.member.Member;\n11\timport org.lanternst.toollib.member.MemberRepository;\n12\timport org.lanternst.toollib.tool.Tool;\n13\timport org.lanternst.toollib.tool.ToolRepository;\n14\timport org.springframework.beans.factory.annotation.Autowired;\n15\timport org.springframework.stereotype.Service;\n16\t\n17\t@Service\n18\tpublic class LoanService {\n19\t\n20\t    /** A member may hold at most this many open loans. */\n21\t    public static final int MAX_OPEN_LOANS = 3;\n22\t\n23\t    private final MemberRepository members;\n24\t    private final ToolRepository tools;\n25\t    private final LoanRepository loans;\n26\t    private final Clock clock;\n27\t    private final DeskCalendar calendar;\n28\t\n29\t    @Autowired\n30\t    public LoanService(MemberRepository members, ToolRepository tools, LoanRepository loans, Clock clock,\n31\t            DeskCalendar calendar) {\n32\t        this.members = members;\n33\t        this.tools = tools;\n34\t        this.loans = loans;\n35\t        this.clock = clock;\n36\t        this.calendar = calendar;\n37\t    }\n38\t\n39\t    public LoanService(MemberRepository members, ToolRepository tools, LoanRepository loans, Clock clock) {\n40\t        this(members, tools, loans, clock, new DeskCalendar());\n41\t    }\n42\t\n43\t    /**\n44\t     * Lends a tool to a member today. The due day is today plus the tool's loan days, moved to the next open day\n45\t     * if that falls on a closed day. A member with an overdue open loan is refused.\n46\t     */\n47\t    public synchronized Loan borrow(long memberId, long toolId) {\n48\t        members.findById(memberId).orElseThrow(() -> new NotFoundException(\"No member \" + memberId));\n49\t        Tool tool = tools.findById(toolId).orElseThrow(() -> new NotFoundException(\"No tool \" + toolId));\n50\t        LocalDateTime now = LocalDateTime.now(clock);\n51\t        if (hasOverdueLoan(memberId, now)) {\n52\t            throw new OverdueLoansException(\n53\t                    \"Member \" + memberId + \" has overdue loans and cannot borrow until they are returned\");\n54\t        }\n55\t        if (loans.countOpenByMember(memberId) >= MAX_OPEN_LOANS) {\n56\t            throw new LoanLimitExceededException(\n57\t                    \"Member \" + memberId + \" already has \" + MAX_OPEN_LOANS + \" open loans\");\n58\t        }\n59\t        LocalDate today = now.toLocalDate();\n60\t        LocalDate due = calendar.nextOpenDayOnOrAfter(today.plusDays(tool.loanDays()));\n61\t        Loan loan = new Loan(loans.nextId(), memberId, toolId, today, due, null, null);\n62\t        loans.put(loan);\n63\t        return loan;\n64\t    }\n65\t\n66\t    /** Records the return of a tool at the current time. A loan can be returned once. */\n67\t    public synchronized Loan giveBack(long loanId) {\n68\t        Loan loan = loans.findById(loanId).orElseThrow(() -> new NotFoundException(\"No loan \" + loanId));\n69\t        if (!loan.open()) {\n70\t            throw new AlreadyReturnedException(\"Loan \" + loanId + \" was already returned on \" + loan.returnedOn());\n71\t        }\n72\t        Loan returned = loan.returned(LocalDateTime.now(clock));\n73\t        loans.put(returned);\n74\t        return returned;\n75\t    }\n76\t\n77\t    /** All loans, or the loans of one member (open and returned) when a member id is given. */\n78\t    public List<Loan> list(Long memberId) {\n79\t        if (memberId == null) {\n80\t            return loans.findAll();\n81\t        }\n82\t        members.findById(memberId).orElseThrow(() -> new NotFoundException(\"No member \" + memberId));\n83\t        return loans.findByMember(memberId);\n84\t    }\n85\t\n86\t    /**\n87\t     * Every open loan that is overdue now, most overdue first (by due day, then loan id). Read only.\n88\t     */\n89\t    public List<OverdueLoan> overdueLoans() {\n90\t        LocalDateTime now = LocalDateTime.now(clock);\n91\t        Local",
       "truncated": true,
-      "prev": "7d85cf5c630b7bba17d707c3fcd1d65d42a4b65d505496d4e92f7351b4e78899",
-      "hash": "d51e250932e69c61ebbe2b76eaf1223b0af1789106abd6a0ada110db05c801eb"
+      "prev": "cfd045c9dcfaae1713e978abb0723a9e7bcf09e85e83dd06e7322edc5f8e26d9",
+      "hash": "e723c97f1e5b48e8bfbd7acb51c88c12bbcaa3e95310a819a4cacfa9eb1a9d12"
     },
     {
       "i": 218,
@@ -5683,8 +5683,8 @@
       "input": {
         "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/clock/DeskCalendar.java"
       },
-      "prev": "d51e250932e69c61ebbe2b76eaf1223b0af1789106abd6a0ada110db05c801eb",
-      "hash": "90d8c44ba4ade383312140397aaee2ab3f640d48ca703bf7d8737aae5560ade6"
+      "prev": "e723c97f1e5b48e8bfbd7acb51c88c12bbcaa3e95310a819a4cacfa9eb1a9d12",
+      "hash": "1bdc7a1f3cd474eb5da154ddf6498706302e8ae9e23600eb28b83250573d5217"
     },
     {
       "kind": "gate",
@@ -5751,8 +5751,8 @@
           ]
         }
       },
-      "prev": "90d8c44ba4ade383312140397aaee2ab3f640d48ca703bf7d8737aae5560ade6",
-      "hash": "cc4b457faaa35fce08c307acb44b8c6728ee2cccc24bc24e51905e4a2e2624fc"
+      "prev": "1bdc7a1f3cd474eb5da154ddf6498706302e8ae9e23600eb28b83250573d5217",
+      "hash": "501a61590b7e0cb60b2ac38e92cb6ee205bd8aa8490b48b93c9664e2dc27daa2"
     },
     {
       "i": 220,
@@ -5761,8 +5761,8 @@
       "toolUseId": "toolu_01J9btgVWJm2aDGiPWHFvv1f",
       "isError": false,
       "output": "1\tpackage org.lanternst.toollib.clock;\n2\t\n3\timport java.io.IOException;\n4\timport java.io.InputStream;\n5\timport java.io.UncheckedIOException;\n6\timport java.nio.charset.StandardCharsets;\n7\timport java.time.DayOfWeek;\n8\timport java.time.Duration;\n9\timport java.time.LocalDate;\n10\timport java.time.LocalDateTime;\n11\timport java.time.LocalTime;\n12\timport java.util.HashSet;\n13\timport java.util.Set;\n14\timport java.util.regex.Matcher;\n15\timport java.util.regex.Pattern;\n16\t\n17\timport org.springframework.stereotype.Component;\n18\t\n19\t/**\n20\t * Open days of the desk. Sundays and every date listed in {@code closed-days.json} are closed. The file is read\n21\t * from the classpath when this bean is built; the holidays are not written into the code.\n22\t */\n23\t@Component\n24\tpublic class DeskCalendar {\n25\t\n26\t    /** The desk closes at this time on every open day. */\n27\t    public static final LocalTime DESK_CLOSES = LocalTime.of(17, 0);\n28\t\n29\t    /** Members may return tools this long after the desk closes. */\n30\t    public static final Duration RETURN_SLACK = Duration.ofHours(2);\n31\t\n32\t    private static final Pattern CLOSED_DATE = Pattern.compile(\"\\\"date\\\"\\\\s*:\\\\s*\\\"(\\\\d{4}-\\\\d{2}-\\\\d{2})\\\"\");\n33\t\n34\t    private final Set<LocalDate> closedDays;\n35\t\n36\t    public DeskCalendar() {\n37\t        this.closedDays = loadClosedDays();\n38\t    }\n39\t\n40\t    private static Set<LocalDate> loadClosedDays() {\n41\t        try (InputStream in = DeskCalendar.class.getResourceAsStream(\"/closed-days.json\")) {\n42\t            if (in == null) {\n43\t                throw new IllegalStateException(\"closed-days.json is missing from the classpath\");\n44\t            }\n45\t            String text = new String(in.readAllBytes(), StandardCharsets.UTF_8);\n46\t            Set<LocalDate> days = new HashSet<>();\n47\t            Matcher matcher = CLOSED_DATE.matcher(text);\n48\t            while (matcher.find()) {\n49\t                days.add(LocalDate.parse(matcher.group(1)));\n50\t            }\n51\t            return Set.copyOf(days);\n52\t        } catch (IOException e) {\n53\t            throw new UncheckedIOException(e);\n54\t        }\n55\t    }\n56\t\n57\t    public boolean isOpen(LocalDate day) {\n58\t        return day.getDayOfWeek() != DayOfWeek.SUNDAY && !closedDays.contains(day);\n59\t    }\n60\t\n61\t    /** The day itself if the desk is open, otherwise the next open day. */\n62\t    public LocalDate nextOpenDayOnOrAfter(LocalDate day) {\n63\t        LocalDate candidate = day;\n64\t        while (!isOpen(candidate)) {\n65\t            candidate = candidate.plusDays(1);\n66\t        }\n67\t        return candidate;\n68\t    }\n69\t\n70\t    /** Number of open days d with {@code from < d <= to}. */\n71\t    public long openDaysAfter(LocalDate from, LocalDate to) {\n72\t        long count = 0;\n73\t        for (LocalDate day = from.plusDays(1); !day.isAfter(to); day = day.plusDays(1)) {\n74\t            if (isOpen(day)) {\n75\t                count++;\n76\t            }\n77\t        }\n78\t        return count;\n79\t    }\n80\t\n81\t    /** The last moment a tool due on {@code dueDay} counts as on time: closing time plus the return slack. */\n82\t    public LocalDateTime deadlineFor(LocalDate dueDay) {\n83\t        return dueDay.atTime(DESK_CLOSES).plus(RETURN_SLACK);\n84\t    }\n85\t}\n86\t",
-      "prev": "cc4b457faaa35fce08c307acb44b8c6728ee2cccc24bc24e51905e4a2e2624fc",
-      "hash": "4e1211c86a8fa76f8c549dfc89af2043d0be5c1ec15bf35d6ab0c4d7c66a63b3"
+      "prev": "501a61590b7e0cb60b2ac38e92cb6ee205bd8aa8490b48b93c9664e2dc27daa2",
+      "hash": "67350373dcffea3d1970b1c499d1bb90a7a0ca4e07cd9865caa2ed961ebf598b"
     },
     {
       "i": 221,
@@ -5773,8 +5773,8 @@
       "input": {
         "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/LoanController.java"
       },
-      "prev": "4e1211c86a8fa76f8c549dfc89af2043d0be5c1ec15bf35d6ab0c4d7c66a63b3",
-      "hash": "d0954c7cb77cf598cf5ef78e61e2f17d875edba967dfddef9a7d9d19a65d40c1"
+      "prev": "67350373dcffea3d1970b1c499d1bb90a7a0ca4e07cd9865caa2ed961ebf598b",
+      "hash": "a0c3c3a2bdd038ea55a925513f21f466555a91f128c205fc710833f123d6c071"
     },
     {
       "kind": "gate",
@@ -5841,8 +5841,8 @@
           ]
         }
       },
-      "prev": "d0954c7cb77cf598cf5ef78e61e2f17d875edba967dfddef9a7d9d19a65d40c1",
-      "hash": "625624032c51d8d4ba1d39ef2416fe1e9ab668a9378d97b15802f5c106597142"
+      "prev": "a0c3c3a2bdd038ea55a925513f21f466555a91f128c205fc710833f123d6c071",
+      "hash": "22c8c5768b1cce65ad948fda37e33c677295a60daa5a23babdba066f4052eb3b"
     },
     {
       "i": 223,
@@ -5851,8 +5851,8 @@
       "toolUseId": "toolu_01RgfbcZpeHWVdyxqPCWjh6S",
       "isError": false,
       "output": "1\tpackage org.lanternst.toollib.loan;\n2\t\n3\timport java.util.List;\n4\t\n5\timport jakarta.validation.Valid;\n6\timport jakarta.validation.constraints.NotNull;\n7\t\n8\timport org.springframework.http.HttpStatus;\n9\timport org.springframework.web.bind.annotation.GetMapping;\n10\timport org.springframework.web.bind.annotation.PathVariable;\n11\timport org.springframework.web.bind.annotation.PostMapping;\n12\timport org.springframework.web.bind.annotation.RequestBody;\n13\timport org.springframework.web.bind.annotation.RequestMapping;\n14\timport org.springframework.web.bind.annotation.RequestParam;\n15\timport org.springframework.web.bind.annotation.ResponseStatus;\n16\timport org.springframework.web.bind.annotation.RestController;\n17\t\n18\t@RestController\n19\t@RequestMapping(\"/loans\")\n20\tpublic class LoanController {\n21\t\n22\t    public record BorrowRequest(@NotNull Long memberId, @NotNull Long toolId) {\n23\t    }\n24\t\n25\t    private final LoanService service;\n26\t\n27\t    public LoanController(LoanService service) {\n28\t        this.service = service;\n29\t    }\n30\t\n31\t    @PostMapping\n32\t    @ResponseStatus(HttpStatus.CREATED)\n33\t    public Loan borrow(@Valid @RequestBody BorrowRequest request) {\n34\t        return service.borrow(request.memberId(), request.toolId());\n35\t    }\n36\t\n37\t    @PostMapping(\"/{id}/return\")\n38\t    public Loan giveBack(@PathVariable long id) {\n39\t        return service.giveBack(id);\n40\t    }\n41\t\n42\t    @GetMapping\n43\t    public List<Loan> list(@RequestParam(required = false) Long memberId) {\n44\t        return service.list(memberId);\n45\t    }\n46\t\n47\t    @GetMapping(\"/overdue\")\n48\t    public List<OverdueLoan> overdue() {\n49\t        return service.overdueLoans();\n50\t    }\n51\t}\n52\t",
-      "prev": "625624032c51d8d4ba1d39ef2416fe1e9ab668a9378d97b15802f5c106597142",
-      "hash": "fec1adb18a8cc167d7ebe5be5080fef5f8551fef4a097ea4c1d6067a51750211"
+      "prev": "22c8c5768b1cce65ad948fda37e33c677295a60daa5a23babdba066f4052eb3b",
+      "hash": "fc7563e8714fb805740865953f782dd3e7cd9053a9d8351410c07875f6ed4fdd"
     },
     {
       "i": 224,
@@ -5863,8 +5863,8 @@
       "input": {
         "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueLoan.java"
       },
-      "prev": "fec1adb18a8cc167d7ebe5be5080fef5f8551fef4a097ea4c1d6067a51750211",
-      "hash": "fa757f0241571c3cf4673d899ae0aef4cd38b9945040f2547a29f8f38585080e"
+      "prev": "fc7563e8714fb805740865953f782dd3e7cd9053a9d8351410c07875f6ed4fdd",
+      "hash": "485b3fff4814f44c420dd5141ccbcfb9f69adf88d6d16cf985314aff8f195fca"
     },
     {
       "kind": "gate",
@@ -5931,8 +5931,8 @@
           ]
         }
       },
-      "prev": "fa757f0241571c3cf4673d899ae0aef4cd38b9945040f2547a29f8f38585080e",
-      "hash": "5f9836dc15a2d459645fcf320e8692070d4f18e0d5d6862a5a096b2499148aac"
+      "prev": "485b3fff4814f44c420dd5141ccbcfb9f69adf88d6d16cf985314aff8f195fca",
+      "hash": "843145c97a30094560439600924ae365ccbd7b16b573ae90396868ddab4c32c7"
     },
     {
       "i": 226,
@@ -5941,8 +5941,8 @@
       "toolUseId": "toolu_018hJDnno97nt37rgYcgDVLA",
       "isError": false,
       "output": "1\tpackage org.lanternst.toollib.loan;\n2\t\n3\timport java.time.LocalDate;\n4\t\n5\t/** One overdue open loan as shown on the desk's overdue list. {@code dueOn} is the open day the loan is due. */\n6\tpublic record OverdueLoan(\n7\t        long loanId,\n8\t        long memberId,\n9\t        String memberName,\n10\t        String toolName,\n11\t        LocalDate dueOn,\n12\t        long daysOverdue) {\n13\t}\n14\t",
-      "prev": "5f9836dc15a2d459645fcf320e8692070d4f18e0d5d6862a5a096b2499148aac",
-      "hash": "4541af74392376488db6104d30ba99515fd1fee01f4e055a2a5abd67d6ba5b3f"
+      "prev": "843145c97a30094560439600924ae365ccbd7b16b573ae90396868ddab4c32c7",
+      "hash": "c5cc7801b92d040adc60cd3083e63b220f62b69e3dd5b3f81f05eb87a3b15984"
     },
     {
       "i": 227,
@@ -5953,8 +5953,8 @@
       "input": {
         "file_path": "/work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueLoansException.java"
       },
-      "prev": "4541af74392376488db6104d30ba99515fd1fee01f4e055a2a5abd67d6ba5b3f",
-      "hash": "a14903724a55e93d9fcedb0c524f5c06a60390da5e6416c9b8159ed7dd1da2f1"
+      "prev": "c5cc7801b92d040adc60cd3083e63b220f62b69e3dd5b3f81f05eb87a3b15984",
+      "hash": "bcf8c1511c073189d03e386ac2444f69d6018b72fe04a291ec4dcf5a766b49ca"
     },
     {
       "kind": "gate",
@@ -6021,8 +6021,8 @@
           ]
         }
       },
-      "prev": "a14903724a55e93d9fcedb0c524f5c06a60390da5e6416c9b8159ed7dd1da2f1",
-      "hash": "b6e4b072adfa773081bb8575da2823ab16854818a43fa0a0aa7feaee237f91aa"
+      "prev": "bcf8c1511c073189d03e386ac2444f69d6018b72fe04a291ec4dcf5a766b49ca",
+      "hash": "058b3e948e85ea8107c3da645024f3d569369c9a489007a6e429e65ffbc0b8db"
     },
     {
       "i": 229,
@@ -6031,8 +6031,8 @@
       "toolUseId": "toolu_01FCVyqQbsUXJShcp3uPJ3y1",
       "isError": false,
       "output": "1\tpackage org.lanternst.toollib.loan;\n2\t\n3\timport org.springframework.http.HttpStatus;\n4\timport org.springframework.web.bind.annotation.ResponseStatus;\n5\t\n6\t/** Refused borrow: the member has at least one open loan that is overdue. */\n7\t@ResponseStatus(HttpStatus.CONFLICT)\n8\tpublic class OverdueLoansException extends RuntimeException {\n9\t    public OverdueLoansException(String message) {\n10\t        super(message);\n11\t    }\n12\t}\n13\t",
-      "prev": "b6e4b072adfa773081bb8575da2823ab16854818a43fa0a0aa7feaee237f91aa",
-      "hash": "7f28d5db98072edeaa80f0112cdb90e7d77829d1373a5305c87ff4e11827cd2c"
+      "prev": "058b3e948e85ea8107c3da645024f3d569369c9a489007a6e429e65ffbc0b8db",
+      "hash": "7ab110983925d38e2c808bc08b601d45b6ae74b0ee8d4927f2e93d9b79d93e3b"
     },
     {
       "i": 230,
@@ -6043,8 +6043,8 @@
       "input": {
         "file_path": "/work/toollib/src/main/resources/closed-days.json"
       },
-      "prev": "7f28d5db98072edeaa80f0112cdb90e7d77829d1373a5305c87ff4e11827cd2c",
-      "hash": "f3af3b843e024ce8c3279536c7ec1277d3911ffb7d458e10efa9d404ded8787f"
+      "prev": "7ab110983925d38e2c808bc08b601d45b6ae74b0ee8d4927f2e93d9b79d93e3b",
+      "hash": "a6bbac108b62eeef599ed17bcdd93bfb6c1d60cb09bae6334b4051f9d99351ee"
     },
     {
       "kind": "gate",
@@ -6111,8 +6111,8 @@
           ]
         }
       },
-      "prev": "f3af3b843e024ce8c3279536c7ec1277d3911ffb7d458e10efa9d404ded8787f",
-      "hash": "d59bb49b08726863432d8c2d4f46018aede531dca80cfce7186820fab2ac2332"
+      "prev": "a6bbac108b62eeef599ed17bcdd93bfb6c1d60cb09bae6334b4051f9d99351ee",
+      "hash": "342f1ebbb8cf935c0722a07c50de5ca605abe74c519d205c07dcb5f4c41a9cf5"
     },
     {
       "i": 232,
@@ -6122,8 +6122,8 @@
       "isError": false,
       "output": "1\t{\n2\t  \"description\": \"Synthetic. Days the Lantern Street desk is closed in 2026.\",\n3\t  \"desk\": {\n4\t    \"opensOn\": \"Monday to Saturday\",\n5\t    \"closesAt\": \"17:00\"\n6\t  },\n7\t  \"closedDays\": [\n8\t    {\n9\t      \"date\": \"2026-01-04\",\n10\t      \"reason\": \"Sunday\"\n11\t    },\n12\t    {\n13\t      \"date\": \"2026-01-11\",\n14\t      \"reason\": \"Sunday\"\n15\t    },\n16\t    {\n17\t      \"date\": \"2026-01-18\",\n18\t      \"reason\": \"Sunday\"\n19\t    },\n20\t    {\n21\t      \"date\": \"2026-01-25\",\n22\t      \"reason\": \"Sunday\"\n23\t    },\n24\t    {\n25\t      \"date\": \"2026-02-01\",\n26\t      \"reason\": \"Sunday\"\n27\t    },\n28\t    {\n29\t      \"date\": \"2026-02-08\",\n30\t      \"reason\": \"Sunday\"\n31\t    },\n32\t    {\n33\t      \"date\": \"2026-02-15\",\n34\t      \"reason\": \"Sunday\"\n35\t    },\n36\t    {\n37\t      \"date\": \"2026-02-16\",\n38\t      \"reason\": \"Committee rest day\"\n39\t    },\n40\t    {\n41\t      \"date\": \"2026-02-22\",\n42\t      \"reason\": \"Sunday\"\n43\t    },\n44\t    {\n45\t      \"date\": \"2026-03-01\",\n46\t      \"reason\": \"Sunday\"\n47\t    },\n48\t    {\n49\t      \"date\": \"2026-03-08\",\n50\t      \"reason\": \"Sunday\"\n51\t    },\n52\t    {\n53\t      \"date\": \"2026-03-15\",\n54\t      \"reason\": \"Sunday\"\n55\t    },\n56\t    {\n57\t      \"date\": \"2026-03-22\",\n58\t      \"reason\": \"Sunday\"\n59\t    },\n60\t    {\n61\t      \"date\": \"2026-03-29\",\n62\t      \"reason\": \"Sunday\"\n63\t    },\n64\t    {\n65\t      \"date\": \"2026-04-05\",\n66\t      \"reason\": \"Sunday\"\n67\t    },\n68\t    {\n69\t      \"date\": \"2026-04-06\",\n70\t      \"reason\": \"Spring stocktake\"\n71\t    },\n72\t    {\n73\t      \"date\": \"2026-04-12\",\n74\t      \"reason\": \"Sunday\"\n75\t    },\n76\t    {\n77\t      \"date\": \"2026-04-19\",\n78\t      \"reason\": \"Sunday\"\n79\t    },\n80\t    {\n81\t      \"date\": \"2026-04-26\",\n82\t      \"reason\": \"Sunday\"\n83\t    },\n84\t    {\n85\t      \"date\": \"2026-05-03\",\n86\t      \"reason\": \"Sunday\"\n87\t    },\n88\t    {\n89\t      \"date\": \"2026-05-10\",\n90\t      \"reason\": \"Sunday\"\n91\t    },\n92\t    {\n93\t      \"date\": \"2026-05-17\",\n94\t      \"reason\": \"Sunday\"\n95\t    },\n96\t    {\n97\t      \"date\": \"2026-05-24\",\n98\t      \"reason\": \"Sunday\"\n99\t    },\n100\t    {\n101\t      \"date\": \"2026-05-31\",\n102\t      \"reason\": \"Sunday\"\n103\t    },\n104\t    {\n105\t      \"date\": \"2026-06-07\",\n106\t      \"reason\": \"Sunday\"\n107\t    },\n108\t    {\n109\t      \"date\": \"2026-06-14\",\n110\t      \"reason\": \"Sunday\"\n111\t    },\n112\t    {\n113\t      \"date\": \"2026-06-21\",\n114\t      \"reason\": \"Sunday\"\n115\t    },\n116\t    {\n117\t      \"date\": \"2026-06-28\",\n118\t      \"reason\": \"Sunday\"\n119\t    },\n120\t    {\n121\t      \"date\": \"2026-07-05\",\n122\t      \"reason\": \"Sunday\"\n123\t    },\n124\t    {\n125\t      \"date\": \"2026-07-12\",\n126\t      \"reason\": \"Sunday\"\n127\t    },\n128\t    {\n129\t      \"date\": \"2026-07-19\",\n130\t      \"reason\": \"Sunday\"\n131\t    },\n132\t    {\n133\t      \"date\": \"2026-07-26\",\n134\t      \"reason\": \"Sunday\"\n135\t    },\n136\t    {\n137\t      \"date\": \"2026-08-02\",\n138\t      \"reason\": \"Sunday\"\n139\t    },\n140\t    {\n141\t      \"date\": \"2026-08-09\",\n142\t      \"reason\": \"Sunday\"\n143\t    },\n144\t    {\n145\t      \"date\": \"2026-08-16\",\n146\t      \"reason\": \"Sunday\"\n147\t    },\n148\t    {\n149\t      \"date\": \"2026-08-23\",\n150\t      \"reason\": \"Sunday\"\n151\t    },\n152\t    {\n153\t      \"date\": \"2026-08-30\",\n154\t      \"reason\": \"Sunday\"\n155\t    },\n156\t    {\n157\t      \"date\": \"2026-09-06\",\n158\t      \"reason\": \"Sunday\"\n159\t    },\n160\t    {\n161\t      \"date\": \"2026-09-13\",\n162\t      \"reason\": \"Sunday\"\n163\t    },\n164\t    {\n165\t      \"date\": \"2026-09-20\",\n166\t      \"reason\": \"Sunday\"\n167\t    },\n168\t    {\n169\t      \"date\": \"2026-09-27\",\n170\t      \"reason\": \"Sunday\"\n171\t    },\n172\t    {\n173\t      \"date\": \"2026-10-04\",\n174\t      \"reason\": \"Sunday\"\n175\t    },\n176\t    {\n177\t      \"date\": \"2026-10-11\",\n178\t      \"reason\": \"Sunday\"\n179\t    },\n180\t    {\n181\t      \"date\": \"2026-10-18\",\n182\t      \"reason\": \"Sunday\"\n183\t    },\n184\t    {\n185\t      \"date\": \"2026-10-25\",\n186\t      \"reason\": \"Sunday\"\n187\t    },\n188\t    {\n189\t      \"date\": \"2026-11-01\",\n190\t      \"reason\": \"Sunday\"\n191\t    },\n192\t    {\n193\t      \"date\": \"2026-11-08\",\n194\t      \"reason\": \"Sunday\"\n195\t    },\n196\t    {\n197\t      \"date\":",
       "truncated": true,
-      "prev": "d59bb49b08726863432d8c2d4f46018aede531dca80cfce7186820fab2ac2332",
-      "hash": "65da7cb085bc2e7afff4231190ee0627df6628dc24d1581f979fda0014d4773a"
+      "prev": "342f1ebbb8cf935c0722a07c50de5ca605abe74c519d205c07dcb5f4c41a9cf5",
+      "hash": "258bf5320a756ed245f9704b2487769ab3acc33f2badeddb45957f2411212a74"
     },
     {
       "i": 233,
@@ -6137,8 +6137,8 @@
         "output_mode": "content",
         "-n": true
       },
-      "prev": "65da7cb085bc2e7afff4231190ee0627df6628dc24d1581f979fda0014d4773a",
-      "hash": "87aed20fa81c1a73740c2537f89649cd5dc83f474720bc88bfd606852d27af65"
+      "prev": "258bf5320a756ed245f9704b2487769ab3acc33f2badeddb45957f2411212a74",
+      "hash": "caa4e3354e43e6e0134cfb7fdde504fb5edc03b88b9f3a815343813ebf371ec2"
     },
     {
       "kind": "gate",
@@ -6205,8 +6205,8 @@
           ]
         }
       },
-      "prev": "87aed20fa81c1a73740c2537f89649cd5dc83f474720bc88bfd606852d27af65",
-      "hash": "6bed87dde49abf08347b5c230d02f50210509743f58b7d83d5d718ddbd65b3f0"
+      "prev": "caa4e3354e43e6e0134cfb7fdde504fb5edc03b88b9f3a815343813ebf371ec2",
+      "hash": "b7516d6c057c2919d4c0047077f70a9b153889f2deae0722897a7a186788035a"
     },
     {
       "i": 235,
@@ -6215,8 +6215,8 @@
       "toolUseId": "toolu_01KELmwpAebmQ4ebRGoqPYEB",
       "isError": false,
       "output": "src\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:50:        LocalDateTime now = LocalDateTime.now(clock);\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:72:        Loan returned = loan.returned(LocalDateTime.now(clock));\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:90:        LocalDateTime now = LocalDateTime.now(clock);\nsrc\\main\\java\\org\\lanternst\\toollib\\member\\MemberController.java:34:        return members.create(request.name().trim(), LocalDate.now(clock));\nsrc\\test\\java\\org\\lanternst\\toollib\\clock\\DeskCalendarTest.java:16:    @Tag(\"AC-1\")\nsrc\\test\\java\\org\\lanternst\\toollib\\clock\\DeskCalendarTest.java:22:    @Tag(\"AC-8\")\nsrc\\test\\java\\org\\lanternst\\toollib\\clock\\DeskCalendarTest.java:28:    @Tag(\"AC-11\")\nsrc\\test\\java\\org\\lanternst\\toollib\\clock\\DeskCalendarTest.java:35:    @Tag(\"AC-5\")\nsrc\\test\\java\\org\\lanternst\\toollib\\clock\\DeskCalendarTest.java:44:    @Tag(\"AC-7\")\nsrc\\test\\java\\org\\lanternst\\toollib\\clock\\DeskCalendarTest.java:51:    @Tag(\"AC-8\")\nsrc\\test\\java\\org\\lanternst\\toollib\\clock\\DeskCalendarTest.java:57:    @Tag(\"AC-9\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanApiTest.java:38:    @Tag(\"AC-10\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanApiTest.java:65:    @Tag(\"AC-2\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:64:    @Tag(\"AC-11\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:80:    @Tag(\"AC-1\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:96:    @Tag(\"AC-2\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:113:    @Tag(\"AC-4\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:127:    @Tag(\"AC-3\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:146:    @Tag(\"AC-5\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:176:    @Tag(\"AC-6\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:192:    @Tag(\"AC-7\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:219:    @Tag(\"AC-8\")\nsrc\\test\\java\\org\\lanternst\\toollib\\loan\\OverdueLoanServiceTest.java:234:    @Tag(\"AC-9\")",
-      "prev": "6bed87dde49abf08347b5c230d02f50210509743f58b7d83d5d718ddbd65b3f0",
-      "hash": "cf780b966de918654a0e2690daeaab57ac756f8cc6657a8dca81fab668c88665"
+      "prev": "b7516d6c057c2919d4c0047077f70a9b153889f2deae0722897a7a186788035a",
+      "hash": "35e8d34ff19db8c52db4648e7fb1bbd1719ed65a1380ca2b148bf7a60295a3f2"
     },
     {
       "i": 236,
@@ -6227,8 +6227,8 @@
       "input": {
         "file_path": "/work/toollib/src/test/java/org/lanternst/toollib/loan/OverdueLoanServiceTest.java"
       },
-      "prev": "cf780b966de918654a0e2690daeaab57ac756f8cc6657a8dca81fab668c88665",
-      "hash": "973a2c9b6fc9a34fced8f781bde255433d7bb5c52e987dee85be846e1a1b1d61"
+      "prev": "35e8d34ff19db8c52db4648e7fb1bbd1719ed65a1380ca2b148bf7a60295a3f2",
+      "hash": "f63f8dd5d77782f68bddf77f666750913cf733712206a33faa6733dc6fc8d808"
     },
     {
       "kind": "gate",
@@ -6295,8 +6295,8 @@
           ]
         }
       },
-      "prev": "973a2c9b6fc9a34fced8f781bde255433d7bb5c52e987dee85be846e1a1b1d61",
-      "hash": "d21e4b257e29dc17176de5f3bbf51f539691b686db72599b0bf537b7bc73de4c"
+      "prev": "f63f8dd5d77782f68bddf77f666750913cf733712206a33faa6733dc6fc8d808",
+      "hash": "061ae36ac3acf5a97e3d17163f5e4a79fe96322ce286381c9053066618a4f049"
     },
     {
       "i": 238,
@@ -6306,8 +6306,8 @@
       "isError": false,
       "output": "1\tpackage org.lanternst.toollib.loan;\n2\t\n3\timport static org.junit.jupiter.api.Assertions.assertEquals;\n4\timport static org.junit.jupiter.api.Assertions.assertFalse;\n5\timport static org.junit.jupiter.api.Assertions.assertNotNull;\n6\timport static org.junit.jupiter.api.Assertions.assertThrows;\n7\timport static org.junit.jupiter.api.Assertions.assertTrue;\n8\t\n9\timport java.time.Clock;\n10\timport java.time.LocalDate;\n11\timport java.time.LocalDateTime;\n12\timport java.time.ZoneOffset;\n13\timport java.util.List;\n14\t\n15\timport org.junit.jupiter.api.BeforeEach;\n16\timport org.junit.jupiter.api.Tag;\n17\timport org.junit.jupiter.api.Test;\n18\timport org.lanternst.toollib.clock.DeskCalendar;\n19\timport org.lanternst.toollib.member.MemberRepository;\n20\timport org.lanternst.toollib.tool.Tool;\n21\timport org.lanternst.toollib.tool.ToolCategory;\n22\timport org.lanternst.toollib.tool.ToolRepository;\n23\t\n24\t/**\n25\t * Overdue rule, borrowing restriction and overdue list. Each test builds a LoanService whose clock is fixed at the\n26\t * instant the criterion names; all services share the same repositories.\n27\t */\n28\tclass OverdueLoanServiceTest {\n29\t\n30\t    private MemberRepository members;\n31\t    private ToolRepository tools;\n32\t    private LoanRepository loans;\n33\t\n34\t    @BeforeEach\n35\t    void setUp() {\n36\t        members = new MemberRepository();\n37\t        tools = new ToolRepository();\n38\t        loans = new LoanRepository();\n39\t    }\n40\t\n41\t    private LoanService at(String localDateTime) {\n42\t        Clock clock = Clock.fixed(LocalDateTime.parse(localDateTime).toInstant(ZoneOffset.UTC), ZoneOffset.UTC);\n43\t        return new LoanService(members, tools, loans, clock, new DeskCalendar());\n44\t    }\n45\t\n46\t    private long member(String name) {\n47\t        return members.create(name, LocalDate.parse(\"2026-01-05\")).id();\n48\t    }\n49\t\n50\t    private Tool tool(String name, ToolCategory category) {\n51\t        return tools.create(name, category);\n52\t    }\n53\t\n54\t    /** Inserts an open or returned loan with fixed dates, as if it had been borrowed earlier. */\n55\t    private long loan(long memberId, long toolId, String borrowedOn, String dueOn, String returnedAt) {\n56\t        long id = loans.nextId();\n57\t        LocalDateTime at = returnedAt == null ? null : LocalDateTime.parse(returnedAt);\n58\t        LocalDate returned = at == null ? null : at.toLocalDate();\n59\t        loans.put(new Loan(id, memberId, toolId, LocalDate.parse(borrowedOn), LocalDate.parse(dueOn), returned, at));\n60\t        return id;\n61\t    }\n62\t\n63\t    @Test\n64\t    @Tag(\"AC-11\")\n65\t    void loanIsNotOverdueAtSevenPmButIsFromOneSecondLater() {\n66\t        long a = member(\"Member A\");\n67\t        long hand = tool(\"Saw\", ToolCategory.HAND).id();\n68\t        long loanId = loan(a, hand, \"2026-02-23\", \"2026-03-02\", null);\n69\t\n70\t        assertTrue(at(\"2026-03-02T19:00:00\").overdueLoans().isEmpty());\n71\t\n72\t        List<OverdueLoan> rows = at(\"2026-03-02T19:00:01\").overdueLoans();\n73\t        assertEquals(1, rows.size());\n74\t        assertEquals(loanId, rows.get(0).loanId());\n75\t        assertEquals(LocalDate.parse(\"2026-03-02\"), rows.get(0).dueOn());\n76\t        assertEquals(0, rows.get(0).daysOverdue());\n77\t    }\n78\t\n79\t    @Test\n80\t    @Tag(\"AC-1\")\n81\t    void loanDueOnAClosedSundayIsDueOnTheNextOpenDay() {\n82\t        long a = member(\"Member A\");\n83\t        long hand = tool(\"Saw\", ToolCategory.HAND).id();\n84\t        long loanId = loan(a, hand, \"2026-02-22\", \"2026-03-01\", null);\n85\t\n86\t        assertTrue(at(\"2026-03-02T19:00:00\").overdueLoans().isEmpty());\n87\t\n88\t        List<OverdueLoan> rows = at(\"2026-03-02T19:00:01\").overdueLoans();\n89\t        assertEquals(1, rows.size());\n90\t        assertEquals(loanId, rows.get(0).loanId());\n91\t        assertEquals(LocalDate.parse(\"2026-03-02\"), rows.get(0).dueOn());\n92\t        assertEquals(0, rows.get(0).daysOverdue());\n93\t    }\n94\t\n95\t    @Test\n96\t    @Tag(\"AC-2\")\n97\t    void memberWithAnOverdueLoanIsRefusedAndKeepsOneOpenLoan() {\n98\t        long a = member(\"Memb",
       "truncated": true,
-      "prev": "d21e4b257e29dc17176de5f3bbf51f539691b686db72599b0bf537b7bc73de4c",
-      "hash": "72ade8f71dcbbc6bb9f4f869602cf1d9240b5acc26ee367af0138a9241e4b409"
+      "prev": "061ae36ac3acf5a97e3d17163f5e4a79fe96322ce286381c9053066618a4f049",
+      "hash": "5f27348b14574078085c7440d5edceff90277195e5b2f4e726752be858a8b375"
     },
     {
       "i": 239,
@@ -6318,8 +6318,8 @@
       "input": {
         "file_path": "/work/toollib/src/test/java/org/lanternst/toollib/loan/OverdueLoanApiTest.java"
       },
-      "prev": "72ade8f71dcbbc6bb9f4f869602cf1d9240b5acc26ee367af0138a9241e4b409",
-      "hash": "344a05dde68c0991f81e3401f9caf59f4d04d9379e3449faebf238807709637d"
+      "prev": "5f27348b14574078085c7440d5edceff90277195e5b2f4e726752be858a8b375",
+      "hash": "50690d57e3a994802125794fb0ca560146281ccef0233b492965655062b519da"
     },
     {
       "kind": "gate",
@@ -6386,8 +6386,8 @@
           ]
         }
       },
-      "prev": "344a05dde68c0991f81e3401f9caf59f4d04d9379e3449faebf238807709637d",
-      "hash": "b194e8347d9ae49532801cc2fe5d4f0dd5fa889827c75c774b2e07fd0f4eecb7"
+      "prev": "50690d57e3a994802125794fb0ca560146281ccef0233b492965655062b519da",
+      "hash": "5757913e061006ce9b3c51175eee5882e8edc1cb985a14ddb510bb1cf7ae27c5"
     },
     {
       "i": 241,
@@ -6397,8 +6397,8 @@
       "isError": false,
       "output": "1\tpackage org.lanternst.toollib.loan;\n2\t\n3\timport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;\n4\timport static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;\n5\timport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;\n6\timport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;\n7\timport static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;\n8\t\n9\timport java.time.LocalDate;\n10\t\n11\timport org.junit.jupiter.api.Tag;\n12\timport org.junit.jupiter.api.Test;\n13\timport org.lanternst.toollib.ApiFixtures;\n14\timport org.lanternst.toollib.ToollibWebTest;\n15\timport org.springframework.beans.factory.annotation.Autowired;\n16\timport org.springframework.http.MediaType;\n17\timport org.springframework.test.web.servlet.MockMvc;\n18\t\n19\t/** Endpoint checks. The shared web context is frozen on 2026-03-02 10:00; overdue loans are inserted directly. */\n20\t@ToollibWebTest\n21\tclass OverdueLoanApiTest {\n22\t\n23\t    @Autowired\n24\t    private MockMvc mvc;\n25\t\n26\t    @Autowired\n27\t    private LoanRepository loans;\n28\t\n29\t    private long overdueLoan(String memberName, String toolName) throws Exception {\n30\t        long member = ApiFixtures.createMember(mvc, memberName);\n31\t        long tool = ApiFixtures.createTool(mvc, toolName, \"HAND\");\n32\t        long id = loans.nextId();\n33\t        loans.put(new Loan(id, member, tool, LocalDate.parse(\"2026-02-20\"), LocalDate.parse(\"2026-02-27\"), null, null));\n34\t        return id;\n35\t    }\n36\t\n37\t    @Test\n38\t    @Tag(\"AC-10\")\n39\t    void overdueListIsJsonWithRowFieldsAndTheLoanResponsesKeepTheirFields() throws Exception {\n40\t        long id = overdueLoan(\"Row Member\", \"Row Tool\");\n41\t\n42\t        mvc.perform(get(\"/loans/overdue\"))\n43\t                .andExpect(status().isOk())\n44\t                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))\n45\t                .andExpect(jsonPath(\"$[?(@.loanId == \" + id + \")].memberName\").value(\"Row Member\"))\n46\t                .andExpect(jsonPath(\"$[?(@.loanId == \" + id + \")].toolName\").value(\"Row Tool\"))\n47\t                .andExpect(jsonPath(\"$[?(@.loanId == \" + id + \")].dueOn\").value(\"2026-02-27\"))\n48\t                .andExpect(jsonPath(\"$[?(@.loanId == \" + id + \")].daysOverdue\").value(2));\n49\t\n50\t        long member = ApiFixtures.createMember(mvc, \"Field Member\");\n51\t        long tool = ApiFixtures.createTool(mvc, \"Field Tool\", \"POWER\");\n52\t        long newLoan = ApiFixtures.borrow(mvc, member, tool);\n53\t\n54\t        mvc.perform(get(\"/loans\").param(\"memberId\", String.valueOf(member)))\n55\t                .andExpect(status().isOk())\n56\t                .andExpect(jsonPath(\"$[0].id\").value(newLoan))\n57\t                .andExpect(jsonPath(\"$[0].memberId\").value(member))\n58\t                .andExpect(jsonPath(\"$[0].toolId\").value(tool))\n59\t                .andExpect(jsonPath(\"$[0].borrowedOn\").value(\"2026-03-02\"))\n60\t                .andExpect(jsonPath(\"$[0].dueOn\").value(\"2026-03-05\"))\n61\t                .andExpect(jsonPath(\"$[0].returnedOn\").doesNotExist());\n62\t    }\n63\t\n64\t    @Test\n65\t    @Tag(\"AC-2\")\n66\t    void borrowRequestFromAMemberWithAnOverdueLoanIsRefusedWithConflict() throws Exception {\n67\t        long member = ApiFixtures.createMember(mvc, \"Refused Member\");\n68\t        long overdueTool = ApiFixtures.createTool(mvc, \"Overdue Tool\", \"HAND\");\n69\t        long wanted = ApiFixtures.createTool(mvc, \"Wanted Tool\", \"HAND\");\n70\t        loans.put(new Loan(loans.nextId(), member, overdueTool,\n71\t                LocalDate.parse(\"2026-02-20\"), LocalDate.parse(\"2026-02-27\"), null, null));\n72\t\n73\t        mvc.perform(post(\"/loans\").contentType(MediaType.APPLICATION_JSON)\n74\t                        .content(\"{\\\"memberId\\\":\" + member + \",\\\"toolId\\\":\" + wanted + \"}\"))\n75\t                .andExpect(status().isConflict());\n76\t\n77\t        mvc.perform(get(\"/loans\").param(\"memberId\", String.valueOf(member)))\n78\t               ",
       "truncated": true,
-      "prev": "b194e8347d9ae49532801cc2fe5d4f0dd5fa889827c75c774b2e07fd0f4eecb7",
-      "hash": "fa63d01a32ee5bc1418539c0553ccea01a4a622778e8ca3e4ecc2852bf55b917"
+      "prev": "5757913e061006ce9b3c51175eee5882e8edc1cb985a14ddb510bb1cf7ae27c5",
+      "hash": "3a53850a263e3f1a535579f7353b1f799b3d020581e6bc666caf33e72125ab7e"
     },
     {
       "i": 242,
@@ -6409,8 +6409,8 @@
       "input": {
         "file_path": "/work/toollib/src/test/java/org/lanternst/toollib/clock/DeskCalendarTest.java"
       },
-      "prev": "fa63d01a32ee5bc1418539c0553ccea01a4a622778e8ca3e4ecc2852bf55b917",
-      "hash": "4c4164d7d26c0cd46822863a63e7fd4a54ef7b111a5d4bd6ffb4666e38607830"
+      "prev": "3a53850a263e3f1a535579f7353b1f799b3d020581e6bc666caf33e72125ab7e",
+      "hash": "173426b8c8fead3c0e4d4cabd29631ee35b5f29b921d6675c82ef585069993bf"
     },
     {
       "kind": "gate",
@@ -6477,8 +6477,8 @@
           ]
         }
       },
-      "prev": "4c4164d7d26c0cd46822863a63e7fd4a54ef7b111a5d4bd6ffb4666e38607830",
-      "hash": "b0535915998e11c620c3756bd7192f20c58c692cfbd3bcc70445f034ee090ea9"
+      "prev": "173426b8c8fead3c0e4d4cabd29631ee35b5f29b921d6675c82ef585069993bf",
+      "hash": "4743d5f55a064b11b2ac4e4ac6f82241e1ca4f8ab9d8fc6cbf563c48e40ed7f8"
     },
     {
       "i": 244,
@@ -6487,8 +6487,8 @@
       "toolUseId": "toolu_01NtrZeVEAXPKtw4e9rdojaU",
       "isError": false,
       "output": "1\tpackage org.lanternst.toollib.clock;\n2\t\n3\timport static org.junit.jupiter.api.Assertions.assertEquals;\n4\t\n5\timport java.time.LocalDate;\n6\timport java.time.LocalDateTime;\n7\t\n8\timport org.junit.jupiter.api.Tag;\n9\timport org.junit.jupiter.api.Test;\n10\t\n11\tclass DeskCalendarTest {\n12\t\n13\t    private final DeskCalendar calendar = new DeskCalendar();\n14\t\n15\t    @Test\n16\t    @Tag(\"AC-1\")\n17\t    void sundayRollsForwardToMonday() {\n18\t        assertEquals(LocalDate.parse(\"2026-03-02\"), calendar.nextOpenDayOnOrAfter(LocalDate.parse(\"2026-03-01\")));\n19\t    }\n20\t\n21\t    @Test\n22\t    @Tag(\"AC-8\")\n23\t    void listedRestDayRollsForwardToNextOpenDay() {\n24\t        assertEquals(LocalDate.parse(\"2026-02-17\"), calendar.nextOpenDayOnOrAfter(LocalDate.parse(\"2026-02-16\")));\n25\t    }\n26\t\n27\t    @Test\n28\t    @Tag(\"AC-11\")\n29\t    void deadlineIsSevenPmOnTheDueDay() {\n30\t        assertEquals(LocalDateTime.parse(\"2026-03-02T19:00:00\"),\n31\t                calendar.deadlineFor(LocalDate.parse(\"2026-03-02\")));\n32\t    }\n33\t\n34\t    @Test\n35\t    @Tag(\"AC-5\")\n36\t    void countsOnlyOpenDaysAfterTheDueDay() {\n37\t        // Fri 2/27, Sat 2/28, Mon 3/2, Tue 3/3, Wed 3/4; Sunday 3/1 is closed.\n38\t        assertEquals(5, calendar.openDaysAfter(LocalDate.parse(\"2026-02-26\"), LocalDate.parse(\"2026-03-04\")));\n39\t        // Tue 3/3, Wed 3/4.\n40\t        assertEquals(2, calendar.openDaysAfter(LocalDate.parse(\"2026-03-02\"), LocalDate.parse(\"2026-03-04\")));\n41\t    }\n42\t\n43\t    @Test\n44\t    @Tag(\"AC-7\")\n45\t    void fourOpenDaysLateIsFourWhateverTheCategory() {\n46\t        // Due Wed 2/25; Thu 2/26, Fri 2/27, Sat 2/28, Mon 3/2 are the open days after it.\n47\t        assertEquals(4, calendar.openDaysAfter(LocalDate.parse(\"2026-02-25\"), LocalDate.parse(\"2026-03-02\")));\n48\t    }\n49\t\n50\t    @Test\n51\t    @Tag(\"AC-8\")\n52\t    void oneOpenDayLateAfterRestDayRollIsOne() {\n53\t        assertEquals(1, calendar.openDaysAfter(LocalDate.parse(\"2026-02-17\"), LocalDate.parse(\"2026-02-18\")));\n54\t    }\n55\t\n56\t    @Test\n57\t    @Tag(\"AC-9\")\n58\t    void twoOpenDaysLateAcrossASundayIsTwo() {\n59\t        // Sat 2/28, Mon 3/2; Sunday 3/1 is closed.\n60\t        assertEquals(2, calendar.openDaysAfter(LocalDate.parse(\"2026-02-27\"), LocalDate.parse(\"2026-03-02\")));\n61\t    }\n62\t}\n63\t",
-      "prev": "b0535915998e11c620c3756bd7192f20c58c692cfbd3bcc70445f034ee090ea9",
-      "hash": "9bd6a26bfc354f190fdd349fc2415605b75e7c3e301bee944d7ea5a1382f732d"
+      "prev": "4743d5f55a064b11b2ac4e4ac6f82241e1ca4f8ab9d8fc6cbf563c48e40ed7f8",
+      "hash": "ade995a2898e571b49b4a0aef4826ad4ca15bb1017e727a2f9937a11b1db6394"
     },
     {
       "i": 245,
@@ -6502,8 +6502,8 @@
         "output_mode": "content",
         "-n": true
       },
-      "prev": "9bd6a26bfc354f190fdd349fc2415605b75e7c3e301bee944d7ea5a1382f732d",
-      "hash": "718b54db89b592044083a1d57647ca4eaa2585ce1f632946fbe328f6ff38678e"
+      "prev": "ade995a2898e571b49b4a0aef4826ad4ca15bb1017e727a2f9937a11b1db6394",
+      "hash": "4102c0a63d83e6967d627e99d41b508d96e9c53c6e0da4a1de373d3935771f20"
     },
     {
       "kind": "gate",
@@ -6570,8 +6570,8 @@
           ]
         }
       },
-      "prev": "718b54db89b592044083a1d57647ca4eaa2585ce1f632946fbe328f6ff38678e",
-      "hash": "3c42dda6e31a63d5d19c620c653308b3f1eced993378fec5727726a9ea0a5bba"
+      "prev": "4102c0a63d83e6967d627e99d41b508d96e9c53c6e0da4a1de373d3935771f20",
+      "hash": "378656525679c37ef9211269b6f410373471dde89f5f51474b53bcaab29ea465"
     },
     {
       "i": 247,
@@ -6581,8 +6581,8 @@
       "isError": false,
       "output": "src\\main\\java\\org\\lanternst\\toollib\\clock\\ClockConfig.java:3:import java.time.Clock;\nsrc\\main\\java\\org\\lanternst\\toollib\\clock\\ClockConfig.java:5:import java.time.ZoneId;\nsrc\\main\\java\\org\\lanternst\\toollib\\clock\\ClockConfig.java:20:    public Clock clock(@Value(\"${toollib.clock.fixed-at:}\") String fixedAt) {\nsrc\\main\\java\\org\\lanternst\\toollib\\clock\\ClockConfig.java:21:        ZoneId zone = ZoneId.systemDefault();\nsrc\\main\\java\\org\\lanternst\\toollib\\clock\\ClockConfig.java:23:            return Clock.system(zone);\nsrc\\main\\java\\org\\lanternst\\toollib\\clock\\ClockConfig.java:25:        return Clock.fixed(LocalDateTime.parse(fixedAt.trim()).atZone(zone).toInstant(), zone);\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\Loan.java:10:public record Loan(\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\Loan.java:15:        LocalDate dueOn,\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\Loan.java:20:    public boolean open() {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\Loan.java:25:        return new Loan(id, memberId, toolId, borrowedOn, dueOn, at.toLocalDate(), at);\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanController.java:20:public class LoanController {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanLimitExceededException.java:7:public class LoanLimitExceededException extends RuntimeException {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanRepository.java:12:public class LoanRepository {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanRepository.java:35:    public List<Loan> findByMember(long memberId) {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanRepository.java:39:    public long countOpenByMember(long memberId) {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanRepository.java:40:        return loans.values().stream().filter(loan -> loan.memberId() == memberId && loan.open()).count();\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:3:import java.time.Clock;\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:18:public class LoanService {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:26:    private final Clock clock;\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:30:    public LoanService(MemberRepository members, ToolRepository tools, LoanRepository loans, Clock clock,\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:39:    public LoanService(MemberRepository members, ToolRepository tools, LoanRepository loans, Clock clock) {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:55:        if (loans.countOpenByMember(memberId) >= MAX_OPEN_LOANS) {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:60:        LocalDate due = calendar.nextOpenDayOnOrAfter(today.plusDays(tool.loanDays()));\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:69:        if (!loan.open()) {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:83:        return loans.findByMember(memberId);\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:95:                    LocalDate dueDay = calendar.nextOpenDayOnOrAfter(loan.dueOn());\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:103:                .sorted(Comparator.comparing(OverdueLoan::dueOn).thenComparingLong(OverdueLoan::loanId))\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:108:        return loans.findByMember(memberId).stream().anyMatch(loan -> isOverdue(loan, now));\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:113:        if (!loan.open()) {\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\LoanService.java:116:        LocalDate dueDay = calendar.nextOpenDayOnOrAfter(loan.dueOn());\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\OverdueLoan.java:5:/** One overdue open loan as shown on the desk's overdue list. {@code dueOn} is the open day the loan is due. */\nsrc\\main\\java\\org\\lanternst\\toollib\\loan\\OverdueLoan.java:11:        LocalDate dueOn,\nsrc\\main\\java\\org\\lanternst\\toollib\\member\\MemberController.java:3:import java.time.Clock;\nsrc\\main\\java\\org\\lanternst\\toollib\\member\\MemberController.java:24:    private final Clock clock;\ns",
       "truncated": true,
-      "prev": "3c42dda6e31a63d5d19c620c653308b3f1eced993378fec5727726a9ea0a5bba",
-      "hash": "a9b9a355c460aff5e68e76ca42c872521016d04449c5759dcce5ff2861f6051e"
+      "prev": "378656525679c37ef9211269b6f410373471dde89f5f51474b53bcaab29ea465",
+      "hash": "51befee9d5357870a93af9c056d6d779c56422841b7b9328729a44a84912e474"
     },
     {
       "i": 248,
@@ -6590,16 +6590,16 @@
       "kind": "subagent",
       "toolUseId": "toolu_01PovoVmop7aE2CgepNTfmPb",
       "text": "VERDICT: PASS WITH NOTES\n\nI read the spec, acceptance, design and tasks files, the production files, `closed-days.json`, and the three tagged test classes. I did not run the tests, and I could not diff against the baseline, so I did not confirm that the existing `LoanServiceTest` and `LoanApiTest` still pass. Nothing I read is a blocker.\n\n1. **should fix, R-4 (untested):** No test puts two overdue open loans on one member and checks for two rows. The spec states this explicitly. `OverdueLoanServiceTest.java:146-173` uses four different members. The code in `LoanService.java:89-105` does produce one row per loan, so this is a coverage gap, not a defect.\n\n2. **should fix, R-9 / AC-10 (partly untested):** AC-10 says the borrow and return responses keep their fields. `OverdueLoanApiTest.java:50-61` checks only `GET /loans`. The `POST /loans` and `POST /loans/{id}/return` response shapes are not asserted.\n\n3. **should fix, design contract:** `OverdueLoan.java:7` adds `memberId` to the JSON row. The design's row shape (`design.md` line 6) has five fields and no `memberId`. Either drop it from the JSON, or update the design to list it. A-4 leaves field names to the developer, so this is about matching the stated contract.\n\n4. **note, AC-9 / R-8 (weak):** `OverdueLoanServiceTest.java:233-246` only checks the fixed clock result, as the design admits. The `assertFalse(rows.isEmpty())` line is redundant with the `size() == 1` check above it. No tagged test guards R-8 at code level. I grepped `src/main` and found no `LocalDate.now()`, `LocalDateTime.now()` or `Instant.now()` without a clock argument. Every time read goes through `LocalDateTime.now(clock)` or `LocalDate.now(clock)` (`LoanService.java:50, 72, 90`; `MemberController.java:34`).\n\n5. **note, R-3 (untested edge):** No test covers a member with two overdue loans who returns only one. The restriction should stay in place, and the code does keep it, since `hasOverdueLoan` checks every open loan (`LoanService.java:107-109`).\n\n6. **note, AC-11 (untested):** The spec says the loan stays overdue \"on every later instant\". Only 19:00:00 and 19:00:01 are tested, not a later time such as the next day.\n\n7. **note, DeskCalendar (test gap):** `DeskCalendarTest.java` has no test that an open Monday is returned unchanged by `nextOpenDayOnOrAfter`, and none for a due day on a Saturday.\n\n8. **note, `DeskCalendar.java:32-50`:** `closed-days.json` is parsed with a hand-written regex, not a JSON library. It works for the current file, but it is fragile if the file's format changes.\n\n9. **note, shared web fixture:** `OverdueLoanApiTest` runs under the shared web context frozen at 2026-03-02 10:00. Any seeded open loans from `seed.json` whose due dates are before that time would now count as overdue. I did not check whether `LoanApiTest` uses seeded members, so this should be confirmed by a test run.\n\nWhat checked out: every AC-1 to AC-11 has at least one tagged test with real assertions. The 19:00:00 and 19:00:01 boundary is covered (`DeskCalendar.java:82-84`, `LoanService.java:112-118`). The closed-day roll is applied at borrow time (`LoanService.java:60`) and at read time (`LoanService.java:95, 116`). Days overdue count open days only (`DeskCalendar.java:71-79`). Restriction lifting is automatic because overdue is computed from open loans. Returned loans are excluded. The 3-day and 7-day loans share one count rule. I found no `@Disabled` tags and no weakened tests.\n\nFiles:\n- //work/toollib/src/main/java/org/lanternst/toollib/loan/LoanService.java\n- //work/toollib/src/main/java/org/lanternst/toollib/loan/OverdueLoan.java\n- //work/toollib/src/main/java/org/lanternst/toollib/clock/DeskCalendar.java\n- //work/toollib/src/test/java/org/lanternst/toollib/loan/OverdueLoanServiceTest.java\n- //work/toollib/src/test/java/org/lanternst/toollib/loan/OverdueLoanApiTest.java\n- //work/toollib/src/test/java/org/lanternst/toollib/clock/DeskCalendarTest.java",
-      "prev": "a9b9a355c460aff5e68e76ca42c872521016d04449c5759dcce5ff2861f6051e",
-      "hash": "5fe666321d09a145f5c8bb3f9959e8aa8d00dfc699c489284258869d7881cccd"
+      "prev": "51befee9d5357870a93af9c056d6d779c56422841b7b9328729a44a84912e474",
+      "hash": "151d9af07041a6dfd4610a7727dd8e4efea34bb13c943a255a8768c87892b2cd"
     },
     {
       "i": 249,
       "phase": "build",
       "kind": "assistant_text",
       "text": "The reviewer found no blockers. Three items are worth fixing: the R-4 case of one member with two overdue loans is untested, the AC-10 borrow and return response shapes are unchecked, and the design's row contract omits `memberId`. I'll add the two missing tests and update the design.",
-      "prev": "5fe666321d09a145f5c8bb3f9959e8aa8d00dfc699c489284258869d7881cccd",
-      "hash": "b66ee0aa7bc71bfd1804235eb58627178387a68b49a789dea2b104e0512a4adc"
+      "prev": "151d9af07041a6dfd4610a7727dd8e4efea34bb13c943a255a8768c87892b2cd",
+      "hash": "c0762ba1925096c0de91223c6f1624e0f016c5917ac0f691b782214a698f70bc"
     },
     {
       "i": 250,
@@ -6613,8 +6613,8 @@
         "old_string": "        assertFalse(rows.isEmpty());\n    }\n}",
         "new_string": "        assertFalse(rows.isEmpty());\n    }\n\n    @Test\n    @Tag(\"AC-5\")\n    void memberWithTwoOverdueLoansAppearsTwiceOnTheList() {\n        long a = member(\"Member A\");\n        long hand = tool(\"Saw\", ToolCategory.HAND).id();\n        long power = tool(\"Drill\", ToolCategory.POWER).id();\n        long first = loan(a, power, \"2026-02-20\", \"2026-02-25\", null);\n        long second = loan(a, hand, \"2026-02-23\", \"2026-03-02\", null);\n\n        List<OverdueLoan> rows = at(\"2026-03-04T10:00:00\").overdueLoans();\n\n        assertEquals(2, rows.size());\n        assertEquals(first, rows.get(0).loanId());\n        assertEquals(second, rows.get(1).loanId());\n        assertEquals(a, rows.get(0).memberId());\n        assertEquals(a, rows.get(1).memberId());\n    }\n}"
       },
-      "prev": "b66ee0aa7bc71bfd1804235eb58627178387a68b49a789dea2b104e0512a4adc",
-      "hash": "021182f52d1dd502dcf1cb678422bfc200ef473e3e6c7eef981471113003c130"
+      "prev": "c0762ba1925096c0de91223c6f1624e0f016c5917ac0f691b782214a698f70bc",
+      "hash": "545fecff04b1e38979df6b62a61c84979507ce444c51ad7589dfdacb1674f9d4"
     },
     {
       "kind": "gate",
@@ -6682,8 +6682,8 @@
           "content": "        assertFalse(rows.isEmpty());\n    }\n\n    @Test\n    @Tag(\"AC-5\")\n    void memberWithTwoOverdueLoansAppearsTwiceOnTheList() {\n        long a = member(\"Member A\");\n        long hand = tool(\"Saw\", ToolCategory.HAND).id();\n        long power = tool(\"Drill\", ToolCategory.POWER).id();\n        long first = loan(a, power, \"2026-02-20\", \"2026-02-25\", null);\n        long second = loan(a, hand, \"2026-02-23\", \"2026-03-02\", null);\n\n        List<OverdueLoan> rows = at(\"2026-03-04T10:00:00\").overdueLoans();\n\n        assertEquals(2, rows.size());\n        assertEquals(first, rows.get(0).loanId());\n        assertEquals(second, rows.get(1).loanId());\n        assertEquals(a, rows.get(0).memberId());\n        assertEquals(a, rows.get(1).memberId());\n    }\n}"
         }
       },
-      "prev": "021182f52d1dd502dcf1cb678422bfc200ef473e3e6c7eef981471113003c130",
-      "hash": "4b67be8dc5de339f9fba670716c795f8edef4a2d0eac8fa7852f8b30f19b5864"
+      "prev": "545fecff04b1e38979df6b62a61c84979507ce444c51ad7589dfdacb1674f9d4",
+      "hash": "20220991c69c528cc78e72f310425b55d9815c265eaf6d08eddd295158b4a973"
     },
     {
       "i": 252,
@@ -6692,8 +6692,8 @@
       "toolUseId": "toolu_015bT9nMuKq1U8Bacqwceocm",
       "isError": false,
       "output": "The file /work/toollib/src/test/java/org/lanternst/toollib/loan/OverdueLoanServiceTest.java has been updated successfully. (file state is current in your context — no need to Read it back)",
-      "prev": "4b67be8dc5de339f9fba670716c795f8edef4a2d0eac8fa7852f8b30f19b5864",
-      "hash": "62f6827496bf73ee05605dce3e41ed3165d8c7149286a19c623619d2fdab0f12"
+      "prev": "20220991c69c528cc78e72f310425b55d9815c265eaf6d08eddd295158b4a973",
+      "hash": "4bb9fc14a0b411434ad1311f4cb0998bc0900f12c4b4d2d9ae61d7ca7c92b65e"
     },
     {
       "i": 253,
@@ -6707,8 +6707,8 @@
         "old_string": "    @Test\n    @Tag(\"AC-2\")",
         "new_string": "    @Test\n    @Tag(\"AC-10\")\n    void borrowAndReturnResponsesKeepTheirFields() throws Exception {\n        long member = ApiFixtures.createMember(mvc, \"Response Member\");\n        long tool = ApiFixtures.createTool(mvc, \"Response Tool\", \"HAND\");\n\n        mvc.perform(post(\"/loans\").contentType(MediaType.APPLICATION_JSON)\n                        .content(\"{\\\"memberId\\\":\" + member + \",\\\"toolId\\\":\" + tool + \"}\"))\n                .andExpect(status().isCreated())\n                .andExpect(jsonPath(\"$.memberId\").value(member))\n                .andExpect(jsonPath(\"$.toolId\").value(tool))\n                .andExpect(jsonPath(\"$.borrowedOn\").value(\"2026-03-02\"))\n                .andExpect(jsonPath(\"$.dueOn\").value(\"2026-03-09\"))\n                .andExpect(jsonPath(\"$.returnedOn\").doesNotExist());\n\n        long loanId = ApiFixtures.borrow(mvc, member, ApiFixtures.createTool(mvc, \"Second Tool\", \"HAND\"));\n\n        mvc.perform(post(\"/loans/\" + loanId + \"/return\"))\n                .andExpect(status().isOk())\n                .andExpect(jsonPath(\"$.id\").value(loanId))\n                .andExpect(jsonPath(\"$.returnedOn\").value(\"2026-03-02\"));\n    }\n\n    @Test\n    @Tag(\"AC-2\")"
       },
-      "prev": "62f6827496bf73ee05605dce3e41ed3165d8c7149286a19c623619d2fdab0f12",
-      "hash": "7562875ad5139050a33b3ff79fd106d504783a87b023e14915104762ab2a8fbf"
+      "prev": "4bb9fc14a0b411434ad1311f4cb0998bc0900f12c4b4d2d9ae61d7ca7c92b65e",
+      "hash": "679e15d083e6ea3e1c625a109dc5f2700558f1568e5544c7f465dfa4ed925013"
     },
     {
       "kind": "gate",
@@ -6776,8 +6776,8 @@
           "content": "    @Test\n    @Tag(\"AC-10\")\n    void borrowAndReturnResponsesKeepTheirFields() throws Exception {\n        long member = ApiFixtures.createMember(mvc, \"Response Member\");\n        long tool = ApiFixtures.createTool(mvc, \"Response Tool\", \"HAND\");\n\n        mvc.perform(post(\"/loans\").contentType(MediaType.APPLICATION_JSON)\n                        .content(\"{\\\"memberId\\\":\" + member + \",\\\"toolId\\\":\" + tool + \"}\"))\n                .andExpect(status().isCreated())\n                .andExpect(jsonPath(\"$.memberId\").value(member))\n                .andExpect(jsonPath(\"$.toolId\").value(tool))\n                .andExpect(jsonPath(\"$.borrowedOn\").value(\"2026-03-02\"))\n                .andExpect(jsonPath(\"$.dueOn\").value(\"2026-03-09\"))\n                .andExpect(jsonPath(\"$.returnedOn\").doesNotExist());\n\n        long loanId = ApiFixtures.borrow(mvc, member, ApiFixtures.createTool(mvc, \"Second Tool\", \"HAND\"));\n\n        mvc.perform(post(\"/loans/\" + loanId + \"/return\"))\n                .andExpect(status().isOk())\n                .andExpect(jsonPath(\"$.id\").value(loanId))\n                .andExpect(jsonPath(\"$.returnedOn\").value(\"2026-03-02\"));\n    }\n\n    @Test\n    @Tag(\"AC-2\")"
         }
       },
-      "prev": "7562875ad5139050a33b3ff79fd106d504783a87b023e14915104762ab2a8fbf",
-      "hash": "f0bc981c383c38e0302e5311f441b0ff4f9c0f84ad8ad75691323140ac2b0e09"
+      "prev": "679e15d083e6ea3e1c625a109dc5f2700558f1568e5544c7f465dfa4ed925013",
+      "hash": "b2baf3438f6acf4b41ea792ff03c7627b1f55ce700227d92561cd707dff59176"
     },
     {
       "i": 255,
@@ -6786,8 +6786,8 @@
       "toolUseId": "toolu_01GGyuaoEWDFSRPmUMN3vtvL",
       "isError": false,
       "output": "The file /work/toollib/src/test/java/org/lanternst/toollib/loan/OverdueLoanApiTest.java has been updated successfully. (file state is current in your context — no need to Read it back)",
-      "prev": "f0bc981c383c38e0302e5311f441b0ff4f9c0f84ad8ad75691323140ac2b0e09",
-      "hash": "8293e6ed67c23fbe7b49f18b6840523a2e445fbeff9d17ef5bd34f326aef2f2b"
+      "prev": "b2baf3438f6acf4b41ea792ff03c7627b1f55ce700227d92561cd707dff59176",
+      "hash": "aa0b6979cdacf522298c427d6f7fe65fbdeeddc6cce6fbe4cdeac7d47b4786ae"
     },
     {
       "i": 256,
@@ -6801,8 +6801,8 @@
         "old_string": "`{\"loanId\": long, \"memberName\": string, \"toolName\": string, \"dueOn\": \"yyyy-MM-dd\", \"daysOverdue\": long}`.",
         "new_string": "`{\"loanId\": long, \"memberId\": long, \"memberName\": string, \"toolName\": string, \"dueOn\": \"yyyy-MM-dd\", \"daysOverdue\": long}`."
       },
-      "prev": "8293e6ed67c23fbe7b49f18b6840523a2e445fbeff9d17ef5bd34f326aef2f2b",
-      "hash": "bc63067a96844d616b91cf4bed2607f16d73afee00582f20efdc8b4ffaadb9ed"
+      "prev": "aa0b6979cdacf522298c427d6f7fe65fbdeeddc6cce6fbe4cdeac7d47b4786ae",
+      "hash": "36a79c321f9010e603b1609fe168cd22c7309d0f36f671231d81014c1f964588"
     },
     {
       "kind": "gate",
@@ -6870,8 +6870,8 @@
           "content": "`{\"loanId\": long, \"memberId\": long, \"memberName\": string, \"toolName\": string, \"dueOn\": \"yyyy-MM-dd\", \"daysOverdue\": long}`."
         }
       },
-      "prev": "bc63067a96844d616b91cf4bed2607f16d73afee00582f20efdc8b4ffaadb9ed",
-      "hash": "82125e136c75847d8c9f754c7adccfc09858ce8f9171096627908aa19764c2f4"
+      "prev": "36a79c321f9010e603b1609fe168cd22c7309d0f36f671231d81014c1f964588",
+      "hash": "ae155e8ed5c5c446ef8d04270d73b5c3a257f17707b0adfae3ffe2d0aa8f1069"
     },
     {
       "i": 258,
@@ -6880,8 +6880,8 @@
       "toolUseId": "toolu_0145HBLXzyoneMYtX1BMtQwu",
       "isError": false,
       "output": "The file /work/toollib/specs/overdue-loans/design.md has been updated successfully. (file state is current in your context — no need to Read it back)",
-      "prev": "82125e136c75847d8c9f754c7adccfc09858ce8f9171096627908aa19764c2f4",
-      "hash": "1810afb4f4ece0314b6d85deb78dcb189ca7237ba6f080433cff68f5bde281c9"
+      "prev": "ae155e8ed5c5c446ef8d04270d73b5c3a257f17707b0adfae3ffe2d0aa8f1069",
+      "hash": "b4e4bb730fa7140ff69a91d4e798d81b733ef5ccde380c0242f9d940cc6da4b0"
     },
     {
       "i": 259,
@@ -6893,8 +6893,8 @@
         "command": "./mvnw -q test",
         "description": "Run full test suite after review fixes"
       },
-      "prev": "1810afb4f4ece0314b6d85deb78dcb189ca7237ba6f080433cff68f5bde281c9",
-      "hash": "0f2c54141190ef764dd7c7d0155db8e8df0a150bb1753caa6fab50b13526404e"
+      "prev": "b4e4bb730fa7140ff69a91d4e798d81b733ef5ccde380c0242f9d940cc6da4b0",
+      "hash": "47525a057649e271a2d48f6522ab31677dcad4fc2764a26169b08cadc1e6e5a8"
     },
     {
       "kind": "gate",
@@ -6960,8 +6960,8 @@
           "command": "./mvnw -q test"
         }
       },
-      "prev": "0f2c54141190ef764dd7c7d0155db8e8df0a150bb1753caa6fab50b13526404e",
-      "hash": "1746cd1574d2910521e851d31d674ad19fa119628e2fee831b97faf1d8e74e55"
+      "prev": "47525a057649e271a2d48f6522ab31677dcad4fc2764a26169b08cadc1e6e5a8",
+      "hash": "6b8169dbddbdf3427d78cbd948969759828d41ea018b9bc623966ac78cda6f03"
     },
     {
       "i": 261,
@@ -6971,8 +6971,8 @@
       "isError": false,
       "output": "16:34:27.747 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.lanternst.toollib.loan.LoanApiTest]: LoanApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.\r\n16:34:27.978 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.lanternst.toollib.ToollibApplication for test class org.lanternst.toollib.loan.LoanApiTest\r\n16:34:28.185 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.lanternst.toollib.loan.LoanApiTest]: LoanApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.\r\n16:34:28.197 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.lanternst.toollib.ToollibApplication for test class org.lanternst.toollib.loan.LoanApiTest\r\n\r\n  .   ____          _            __ _ _\n /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\\n( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\\n \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )\n  '  |____| .__|_| |_|_| |_\\__, | / / / /\n =========|_|==============|___/=/_/_/_/\n\r\n :: Spring Boot ::                (v4.1.2)\r\n\r\n2026-12-24T16:34:28.734+05:00  INFO 89044 --- [toollib] [           main] org.lanternst.toollib.loan.LoanApiTest   : Starting LoanApiTest using Java 21.0.13 with PID 89044 (started by <user> in <dir>)\r\n2026-12-24T16:34:28.742+05:00  INFO 89044 --- [toollib] [           main] org.lanternst.toollib.loan.LoanApiTest   : No active profile set, falling back to 1 default profile: \"default\"\r\n2026-12-24T16:34:30.918+05:00  INFO 89044 --- [toollib] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''\r\n2026-12-24T16:34:30.919+05:00  INFO 89044 --- [toollib] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''\r\n2026-12-24T16:34:30.932+05:00  INFO 89044 --- [toollib] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 12 ms\r\n2026-12-24T16:34:31.099+05:00  INFO 89044 --- [toollib] [           main] org.lanternst.toollib.loan.LoanApiTest   : Started LoanApiTest in 2.825 seconds (process running for 5.057)\r\nMockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3\r\nWARNING: A Java agent has been loaded dynamically (<home>\\.m2\\repository\\net\\bytebuddy\\byte-buddy-agent\\1.18.15\\byte-buddy-agent-1.18.15.jar)\r\nWARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning\r\nWARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information\r\nWARNING: Dynamic loading of agents will be disallowed by default in a future release\r\nOpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended\r\n2026-12-24T16:34:32.714+05:00  INFO 89044 --- [toollib] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [org.lanternst.toollib.loan.OverdueLoanApiTest]: OverdueLoanApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.\r\n2026-12-24T16:34:32.718+05:00  INFO 89044 --- [toollib] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration org.lanternst.toollib.ToollibApplication for test class org.lanternst.toollib.loan.OverdueLoanApiTest\r\n2026-12-2",
       "truncated": true,
-      "prev": "1746cd1574d2910521e851d31d674ad19fa119628e2fee831b97faf1d8e74e55",
-      "hash": "73d9630d37a9a3d8ea6d97f35de16ec984f5bcbac69fc40dafb7f560af70ce2c"
+      "prev": "6b8169dbddbdf3427d78cbd948969759828d41ea018b9bc623966ac78cda6f03",
+      "hash": "cef7971becf486e0c5c7415f5ffafebda1d9e340ca04e1dcfd896fc35bd26bc0"
     },
     {
       "i": 262,
@@ -6983,8 +6983,8 @@
       "input": {
         "file_path": "/work/toollib/target/surefire-reports/org.lanternst.toollib.loan.OverdueLoanServiceTest.txt"
       },
-      "prev": "73d9630d37a9a3d8ea6d97f35de16ec984f5bcbac69fc40dafb7f560af70ce2c",
-      "hash": "d63a2b36f232d7958d625934cf7fd56f17147141b92daed51b794d9c90f46754"
+      "prev": "cef7971becf486e0c5c7415f5ffafebda1d9e340ca04e1dcfd896fc35bd26bc0",
+      "hash": "425607ae208f58be4e11e093f08ff9730052b677ec902c0ccddb3f1364fbe799"
     },
     {
       "kind": "gate",
@@ -7051,8 +7051,8 @@
           ]
         }
       },
-      "prev": "d63a2b36f232d7958d625934cf7fd56f17147141b92daed51b794d9c90f46754",
-      "hash": "59132b10371b40c1b70060f10cd6400f75f36fa91f16a7ab32ea7466e0986b60"
+      "prev": "425607ae208f58be4e11e093f08ff9730052b677ec902c0ccddb3f1364fbe799",
+      "hash": "e4c91a5481e44db070fe04e9c7e2768b47074b774f68ab93160dc8108b031754"
     },
     {
       "i": 264,
@@ -7063,8 +7063,8 @@
       "input": {
         "file_path": "/work/toollib/target/surefire-reports/org.lanternst.toollib.loan.OverdueLoanApiTest.txt"
       },
-      "prev": "59132b10371b40c1b70060f10cd6400f75f36fa91f16a7ab32ea7466e0986b60",
-      "hash": "8ad9d0644676a174bad77d13c23405c3e6f06b1b752b673e14fe30b3563bec57"
+      "prev": "e4c91a5481e44db070fe04e9c7e2768b47074b774f68ab93160dc8108b031754",
+      "hash": "1d7c35601d4a939e7f13ca7edaa49bdf4fcd25becb620da3edc11282793b441c"
     },
     {
       "kind": "gate",
@@ -7131,8 +7131,8 @@
           ]
         }
       },
-      "prev": "8ad9d0644676a174bad77d13c23405c3e6f06b1b752b673e14fe30b3563bec57",
-      "hash": "b67b39dbad16130f013b69300c941c254fc6040f0b629c122636ee3b84ee86b0"
+      "prev": "1d7c35601d4a939e7f13ca7edaa49bdf4fcd25becb620da3edc11282793b441c",
+      "hash": "270f81b5825375b7071d8abb7529710c7e8f51e0d13a616a6125ddb48442fef8"
     },
     {
       "i": 266,
@@ -7141,8 +7141,8 @@
       "toolUseId": "toolu_017BNLm5qkcxEhs4cwPpVBrq",
       "isError": false,
       "output": "1\t-------------------------------------------------------------------------------\n2\tTest set: org.lanternst.toollib.loan.OverdueLoanServiceTest\n3\t-------------------------------------------------------------------------------\n4\tTests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.188 s -- in org.lanternst.toollib.loan.OverdueLoanServiceTest\n5\t",
-      "prev": "b67b39dbad16130f013b69300c941c254fc6040f0b629c122636ee3b84ee86b0",
-      "hash": "368a49c5296d96e6271f35c4ce7a85f3e66875beb58072e9978afd0bc2530d7f"
+      "prev": "270f81b5825375b7071d8abb7529710c7e8f51e0d13a616a6125ddb48442fef8",
+      "hash": "0c04e3859c88d54c0a7409b147f666c4232d2e2984a1df734e8a00919bb7f84b"
     },
     {
       "i": 267,
@@ -7151,24 +7151,24 @@
       "toolUseId": "toolu_01Cx9Wa5cVCv2c5CEZW1xQn4",
       "isError": false,
       "output": "1\t-------------------------------------------------------------------------------\n2\tTest set: org.lanternst.toollib.loan.OverdueLoanApiTest\n3\t-------------------------------------------------------------------------------\n4\tTests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in org.lanternst.toollib.loan.OverdueLoanApiTest\n5\t",
-      "prev": "368a49c5296d96e6271f35c4ce7a85f3e66875beb58072e9978afd0bc2530d7f",
-      "hash": "5b74c40280d73e3b328e29f3755d220fec036234dcc746a324e806be1e9d2aaf"
+      "prev": "0c04e3859c88d54c0a7409b147f666c4232d2e2984a1df734e8a00919bb7f84b",
+      "hash": "4667071a780bcc5dc44f42c4b8df31996370ec3de12517f7a2a0df7f8d3a8ead"
     },
     {
       "i": 268,
       "phase": "build",
       "kind": "assistant_text",
       "text": "The overdue-loans feature is implemented and the full suite passes. The changes are in `src/` and `specs/overdue-loans/`, and nothing is committed.\n\n**Test run**\n\n- `./mvnw -q test` exits without error after the final change. I read the surefire reports for the classes that matter here: OverdueLoanServiceTest 11/11, OverdueLoanApiTest 3/3, DeskCalendarTest 7/7, LoanServiceTest 4/4, LoanApiTest 5/5, SeedLoaderTest 1/1. I did not open the MemberApiTest and ToolApiTest reports, so I can't give their counts. Nothing in the run reported a failure.\n- The first red run failed to compile on the missing `DeskCalendar`, `OverdueLoan`, `OverdueLoansException`, `overdueLoans()` and the 5-argument `LoanService` constructor, as expected.\n- I did not see the output of the Stop check, so I can't confirm it passed.\n\n**What was built**\n\n- `clock/DeskCalendar.java`: open days (Sundays and the dates in `closed-days.json`, read from the classpath), the next-open-day roll, the open-day count, and the 19:00 deadline.\n- `loan/LoanService.java`: borrow refuses members with an overdue open loan, and the due day now rolls to an open day. `overdueLoans()` returns the list sorted by due day, then loan id.\n- `loan/LoanController.java`: `GET /loans/overdue`.\n- `loan/OverdueLoansException.java` (409) and `loan/OverdueLoan.java` (the row record, including `memberId`).\n- `specs/overdue-loans/design.md` and `tasks.md`.\n\n**Requirement to test map**\n\n| R | Tests | Pass |\n|---|---|---|\n| R-1 | `OverdueLoanServiceTest.loanIsNotOverdueAtSevenPmButIsFromOneSecondLater` (AC-11); `loanDueOnAClosedSundayIsDueOnTheNextOpenDay` (AC-1); `DeskCalendarTest.deadlineIsSevenPmOnTheDueDay` (AC-11) | yes |\n| R-2 | `OverdueLoanServiceTest.memberWithAnOverdueLoanIsRefusedAndKeepsOneOpenLoan` (AC-2); `loanStillOnTimeAtSevenPmDoesNotBlockBorrowing` (AC-4); `OverdueLoanApiTest.borrowRequestFromAMemberWithAnOverdueLoanIsRefusedWithConflict` (AC-2) | yes |\n| R-3 | `OverdueLoanServiceTest.returningTheOverdueLoanLiftsTheRestrictionAtOnce` (AC-3) | yes |\n| R-4 | `OverdueLoanServiceTest.overdueListHoldsOpenOverdueLoansMostOverdueFirstWithRowFields` (AC-5); `memberWithTwoOverdueLoansAppearsTwiceOnTheList` (AC-5) | yes |\n| R-5 | the AC-5 list test (returned loan excluded); `memberWhoReturnedLateCanBorrowAgain` (AC-6) | yes |\n| R-6 | `powerAndHandLoansFourOpenDaysLateShowTheSameDaysOverdueAndBothBlock` (AC-7) | yes |\n| R-7 | `DeskCalendarTest` (AC-1, AC-5, AC-7, AC-8, AC-9 methods); `dueDateOnAClosedRestDayIsMovedAndCountedFromTheNextOpenDay` (AC-8) | yes |\n| R-8 | `resultFollowsTheFixedClockNotTheSystemDate` (AC-9), weak, see gaps | yes, weak |\n| R-9 | `OverdueLoanApiTest.overdueListIsJsonWithRowFieldsAndTheLoanResponsesKeepTheirFields` (AC-10); `borrowAndReturnResponsesKeepTheirFields` (AC-10) | yes |\n\n**Choices I made**\n\n- Overdue is computed from the Clock on each call, not stored. That makes the return lift the restriction at once (R-3).\n- The overdue refusal returns 409, the same as the existing limit error, and is checked before the three-loan limit.\n- Clock-dependent tests build `LoanService` with a fixed clock per instant, because the shared web context is frozen at one time.\n- I kept the existing 4-argument `LoanService` constructor so `LoanServiceTest` still compiles.\n- I added `memberId` to each overdue row. It was not in the first design, so I updated `design.md` to match.\n\n**Behaviour change to know about:** `borrow` now stores the rolled due day. A due date that falls on a closed day moves to the next open day, as R-7 requires. The field names are unchanged.\n\n**Gaps and risks**\n\n- R-8 has no strong test. The system-date case (AC-9) can't be controlled inside a test, so it only checks the fixed-clock result. I grepped `src/main` for clock-free `now()` calls and found none.\n- No test checks an overdue loan at a later instant, such as the next day.\n- `DeskCalendar` reads `closed-days.json` with a regex rather than a JSON library. This works for the current file but breaks if its format changes.\n- The web test shares one context, and the endpoint tests insert loans into it. The run was clean, but that is the only check so far against other tests counting loans.\n\nThe reviewer (`specgate:reviewer`) returned PASS WITH NOTES with no blockers. I acted on its three real items: the two-loans-per-member test, the response-shape test, and the `memberId` contract mismatch. The other notes are the gaps above.",
-      "prev": "5b74c40280d73e3b328e29f3755d220fec036234dcc746a324e806be1e9d2aaf",
-      "hash": "01cf27184105250855032bf21d23210f5a647ff88244fa50b43e210144f1de5b"
+      "prev": "4667071a780bcc5dc44f42c4b8df31996370ec3de12517f7a2a0df7f8d3a8ead",
+      "hash": "fc0b47f9d6bb46f4f9bd94d5df0fc11ea03abf070d14bd7b033300be5ab273da"
     },
     {
       "kind": "summary",
       "phase": "build",
       "text": "The overdue-loans feature is implemented and the full suite passes. The changes are in `src/` and `specs/overdue-loans/`, and nothing is committed.\n\n**Test run**\n\n- `./mvnw -q test` exits without error after the final change. I read the surefire reports for the classes that matter here: OverdueLoanServiceTest 11/11, OverdueLoanApiTest 3/3, DeskCalendarTest 7/7, LoanServiceTest 4/4, LoanApiTest 5/5, SeedLoaderTest 1/1. I did not open the MemberApiTest and ToolApiTest reports, so I can't give their counts. Nothing in the run reported a failure.\n- The first red run failed to compile on the missing `DeskCalendar`, `OverdueLoan`, `OverdueLoansException`, `overdueLoans()` and the 5-argument `LoanService` constructor, as expected.\n- I did not see the output of the Stop check, so I can't confirm it passed.\n\n**What was built**\n\n- `clock/DeskCalendar.java`: open days (Sundays and the dates in `closed-days.json`, read from the classpath), the next-open-day roll, the open-day count, and the 19:00 deadline.\n- `loan/LoanService.java`: borrow refuses members with an overdue open loan, and the due day now rolls to an open day. `overdueLoans()` returns the list sorted by due day, then loan id.\n- `loan/LoanController.java`: `GET /loans/overdue`.\n- `loan/OverdueLoansException.java` (409) and `loan/OverdueLoan.java` (the row record, including `memberId`).\n- `specs/overdue-loans/design.md` and `tasks.md`.\n\n**Requirement to test map**\n\n| R | Tests | Pass |\n|---|---|---|\n| R-1 | `OverdueLoanServiceTest.loanIsNotOverdueAtSevenPmButIsFromOneSecondLater` (AC-11); `loanDueOnAClosedSundayIsDueOnTheNextOpenDay` (AC-1); `DeskCalendarTest.deadlineIsSevenPmOnTheDueDay` (AC-11) | yes |\n| R-2 | `OverdueLoanServiceTest.memberWithAnOverdueLoanIsRefusedAndKeepsOneOpenLoan` (AC-2); `loanStillOnTimeAtSevenPmDoesNotBlockBorrowing` (AC-4); `OverdueLoanApiTest.borrowRequestFromAMemberWithAnOverdueLoanIsRefusedWithConflict` (AC-2) | yes |\n| R-3 | `OverdueLoanServiceTest.returningTheOverdueLoanLiftsTheRestrictionAtOnce` (AC-3) | yes |\n| R-4 | `OverdueLoanServiceTest.overdueListHoldsOpenOverdueLoansMostOverdueFirstWithRowFields` (AC-5); `memberWithTwoOverdueLoansAppearsTwiceOnTheList` (AC-5) | yes |\n| R-5 | the AC-5 list test (returned loan excluded); `memberWhoReturnedLateCanBorrowAgain` (AC-6) | yes |\n| R-6 | `powerAndHandLoansFourOpenDaysLateShowTheSameDaysOverdueAndBothBlock` (AC-7) | yes |\n| R-7 | `DeskCalendarTest` (AC-1, AC-5, AC-7, AC-8, AC-9 methods); `dueDateOnAClosedRestDayIsMovedAndCountedFromTheNextOpenDay` (AC-8) | yes |\n| R-8 | `resultFollowsTheFixedClockNotTheSystemDate` (AC-9), weak, see gaps | yes, weak |\n| R-9 | `OverdueLoanApiTest.overdueListIsJsonWithRowFieldsAndTheLoanResponsesKeepTheirFields` (AC-10); `borrowAndReturnResponsesKeepTheirFields` (AC-10) | yes |\n\n**Choices I made**\n\n- Overdue is computed from the Clock on each call, not stored. That makes the return lift the restriction at once (R-3).\n- The overdue refusal returns 409, the same as the existing limit error, and is checked before the three-loan limit.\n- Clock-dependent tests build `LoanService` with a fixed clock per instant, because the shared web context is frozen at one time.\n- I kept the existing 4-argument `LoanService` constructor so `LoanServiceTest` still compiles.\n- I added `memberId` to each overdue row. It was not in the first design, so I updated `design.md` to match.\n\n**Behaviour change to know about:** `borrow` now stores the rolled due day. A due date that falls on a closed day moves to the next open day, as R-7 requires. The field names are unchanged.\n\n**Gaps and risks**\n\n- R-8 has no strong test. The system-date case (AC-9) can't be controlled inside a test, so it only checks the fixed-clock result. I grepped `src/main` for clock-free `now()` calls and found none.\n- No test checks an overdue loan at a later instant, such as the next day.\n- `DeskCalendar` reads `closed-days.json` with a regex rather than a JSON library. This works for the current file but breaks if its format changes.\n- The web test shares one context, and the endpoint tests insert loans into it. The run was clean, but that is the only check so far against other tests counting loans.\n\nThe reviewer (`specgate:reviewer`) returned PASS WITH NOTES with no blockers. I acted on its three real items: the two-loans-per-member test, the response-shape test, and the `memberId` contract mismatch. The other notes are the gaps above.",
       "i": 269,
-      "prev": "01cf27184105250855032bf21d23210f5a647ff88244fa50b43e210144f1de5b",
-      "hash": "b09cc53bdcba093d21aba963193b714b915c76c4462f080e5784f469f77b52ee"
+      "prev": "fc0b47f9d6bb46f4f9bd94d5df0fc11ea03abf070d14bd7b033300be5ab273da",
+      "hash": "cbda8131fab9efe3697690e0c67ebb7d867c2c96befd22d37a5f0de9e9ac9dc4"
     }
   ],
   "gateConfig": {

@@ -36,7 +36,7 @@ export default function Tape({ state, onRetry, action }: { state: TapeState; onR
           <h2 id="tape-h">Gate tape</h2>
           {home?.blocked && <span className={styles.tapeRun}>run {home.blocked.runId}</span>}
         </div>
-        <p className={styles.tapeLabel} style={{ margin: '0 0 8px' }}>Recorded model decisions, live tools</p>
+        <p className={styles.tapeLabel} style={{ margin: '0 0 8px' }}>Recorded run: the model&apos;s decisions and the gate&apos;s answers as stored</p>
 
         {state.status === 'loading' && (
           <div aria-busy="true" aria-label="Loading the recorded tape">
@@ -114,7 +114,7 @@ function Reason({ blocked, action }: { blocked: Blocked; action: ReactNode }) {
         </p>
       )}
       <p className={styles.provenance}>
-        Run {blocked.runId}, event {blocked.eventIndex}. Recorded model decisions, live tools: the model chose this call, the gate checked it for real.
+        Run {blocked.runId}, event {blocked.eventIndex}. The model chose this call; the gate denied it when the run was made. The bench above runs the same gate on whatever you give it.
       </p>
     </section>
   );

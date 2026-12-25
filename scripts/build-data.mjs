@@ -35,7 +35,9 @@ export const RUN_ORDER = ['feature-overdue', 'skip-the-spec', 'ambiguous-request
  */
 export const LIMITS = [
   'The gates are not a sandbox. The only Bash command that runs code is ./mvnw test, which runs agent-written JUnit tests on the host.',
-  'risky-test-content is a regex filter, not containment: reflection, string splitting or a dependency can evade it.',
+  'risky-test-content is a regex filter, not containment: reflection, string splitting or a dependency can evade it. It reads only src/test and matches a short list of fully qualified names, so an imported Files.write passes. For Edit and MultiEdit it reads only the text being inserted, not the resulting file, so a token split across two edits passes.',
+  'Tests-first checks that a tagged test exists: an empty or @Disabled tagged test unlocks src/main.',
+  'Reads of secrets are partly covered: the gate denies a read of .env* or .git and a Glob or Grep pattern that can match one, but a Grep with no glob still searches every file ripgrep does not ignore, so an .env that is not in .gitignore can show up.',
   'The trace is a Java scanner (comments and strings masked, braces matched), not a parser. It misses tests inherited from a base class and meta-annotations, and two classes with the same name in different packages merge.',
   'A tagged test whose assertions sit in a helper method is flagged as having no assertion: the scan does not follow calls.',
   'The hook prints allow for every call the gate allows, so installing it as the only control skips the normal permission prompt for those calls.',

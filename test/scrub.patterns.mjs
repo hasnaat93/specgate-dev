@@ -46,6 +46,17 @@ export const GENERIC_REPLACEMENTS = [
     replace: (_m, head, value) => (value.startsWith('/work/toollib') ? null : head + '<redacted>'),
   },
   { id: 'uuid', re: new RegExp(`\\b${UUID}\\b`, 'gi'), replace: () => '<uuid>' },
+  {
+    // The per-install folder Claude Code makes under the temp dir, and the id of a background agent and of its output file.
+    id: 'claude-instance-dir',
+    re: /(\bclaude[\\/]+)[0-9a-f]{16}\b/gi,
+    replace: (_m, head) => head + '<instance>',
+  },
+  {
+    id: 'agent-id',
+    re: /(\bagentId\s*[:=]\s*|[\\/]tasks[\\/]+)a[0-9a-f]{16}\b/g,
+    replace: (_m, head) => head + '<agent>',
+  },
   { id: 'anthropic-key', re: /sk-ant-[A-Za-z0-9_-]{8,}/g, replace: () => '<token>' },
   { id: 'github-token', re: /gh[pousr]_[A-Za-z0-9]{16,}/g, replace: () => '<token>' },
   { id: 'bearer-token', re: /\b(Bearer\s+)[A-Za-z0-9._~+/=-]{20,}/gi, replace: (_m, head) => head + '<token>' },
@@ -90,6 +101,8 @@ export const SCAN_PATTERNS = [
     why: 'quoted working directory value',
   },
   { id: 'jdk-dir', re: /\.jdks/g, why: 'IDE managed JDK folder' },
+  { id: 'claude-instance-dir', re: /\bclaude[\\/]+[0-9a-f]{16}\b/gi, why: 'per-install folder of Claude Code under the temp directory' },
+  { id: 'agent-id', re: /(?:\bagentId\s*[:=]\s*|[\\/]tasks[\\/]+)a[0-9a-f]{16}\b/g, why: 'id of a background agent or of its output file' },
   {
     id: 'java-home-value',
     re: /JAVA_HOME\s*[=:]\s*["']?(?:[A-Za-z]:[\\/]+[^\s"']{3,}|\/[A-Za-z][^\s"'/]*\/[^\s"']+)/g,

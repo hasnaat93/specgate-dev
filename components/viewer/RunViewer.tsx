@@ -126,11 +126,11 @@ function ReadyViewer({ run }: { run: RunData }) {
         </Chips>
         <p className={s.repro} data-repro>
           <span>Reproducible with this gate version: {summarise(base)}</span>
-          {base.differs > 0 ? <LampTag state="check">gate code changed since recording</LampTag> : <LampTag state="clear">unchanged</LampTag>}
+          {base.differs > 0 ? <LampTag state="check">gate code changed since recording</LampTag> : <LampTag state="clear">every decision reproduced</LampTag>}
           {base.reasonChanged > 0 ? <span className={s.reproNote}>({base.reasonChanged} reason texts changed)</span> : null}
         </p>
         <p className={s.reproNote}>
-          This re-runs the shared gate with each call&apos;s recorded state and config. It shows the gate code did not change since the recording. It is not independent verification, and it cannot repeat the hook&apos;s file-system link check.
+          This re-runs the shared gate with each call&apos;s recorded state and config. It shows the decision rules give the same answers as when the run was made. It is not independent verification. It does not re-run the input shape check, the hook (including its file-system link check) or the Maven tests, and the plugin has changed since these runs were recorded (see the recording notes).
         </p>
 
         <details className={s.details} data-rules>
