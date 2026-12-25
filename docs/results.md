@@ -55,7 +55,7 @@ Failures first. FAIL: none in either run. Then inconclusive, then pass.
 |---|---|---|
 | All tests pass (count in "Verified on" below) | `npm test` | printed by node:test |
 | 104 gate cases, 104 passed, cases per rule | `npm run eval:gate` | prints a table, writes `evals/results/gate-eval.json` |
-| Recordings are intact: hash chain, protected-file hashes, attempt counter, scripted wording | `npm run verify:recordings` | prints one line, exits 1 on any mismatch |
+| The event trace of each recording matches its hash chain, and protected-file hashes, attempt counter and scripted wording agree with it (manifest values such as model and cost are checked for shape, not bound to the chain) | `npm run verify:recordings` | prints one line, exits 1 on any mismatch |
 | Recording attempts, phase count, cost, denies, protected files unchanged | `npm run build:data`, then `node -e "for (const r of require('./public/data/runs.json')) console.log(r.id, r.attempts, r.phases, r.costUsd, r.deniedCount, r.protectedTreeUnchanged)"` | `recordings/<id>/run.json`; checked by `node --test test/recordings.test.mjs` |
 | 35 tests, 0 failures, 9 requirements in the trace, no gaps | `node -e "const t=require('./recordings/feature-overdue/surefire.final.json').totals; const m=require('./recordings/feature-overdue/trace.json'); console.log(JSON.stringify(t), m.rows.length, m.gaps.length)"` | `recordings/feature-overdue/surefire.final.json` and `trace.json` |
 | 14 baseline tests of the sample app | `npm run sample:test` (needs JDK 21, slow) | printed by Maven |

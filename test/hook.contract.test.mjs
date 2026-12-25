@@ -271,7 +271,9 @@ test('the command in hooks.json runs from a plugin dir with a space (shell expan
 test('the project dir given as CLAUDE_PROJECT_DIR in one spelling and a tool path in another gives the same decision', () => {
   const root = projects['approved-all-tests'];
   const real = realPathOf(root);
-  const spellings = [root, real, real.replace(/\\/g, '/'), real.toUpperCase().replace(/\\/g, '/'), real.replace(/^([A-Za-z]):/, (_m, d) => `${d === d.toUpperCase() ? d.toLowerCase() : d.toUpperCase()}:`)];
+  // Upper-case and drive-letter spellings name the same folder only on a case-insensitive file system (Windows).
+  const caseAliases = process.platform === 'win32' ? [real.toUpperCase().replace(/\\/g, '/'), real.replace(/^([A-Za-z]):/, (_m, d) => `${d === d.toUpperCase() ? d.toLowerCase() : d.toUpperCase()}:`)] : [];
+  const spellings = [root, real, real.replace(/\\/g, '/'), ...caseAliases];
   for (const projectDir of spellings) {
     for (const pathForm of spellings) {
       const sep = pathForm.includes('\\') ? '\\' : '/';
