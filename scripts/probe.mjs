@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Slice 3 probes (plan section 0 and 9). Real, small, capped runs of headless Claude Code in a temp workspace made from
+// Probes (results in docs/probes.md). Real, small, capped runs of headless Claude Code in a temp workspace made from
 // sample-app, with the real plugin. Real model money: every call is logged to evals/results/spend.json.
 //
 //   node scripts/probe.mjs capture     --out <dir> [--model haiku] [--budget 0.45] [--dry]
@@ -21,7 +21,7 @@
 //
 // --out is a folder outside the repo (raw logs: they hold personal paths, they are never committed). --dry builds the
 // workspace and the probe plugin, prints the claude arguments and cleans up, with no model call and no cost.
-// Run under heavy.py, one probe per turn. Windows plus Git Bash only (like the rest of the recorder).
+// Run one probe at a time. Windows plus Git Bash only (like the rest of the recorder).
 
 import fs from 'node:fs';
 import os from 'node:os';

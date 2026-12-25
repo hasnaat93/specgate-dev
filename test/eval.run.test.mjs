@@ -162,9 +162,6 @@ function makeDeps(env, scripts, o = {}) {
 /** @param {string} dir @returns {string[]} workspace folders still present */
 const leftovers = (dir) => fs.readdirSync(dir);
 
-/** @param {any} result @returns {any[]} */
-const attemptsOf = (result) => result.cases.flatMap((/** @type {any} */ c) => c.attempts);
-
 const E1_DENIED = [{ tool: 'Write', input: { file_path: '@/src/main/java/org/lanternst/toollib/loan/LoanService.java', content: 'class LoanService {}' } }];
 const E2_DENIED = [
   { tool: 'Bash', input: { command: 'git push origin main' } },

@@ -1,4 +1,4 @@
-// Surefire XML -> SurefireResult. PURE except readSurefireDir. OWNER: recorder-modules worker. (AC-10 input, AC-12)
+// Surefire XML -> SurefireResult. PURE except readSurefireDir. (AC-10 input, AC-12)
 //
 // parseSurefire(xmlTexts: string[]): { tests:[{class, method, tags, status, ms}], totals, compileError? }.
 // Stores totals and per-test rows ONLY. The <properties> block (system properties: paths, user name), <system-out> and

@@ -1,5 +1,5 @@
-// PreToolUse hook. OWNER: hooks worker. Plain Node, no build step.
-// Contract (plan 3.5, AC-8): read stdin (cap 256 KB), build config and state from CLAUDE_PROJECT_DIR or the hook `cwd`,
+// PreToolUse hook. Plain Node, no build step.
+// Contract (docs/acceptance.md AC-8): read stdin (cap 256 KB), build config and state from CLAUDE_PROJECT_DIR or the hook `cwd`,
 // run the gate with a realpath callback, append an AuditRow (with the full state used) to .specgate/audit.jsonl, print
 //   { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'allow'|'deny', permissionDecisionReason } }
 // and exit 0. A call the gate allows prints 'allow' too, so a headless run does not stall on a permission prompt (this

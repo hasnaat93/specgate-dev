@@ -1,4 +1,4 @@
-// Stop hook. OWNER: hooks worker. Contract (AC-9): run the stop check on the workspace. If it finds gaps and the hook
+// Stop hook. Contract (AC-9): run the stop check on the workspace. If it finds gaps and the hook
 // input does not carry stop_hook_active: true, print { decision: 'block', reason: <gaps> } once; otherwise print
 // nothing and exit 0 (the second Stop call, made after the block, carries stop_hook_active: true and is allowed).
 // A crash must not trap the agent in a loop: on any internal error, or when the input cannot be read, allow

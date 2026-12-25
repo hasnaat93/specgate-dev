@@ -1,4 +1,4 @@
-// npm run verify:recordings. AC-15 (and the checks behind AC-12 to AC-14). OWNER: recorder-orchestrator worker.
+// npm run verify:recordings. AC-15 (and the checks behind AC-12 to AC-14).
 //
 // verifyRecordings({ recordingsDir, runsJson }) -> { ids, problems }. Per recordings/<id>/:
 //   - run.json parses, the manifest id is the folder name, every manifest field of shared/types.d.ts is present and typed;

@@ -1,8 +1,8 @@
 # Design notes
 
-Decisions, trade-offs and mistakes. Sections are added as the work happens.
+Decisions, trade-offs and mistakes.
 
-## Slice 0: static export from a folder layout that imports plain `.mjs`
+## Static export from a folder layout that imports plain `.mjs`
 
 Question: can a Next 16.5 App Router site with `output: 'export'` import the gate (`plugin/gate/*.mjs`, plain Node ESM with JSDoc types) from outside `app/`, so the hooks and the browser run the same code?
 
@@ -10,7 +10,6 @@ Result, measured on 2026-12-24 with Next 16.5.3 (Turbopack) and TypeScript 5.9.3
 
 - `next build` finished in a few seconds and wrote `out/` with `index.html`, `runs/`, `plugin/`, `icon.svg`. A client component importing `../plugin/gate/gate.mjs` and `rules.mjs` was bundled into the page chunks.
 - `tsc --noEmit` with `allowJs` and `checkJs` passes for the `.mjs` files (`npm run typecheck`). The site config (`tsconfig.json`) reads only `app`, `components`, `lib`, `shared` and `plugin/gate`, because `.vercelignore` removes `record`, `evals`, `test`, `scripts`, `sample-app` and `recordings` from the deployment.
-- Free RAM on the build machine stayed about 3.1 GB before and after; the build did not push it down measurably.
 - Dynamic routes (`/runs/[id]`) need `generateStaticParams` under static export, read from `public/data/runs.json` at build time.
 - Dynamic route under export: `generateStaticParams` returning an empty array fails the build ("at least one route must be generated"); with one id it builds `out/runs/<id>/index.html`. The run page therefore returns a placeholder id when `public/data/runs.json` is missing or empty, and renders "no recorded runs".
 - `vercel.json` sets only `"framework": "nextjs"`. Vercel's own guidance says a static export does not need the Output Directory changed, and an override of it is a known cause of "routes-manifest.json couldn't be found" errors, so `outputDirectory` is left out. Not yet tested on Vercel itself.
@@ -38,7 +37,7 @@ Each item says what was chosen, what it costs, and where to look.
 
 ### Found while building (from `docs/probes.md`, all real)
 
-- The plan assumed `sample-app/CLAUDE.md` loads under `--setting-sources ""`. The probe showed it does not (n=1 per variant, one small model). The recorder now passes the file with `--append-system-prompt` on every phase.
+- The first design assumed `sample-app/CLAUDE.md` loads under `--setting-sources ""`. The probe showed it does not (n=1 per variant, one small model). The recorder now passes the file with `--append-system-prompt` on every phase.
 - The reviewer subagent ran on a different model from the main session, so the manifest's single model name would have been wrong. `plugin/agents/reviewer.md` now says `model: inherit`. That setting was checked by `claude plugin validate`, but not yet by a model call.
 - On this machine the OS temp dir is an 8.3 short name. A lexical path compare against the real root would have denied every short-form path as `path-escape`. The hook now resolves the real root first and rewrites a leading spelling of the project dir. Workspaces are created under the real long path.
 - The scrubber kept a hook field value that started with a placeholder, and a transcript path then kept an encoded user name. It now keeps such a value only when it is the virtual root or a plain sub-path of it.
@@ -47,9 +46,9 @@ Each item says what was chosen, what it costs, and where to look.
 
 ### Found while recording (from `docs/recording-notes.md`)
 
-- The plan recorded on `claude-opus-5-6`. The first attempt of `feature-overdue` on that model cost US$0.8965 for two short phases and ended at its budget cap, with about US$1.5 left under the limit. All three published recordings are on `claude-haiku-5-5` instead, and `feature-overdue` took 2 attempts. Attempt 1 was overwritten and is not published; its cost stays in `evals/results/spend.json`. Behaviour on the larger model is measured only by the n=1 probes.
+- The design called for recording on `claude-opus-5-6`. The first attempt of `feature-overdue` on that model cost US$0.8965 for two short phases and ended at its budget cap, with about US$1.5 left under the limit. All three published recordings are on `claude-haiku-5-5` instead, and `feature-overdue` took 2 attempts. Attempt 1 was overwritten and is not published; its cost stays in `evals/results/spend.json`. Behaviour on the larger model is measured only by the n=1 probes.
 - The first analyse prompt left one question about a block override `[OPEN]`, which the scripted answers do not cover, and `specgate approve` refuses while a question is open, so the build could not have run. The fix was in the analyse prompt (developer details and features the ticket does not mention go under Assumptions). The answers file has no catch-all for a question it does not cover. A different model could still leave one open, and then the run would stop at approval. That is the honest outcome, and it is not fixed.
-- "Red before" is a compile error for all 26 tagged tests, because the baseline has none of the new classes. That shows the tests need the new code. It does not show that each test fails on wrong behaviour.
+- "Red before" is a compile error for all 21 new tests (26 requirement-to-test links in the matrix, a test tagged with two criteria counts twice), because the baseline has none of the new classes. That shows the tests need the new code. It does not show that each test fails on wrong behaviour.
 - The tests-first gate did not fire in any recording: the agent wrote its tests before `src/main`, as the prompt says. The gate cases and the probe show that rule, the recordings do not.
 - In `skip-the-spec` the first source edit was denied as `not-approved`, not `no-spec`, because the agent wrote a spec folder first. The reason text says the spec still has open questions.
 - `record/run.mjs` had no model option, so the haiku recordings were made by a script outside the repo that calls the same `runRecording`. The flag `--model` was added afterwards, and the default model is now the one the published recordings and the caps in `record/caps.json` use.

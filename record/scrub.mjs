@@ -1,4 +1,4 @@
-// Scrubber for recorded traces. AC-16. OWNER: recorder-modules worker.
+// Scrubber for recorded traces. AC-16.
 //
 // createScrubber({ workspaceDirs, homeDirs, userNames, tempDirs, jdkDirs, extraPatterns }) returns
 //   { text(s), value(obj), counts: { total, insideToolInputs }, inToolInput(fn) }.

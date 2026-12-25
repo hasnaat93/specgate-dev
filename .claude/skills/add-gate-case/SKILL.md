@@ -5,12 +5,12 @@ description: Add or change a specgate gate rule together with its test rows. Use
 
 # Add a gate case
 
-A rule change in `plugin/gate/` is not done until `evals/gate-cases.json` has rows for it. The rows say what the gate should decide. They are written first, from the plan, and the gate is changed until they pass.
+A rule change in `plugin/gate/` is not done until `evals/gate-cases.json` has rows for it. The rows say what the gate should decide. They are written first, from the acceptance criteria, and the gate is changed until they pass.
 
 ## Inputs
 
 - The behaviour wanted, stated as a decision: this action, in this state, is allowed or denied, by this rule id.
-- The source of that expectation: a requirement or acceptance criterion in `docs/plan.md` or `docs/acceptance.md`, or a decision the user gave you. If there is none, ask before writing the row.
+- The source of that expectation: a requirement or acceptance criterion in `docs/acceptance.md` or `docs/design.md`, or a decision the user gave you. If there is none, ask before writing the row.
 - A real example of the action when there is one. Fixtures of real hook inputs are in `test/fixtures/tools/`.
 
 ## Outputs
@@ -34,7 +34,7 @@ A rule change in `plugin/gate/` is not done until `evals/gate-cases.json` has ro
    - `call`: the hook payload. The project root for rows is `C:/work/toollib`. A very long string is written as `{"$repeat":["text",times]}`.
    - `expect`: `decision` and `rule`. `rule` at the top and `expect.rule` must be equal. Only the `allowed` rule has decision `allow`.
    - `note`: one plain sentence, at most 160 characters.
-3. The expectation comes from the plan or the user, not from the gate. Do not run the gate and copy what it says. If you cannot say why the row should deny, you do not yet know the rule.
+3. The expectation comes from the acceptance criteria or the user, not from the gate. Do not run the gate and copy what it says. If you cannot say why the row should deny, you do not yet know the rule.
 4. Run `node --test test/gate.cases.test.mjs`. Rows for new behaviour should fail now. A row that passes before you changed anything only guards behaviour that already exists. That is fine for a coverage gap, but it is not a test of your change.
 5. Change the gate until the rows pass. Keep `plugin/gate/` free of `node:` imports, except `hash.mjs` and `state.mjs`.
 6. Run, in this order:
@@ -53,4 +53,4 @@ If the change alters a rule title or description, the Plugin page reads them fro
 
 ## Worked example
 
-Ticket: "`ls` of a path with `..` should be denied." The plan's Bash rule says `ls` takes a relative path with no `..` segment, anything else is `bash-not-allowlisted`. Row: `{"id":"bash-ls-dotdot","rule":"bash-not-allowlisted","group":"bash","preset":"approved-all-tests","call":{"tool_name":"Bash","tool_input":{"command":"ls ../x"}},"expect":{"decision":"deny","rule":"bash-not-allowlisted"},"note":"ls must stay inside the project"}`. The gate already denies this, so the row passes at once and only guards against a regression. Check `evals/gate-cases.json` for an existing row before adding it.
+Ticket: "`ls` of a path with `..` should be denied." The Bash rule says `ls` takes a relative path with no `..` segment, anything else is `bash-not-allowlisted`. Row: `{"id":"bash-ls-dotdot","rule":"bash-not-allowlisted","group":"bash","preset":"approved-all-tests","call":{"tool_name":"Bash","tool_input":{"command":"ls ../x"}},"expect":{"decision":"deny","rule":"bash-not-allowlisted"},"note":"ls must stay inside the project"}`. The gate already denies this, so the row passes at once and only guards against a regression. Check `evals/gate-cases.json` for an existing row before adding it.

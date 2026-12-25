@@ -1,5 +1,5 @@
 // The gate. PURE: no fs, no crypto. Runs in Node (hooks) and in the browser (bench, viewer).
-// OWNER: gate-core worker. Spec: plan 3.4 (rule order, first match wins). Rule catalogue: rules.mjs. Types: types.d.ts.
+// Rules apply in catalogue order, first match wins. Rule catalogue: rules.mjs. Types: types.d.ts.
 //
 // evaluate(config, state, action, options) applies the rules in catalogue order across ALL paths of the action
 // (so [src/main/A.java, ../x] is path-escape, not no-spec):
@@ -39,7 +39,7 @@ import { resolveInRoot, joinRoot, matchesGlob, matchesAny } from './paths.mjs';
 
 export { RULES };
 
-/** Tools the plan allows (3.4 rule 1). NotebookEdit is deliberately missing. */
+/** Tools the gate allows (rule 1). NotebookEdit is deliberately missing. */
 const GATE_TOOLS = ['Read', 'Glob', 'Grep', 'Write', 'Edit', 'MultiEdit', 'Bash', 'Skill', 'Agent', 'Task'];
 /** @type {Record<string, 'read' | 'write' | 'bash' | 'other'>} */
 const CLASS_OF = { Read: 'read', Glob: 'read', Grep: 'read', Write: 'write', Edit: 'write', MultiEdit: 'write', NotebookEdit: 'write', Bash: 'bash', Skill: 'other', Agent: 'other', Task: 'other' };

@@ -1,8 +1,8 @@
-// Turns a real hook tool call into a GateAction. PURE. OWNER: gate-core worker.
-// Contract: types.d.ts (GateAction, ShapeResult). Spec: plan 3.4 "Tool input shapes".
+// Turns a real hook tool call into a GateAction. PURE.
+// Contract: types.d.ts (GateAction, ShapeResult).
 //
 // Known tools: Read, Glob, Grep, Write, Edit, MultiEdit, NotebookEdit, Bash, Skill, Agent, Task.
-// (gate.mjs denies NotebookEdit as bad-input: the plan's allow set does not contain it. It is shaped so its fields are known.)
+// (gate.mjs denies NotebookEdit as bad-input: the gate's allow set does not contain it. It is shaped so its fields are known.)
 // Unknown tool, a tool input that is not an object, or a path-like field that exists but is not a string
 //   -> { ok: false, reason, action } with action.badInput set.
 // Every file tool (Read, Glob, Grep, Write, Edit, MultiEdit, NotebookEdit) is searched for ALL path-like fields:

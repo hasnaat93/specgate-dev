@@ -1,4 +1,4 @@
-// record/claude.mjs: the flag list (plan 3.6), the child environment, and the spend ledger. No real claude call, no spend.
+// record/claude.mjs: the flag list, the child environment, and the spend ledger. No real claude call, no spend.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import { buildPhaseArgs, childEnv, appendSpend, freeRamGb, runProcess, runClaude
 
 const PLUGIN = path.join(os.tmpdir(), 'dir with space', 'plugin');
 
-test('buildPhaseArgs gives exactly the flags of plan 3.6, in order', () => {
+test('buildPhaseArgs gives exactly the documented flags, in order', () => {
   assert.deepEqual(buildPhaseArgs({ plugin: PLUGIN, model: 'claude-opus-5-6', effort: 'low', maxBudgetUsd: 1.6 }), [
     '-p',
     '--plugin-dir', PLUGIN,
@@ -37,7 +37,7 @@ test('buildPhaseArgs: the setting-sources value is an empty argument, the plugin
 
 test('buildPhaseArgs: flags that must not be there, and the ones that must', () => {
   const args = buildPhaseArgs({ plugin: PLUGIN, model: 'm', effort: 'low', maxBudgetUsd: 0.5 });
-  // skills do not load with it (plan section 0)
+  // skills do not load with it (docs/probes.md)
   assert.ok(!args.includes('--disable-slash-commands'));
   // no way to skip the permission system, no session file, no MCP outside the plugin
   assert.ok(!args.includes('--dangerously-skip-permissions'));

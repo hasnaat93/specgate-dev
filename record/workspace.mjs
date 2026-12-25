@@ -1,4 +1,4 @@
-// Temp workspace helpers for the recorder and the eval runner. Node fs + git. OWNER: recorder-modules worker.
+// Temp workspace helpers for the recorder and the eval runner. Node fs + git.
 //
 // makeWorkspace(sampleAppDir, { tmpRoot }): copy sample-app (without target, node_modules, specs/<feature> folders,
 //   .specgate/approvals.json and audit.jsonl) into a new folder under the OS temp dir named "specgate ws <random>" (the space

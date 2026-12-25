@@ -1,4 +1,4 @@
-// npm run build:data. OWNER: recorder-orchestrator worker. Plan 5 (screens) and shared/types.d.ts.
+// npm run build:data. Types: shared/types.d.ts.
 //
 // Reads ONLY real files under --root (default: the repo) and writes public/data/ under --out (default <root>/public/data):
 //   runs.json   RunSummary[] from recordings/*/run.json, in the order feature-overdue, skip-the-spec, ambiguous-request, then

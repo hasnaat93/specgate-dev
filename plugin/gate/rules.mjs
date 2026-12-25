@@ -13,14 +13,9 @@ export const RULES = [
   { id: 'no-spec', order: 6, title: 'No spec yet', description: 'A write to source or tests while nothing exists under specs/.' },
   { id: 'not-approved', order: 7, title: 'Spec not approved', description: 'A write to source or tests while a feature spec has no approval on record.' },
   { id: 'approval-stale', order: 7, title: 'Approval is stale', description: 'The spec or acceptance text changed after it was approved, so the approval no longer matches.' },
-  { id: 'risky-test-content', order: 8, title: 'Risky test content', description: 'A test that spawns processes or writes files. A pattern filter, not containment: it stops the obvious cases only.' },
-  { id: 'tests-first', order: 9, title: 'Tests come first', description: 'A write to Java source under src/main before every approved acceptance criterion has a tagged test.' },
+  { id: 'risky-test-content', order: 8, title: 'Risky test content', description: 'A test under src/test that spawns processes or writes files. A pattern filter, not containment: it stops the obvious spellings only, and src/main is not scanned.' },
+  { id: 'tests-first', order: 9, title: 'Tests come first', description: 'A write to Java source under src/main before every approved acceptance criterion has a tagged test. It checks that a tagged test exists, not that it asserts anything.' },
   { id: 'allowed', order: 10, title: 'Allowed', description: 'No rule matched. Includes specs/, tests after approval, and read-only tools.' },
 ];
 
 export const RULE_IDS = RULES.map((r) => r.id);
-
-/** @param {string} id @returns {import('./types.js').RuleInfo | undefined} */
-export function ruleInfo(id) {
-  return RULES.find((r) => r.id === id);
-}

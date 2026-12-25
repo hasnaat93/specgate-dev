@@ -1,4 +1,4 @@
-// INDEPENDENT feature-state derivation (AC-20b). OWNER: recorder-modules worker.
+// INDEPENDENT feature-state derivation (AC-20b).
 // This file deliberately imports nothing from plugin/gate. Parsing, normalisation, hashing and test-tag scanning are written
 // again here, from the documented file formats only, so that a bug in the gate's own loader shows up as a mismatch.
 //
@@ -147,7 +147,7 @@ function lintAndIds(specText, acText) {
  * Removes comments but keeps string contents (tag values live in strings). @param {string} src
  */
 function stripComments(src) {
-  return src.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|("(?:\\.|[^"\\\n])*")|('(?:\\.|[^'\\\n])*')/g, (m, dq, sq) => dq ?? sq ?? ' ');
+  return src.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\/|("(?:\\.|[^"\\\n])*")|('(?:\\.|[^'\\\n])*')/g, (_m, dq, sq) => dq ?? sq ?? ' ');
 }
 
 /** @param {string} src @param {number} open index of "(" @returns {number} index just after the matching ")" */

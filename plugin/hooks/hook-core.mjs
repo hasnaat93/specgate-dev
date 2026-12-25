@@ -1,5 +1,5 @@
 // Shared hook logic: project root, realpath callback, one gate call with audit row, Stop check.
-// OWNER: hooks worker. Plain Node (no build step). Loaded by pretool.mjs and stop.mjs with a dynamic import() inside
+// Plain Node (no build step). Loaded by pretool.mjs and stop.mjs with a dynamic import() inside
 // their try block (a failing static import would exit 1, and a hook that exits 1 lets the tool call PROCEED), and by
 // `specgate check` (plugin/bin/specgate.mjs).
 //

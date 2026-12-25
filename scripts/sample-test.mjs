@@ -1,7 +1,7 @@
 // npm run sample:test
 // Runs the sample app's baseline tests the way a recorded run does: from a throwaway copy whose path contains a space,
 // offline, with JAVA_HOME set only in the child's environment. Asserts exit 0 and exactly EXPECTED_TESTS tests in the
-// surefire reports. Heavy (about a minute, JVM plus Maven): run it through heavy.py, one at a time.
+// surefire reports. Heavy (about a minute, JVM plus Maven): run it alone.
 import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, chmodSync } from 'node:fs';
 import { freemem, tmpdir } from 'node:os';

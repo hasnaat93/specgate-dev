@@ -1,4 +1,4 @@
-// Parsers and lint for spec.md and acceptance.md. PURE. OWNER: spec-state worker. Types: types.d.ts.
+// Parsers and lint for spec.md and acceptance.md. PURE. Types: types.d.ts.
 //
 // FILE FORMATS (the templates in plugin/templates/ are the canonical examples; the skills teach the same format):
 //

@@ -1,7 +1,7 @@
-// Deterministic gate eval (plan section 6, AC-3 to AC-7). No model, no network, no disk reads except the case file.
+// Deterministic gate eval (AC-3 to AC-7 in docs/acceptance.md). No model, no network, no disk reads except the case file.
 // `npm run eval:gate`: runs every row of evals/gate-cases.json through the real gate and writes evals/results/gate-eval.json.
 //
-// Row format: shared/types.d.ts GateCase. The expected decision and rule are written in the case file from the plan,
+// Row format: shared/types.d.ts GateCase. The expected decision and rule are written in the case file from the acceptance criteria,
 // never copied from gate output. This script only compares.
 //
 // Two things in the case file are not plain hook payloads:

@@ -1,4 +1,4 @@
-// Traceability matrix and Stop-hook check. PURE. OWNER: spec-state worker. Types: types.d.ts (TraceMatrix and friends).
+// Traceability matrix and Stop-hook check. PURE. Types: types.d.ts (TraceMatrix and friends).
 //
 // scanTestTags(sources): for each { path, text } of a Java test file, find test methods (@Test, @ParameterizedTest,
 //   @RepeatedTest) together with their @Tag("AC-n") annotations (class-level tags apply to every method). Returns

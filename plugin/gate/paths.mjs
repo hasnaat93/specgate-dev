@@ -1,5 +1,5 @@
 // Path normalisation. PURE (no fs, no node:path): runs in Node and in the browser.
-// OWNER: gate-core worker. Contract: plugin/gate/types.d.ts (PathResult).
+// Contract: plugin/gate/types.d.ts (PathResult).
 //
 // resolveInRoot(root, raw):
 //   backslash -> slash; drive letter case folded; any `%` rejected (percent-encoding, %VAR%); `.` and `..` collapsed

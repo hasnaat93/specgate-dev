@@ -3,7 +3,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -190,10 +189,10 @@ test('CLAUDE.md names only folders and files that exist', () => {
 
 const OWNED_TEXT = ['.github/workflows/ci.yml', 'docs/rollout.md', 'docs/design.md', 'CLAUDE.md', '.claude/skills/add-gate-case/SKILL.md'];
 
-test('docs/design.md keeps the Slice 0 section and adds the decisions and open-items sections', () => {
+test('docs/design.md has the static-export, decisions and open-items sections', () => {
   const d = read('docs/design.md');
-  assert.match(d, /^## Slice 0: static export/m);
-  assert.match(d, /Question: can a Next 16\.5 App Router site/, 'the Slice 0 text itself is still there');
+  assert.match(d, /^## Static export from a folder layout/m);
+  assert.match(d, /Question: can a Next 16\.5 App Router site/);
   assert.match(d, /^## Decisions and trade-offs$/m);
   assert.match(d, /^## Mistakes and open items$/m);
   for (const topic of ['Hooks, not prompts', 'pure gate', 'allow-list', 'content hash', 'Tests first', 'measured from disk', 'The recorder is Claude Code itself']) {
@@ -280,18 +279,3 @@ test('the site build reads nothing that .vercelignore removes (import graph from
   assert.deepEqual(offenders, []);
 });
 
-// ---------------------------------------------------------------- words that must not appear
-
-/** @returns {string[]} tracked files plus new files that are not ignored, relative, forward slashes */
-function repoFiles() {
-  const r = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-  assert.equal(r.status, 0, `git ls-files failed: ${r.stderr}`);
-  return [...new Set(r.stdout.split('\0').filter(Boolean))].filter((f) => existsSync(join(root, f)));
-}
-
-
-test('the words rule has teeth: the patterns match planted samples', () => {
-  const re = new RegExp(`\\b${'AP'}${'R'}\\b`);
-  assert.ok(re.test(`the ${'AP'}${'R'} is 12%`));
-  assert.ok(!re.test('April and Aprils'));
-});

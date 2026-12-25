@@ -4,7 +4,7 @@ Invented Spring Boot service for the Lantern Street Tool Library (members, tools
 
 ## Build and test
 
-- Run all tests: `./mvnw -q test` (offline is fine: `./mvnw -o -q test`). The baseline has 14 tests, all green.
+- Run all tests: `./mvnw -q test` (offline is fine: `./mvnw -q -o test`; keep the flags in that order, the gate allows only that spelling). The baseline has 14 tests, all green.
 - Only the Maven wrapper commands `test`, `test-compile` and `verify` are allowed in this repo, with optional `-q`, `-o` and `-Dtest=<Class>`.
 
 ## Layout

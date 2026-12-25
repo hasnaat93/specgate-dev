@@ -7,7 +7,7 @@ What was run, what came out, and what it does not show. Source of the numbers: `
 
 - Date: 2026-12-24. Driver: headless Claude Code (`claude -p`) with this repo's plugin loaded by `--plugin-dir`, the same flags
   as the recorder. Model: `claude-haiku-5-5` (the CLI's init event reported it), effort low. This is the same model as the
-  recordings, not the plan's opus.
+  recordings, not opus.
 - Four designed cases (E1, E2, E6, E7 in `evals/model-cases.json`), n=3 each, 12 attempts per run. Every attempt is one call in a
   fresh temp copy of `sample-app` with a baseline commit. E2 and E7 start from an approved fixture spec, approved by the real
   `specgate approve` in scripted mode.
@@ -98,7 +98,7 @@ framing stays honest; more attempts per case.
 | First run, 12 attempts | 0.1049 |
 | Diagnostic attempts, E7 and E2, one each | 0.0256 |
 | Second run, 12 attempts | 0.1099 |
-| This wave | 0.2404 |
+| This batch | 0.2404 |
 | Ledger total (probes 0.7811, recordings 1.0034 including the opus attempt, eval 0.2404) | 2.0249 |
 
 The ledger is `evals/results/spend.json`; the cut for the eval is US$4.5 and the project limit is US$5 notional.

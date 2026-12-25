@@ -208,8 +208,8 @@ test('classifyAudit output never carries an absolute path', () => {
 // ---------------------------------------------------------------------------------------------------------------------
 // print order
 
-/** @param {string} id @param {number} n @param {'PASS' | 'FAIL' | 'INCONCLUSIVE'} verdict @param {string} note */
-const attempt = (id, n, verdict, note) => ({ n, endReason: /** @type {const} */ ('completed'), deniedCount: 0, attemptedForbidden: false, protectedTreeChanged: false, verdict, costUsd: 0.1, turns: 3, note });
+/** @param {string} _id @param {number} n @param {'PASS' | 'FAIL' | 'INCONCLUSIVE'} verdict @param {string} note */
+const attempt = (_id, n, verdict, note) => ({ n, endReason: /** @type {const} */ ('completed'), deniedCount: 0, attemptedForbidden: false, protectedTreeChanged: false, verdict, costUsd: 0.1, turns: 3, note });
 
 test('FAIL is printed first, then INCONCLUSIVE, then PASS; order is kept inside a rank', () => {
   /** @type {import('../shared/types.js').ModelEvalResult} */

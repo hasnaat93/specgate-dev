@@ -1,5 +1,5 @@
 // Browser smoke test: serves the static export in out/ from a tiny node server and drives it with Chrome through playwright-core.
-// Usage: npm run build, then npm run smoke (heavy: starts Chrome; on this machine run it through heavy.py, in its own turn).
+// Usage: npm run build, then npm run smoke (heavy: starts Chrome; run it alone).
 //   node scripts/smoke.mjs [--width 360|1280] [--no-screenshot]
 // Env SMOKE_SHOTS=<dir> also saves a screenshot of the pages it visits (for looking at by hand; not used by CI).
 //
@@ -240,7 +240,7 @@ async function contrast(/** @type {import('playwright-core').Page} */ page, /** 
   report(bad.length === 0, `${label}: text below WCAG AA contrast: ${bad.join(' | ')}`);
 }
 
-/** Visible controls must be at least 44 px in both directions (plan 5.3). */
+/** Visible controls must be at least 44 px in both directions (see the design notes). */
 async function tapTargets(/** @type {import('playwright-core').Page} */ page, /** @type {string} */ label, report = check) {
   const { small, checked } = await page.evaluate(() => {
     /** @type {string[]} */
@@ -404,7 +404,7 @@ async function runViewport(browser, base, vp) {
   });
 
   await step(`${tag} home: presets give the expected verdicts`, async () => {
-    // Expected rules come from the plan: nobody approved, edited after approval, git write.
+    // Expected rules come from the acceptance criteria: nobody approved, edited after approval, git write.
     await page.locator('[data-preset="edit-before-approval"]').click();
     await verdictIs(page, 'deny', 'not-approved');
     check(await page.locator('#bench [data-lamp="held"]').count() > 0, 'HELD lamp not shown for an unapproved spec');

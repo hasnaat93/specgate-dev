@@ -111,8 +111,8 @@ export const RECORDING_ONLY_PATTERNS = [
   { id: 'surefire-properties', re: /<properties>|<property\s/g, why: 'surefire properties block in a recording' },
 ];
 
-/** Files the repo scan skips: this file (holds the literals) and the plan (describes them). */
-export const SCAN_EXCLUDE = ['test/scrub.patterns.mjs', 'docs/plan.md'];
+/** Files the repo scan skips: this file holds the planted literals. */
+export const SCAN_EXCLUDE = ['test/scrub.patterns.mjs'];
 
 /** Invented identity for planted samples. Never a real person. */
 export const FAKE = {

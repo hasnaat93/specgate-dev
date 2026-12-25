@@ -1,4 +1,4 @@
-// Approval binding. PURE (hashing is injected). OWNER: spec-state worker.
+// Approval binding. PURE (hashing is injected).
 //
 // normaliseForHash(text): CRLF -> LF, strip trailing spaces and tabs on every line, strip trailing blank lines,
 //   exactly one final "\n". Leading BOM removed. Nothing else (case and inner spacing matter).

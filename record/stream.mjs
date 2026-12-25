@@ -1,10 +1,10 @@
-// stream-json parser and event hash chain. PURE. OWNER: recorder-modules worker.
+// stream-json parser and event hash chain. PURE.
 //
 // parseStream(lines, { phase, startIndex, endReasonIfNoResult }): each line is one JSON event from
 // `claude -p --output-format stream-json --verbose`. Returns
 //   { events (RunEvent without prev/hash), endReason, usage, costUsd, numTurns, durationMs, omittedCounts, endNote? }.
 //
-// Mapping, from real probe output of the CLI (see needsFromLead in the worker report for what is still unverified):
+// Mapping, from real probe output of the CLI:
 //   assistant text block              -> assistant_text
 //   assistant tool_use block          -> tool_use   (de-duplicated by tool_use id)
 //   user tool_result block            -> tool_result (isError from is_error; a text that starts with "PreToolUse:" is an

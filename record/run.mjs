@@ -1,4 +1,4 @@
-// Recorder orchestrator (plan 3.6, 3.7, 3.8). Usage: node record/run.mjs <feature-overdue|skip-the-spec|ambiguous-request>
+// Recorder orchestrator. Usage: node record/run.mjs <feature-overdue|skip-the-spec|ambiguous-request>
 //   [--again] [--no-claude-md]
 // Drives the real Claude Code CLI in a temp copy of sample-app, one headless call per phase, and writes
 // recordings/<run-id>/{run.json, diff.patch, surefire.baseline.json, surefire.final.json, trace.json, files/*}.
@@ -8,7 +8,7 @@
 // real claude, the real Maven and the real repo paths are chosen, and only the CLI main calls it. runRecording never falls
 // back to a real claude: a missing `deps.claude` is an error, so a typo in a test cannot start a paid run.
 //
-// STEPS (all in order, see plan 3.6)
+// STEPS (all in order)
 //   1  refuse to overwrite an existing recording unless `--again` was given; refuse to start when the spend ledger is
 //      already at the limit; bump the attempt counter in record/runs.json (a failed attempt keeps its bump and writes no
 //      recording, so the counter may be higher than the latest recording's attemptsForThisRun, never lower); then check

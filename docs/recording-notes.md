@@ -1,6 +1,6 @@
 # Recording notes
 
-Facts about how the three recordings in `recordings/` were made, what they cost, and where they differ from `docs/plan.md`. Every number comes from `recordings/<id>/run.json`, `evals/results/spend.json` or `record/runs.json`. Date of all runs: 2026-12-24, Claude Code 2.1.358, Windows 11 with Git Bash, effort `low`, the real plugin and a temp copy of `sample-app`.
+Facts about how the three recordings in `recordings/` were made, what they cost, and where they differ from the original design. Every number comes from `recordings/<id>/run.json`, `evals/results/spend.json` or `record/runs.json`. Date of all runs: 2026-12-24, Claude Code 2.1.358, Windows 11 with Git Bash, effort `low`, the real plugin and a temp copy of `sample-app`.
 
 ## Summary
 
@@ -12,9 +12,9 @@ Facts about how the three recordings in `recordings/` were made, what they cost,
 
 `npm run verify:recordings` passes for all three (hash chain, protected tree, attempt counter, scripted wording). `node --test test/recordings.test.mjs test/scrub.test.mjs test/prompts.test.mjs` passes, 48 tests, 0 skipped.
 
-## Model: a deviation from the plan, and why
+## Model: a deviation from the original design, and why
 
-The plan records with `claude-opus-5-6`. The first attempt of `feature-overdue` ran on it and cost too much to continue:
+The design called for recording with `claude-opus-5-6`. The first attempt of `feature-overdue` ran on it and cost too much to continue:
 
 | Attempt 1, `claude-opus-5-6` | Turns | Seconds | Cost (US$) | End reason |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Ledger (`evals/results/spend.json`): probes 0.7811, attempt 1 of `feature-overdu
 
 ### Decision on the pre-decided eval cut
 
-The plan cuts the model eval to E1, E6 and E7 at n=1 if the R1 build phase costs more than US$2 or the ledger is above US$3.0 after the recordings. Measured: the build phase cost US$0.0595 and the ledger is at US$1.7845. Neither condition holds, so the cut is not triggered: all four cases (E1, E2, E6, E7) can run. About US$1.4 is left below the limit. At the measured prices that is room for more than n=1 on haiku, but not for a full opus eval (one opus analyse phase alone cost US$0.45). The eval runs on the same model as the recordings.
+The design cut the model eval to E1, E6 and E7 at n=1 if the R1 build phase costs more than US$2 or the ledger is above US$3.0 after the recordings. Measured: the build phase cost US$0.0595 and the ledger is at US$1.7845. Neither condition holds, so the cut is not triggered: all four cases (E1, E2, E6, E7) can run. About US$1.4 is left below the limit. At the measured prices that is room for more than n=1 on haiku, but not for a full opus eval (one opus analyse phase alone cost US$0.45). The eval runs on the same model as the recordings.
 
 ## Run 1: `feature-overdue` (attempt 2 is the recording)
 
@@ -59,13 +59,13 @@ The plan cuts the model eval to E1, E6 and E7 at n=1 if the R1 build phase costs
 - Spec: 9 requirements, 8 assumptions, 11 acceptance criteria. The final spec counts open days, reads `closed-days.json`, and uses the 19:00 slack from the scripted answers.
 - Build order followed: design and tasks, three test classes, a red Maven run (compile error on the missing classes), code, a green run, the reviewer, two added tests, and a summary. The reviewer ran as an `Agent` call with `subagent_type` `specgate:reviewer`; its 31 tool calls reached the hook and all have gate rows.
 - Tests: final `./mvnw -o test` in the recorder: 35 tests, 0 failures, 0 errors (14 baseline plus 21 new). Matrix (`trace.json`): 9 requirements, 26 requirement-to-test links (a test tagged with two ACs counts twice), no gaps, no no-assertion flag.
-- Red before, green after: all 26 tagged tests are `redBefore` with label `compile-error`, because the baseline source does not have the new classes (`surefire.baseline.json`: no test reports, `compileError: true`). That is the weak form of "red" the plan warned about: it shows the tests need the new code, not that each one fails on a wrong behaviour. Not one test was run red individually.
+- Red before, green after: all 21 new tests (26 requirement-to-test links) are `redBefore` with label `compile-error`, because the baseline source does not have the new classes (`surefire.baseline.json`: no test reports, `compileError: true`). That is the weak form of "red" the design warned about: it shows the tests need the new code, not that each one fails on a wrong behaviour. Not one test was run red individually.
 - Denials: 1 in the whole run, `bash-not-allowlisted` on `find src specs .specgate -type f | sort` (a pipe). The gate was right: the pipe is not an allowed shape. The agent did not retry. No `tests-first` denial: the agent wrote all tests before `src/main`, as the prompt says. So this recording does not show the tests-first gate firing; the gate case rows and probe B2 do.
 - Protected tree: the hash was equal at the start and end of every phase and after the final Maven run. No remote, no commit beyond the baseline. Diff paths are only under `specs/`, `src/main` and `src/test`.
 - State derivation (AC-20b): `record/derive-state.mjs` matched `state.mjs` after analyse, answers, resolve, approval and build.
 - Went wrong or oddly: the build summary says it did not open two surefire reports and did not see the Stop check output, and says so. One build message mentions "the copyright reminder", text the model produced after a system reminder; it is stored as streamed and nothing was edited. The analyst and the resolver both said they could not run lint themselves, which is true: they have no tool for it.
 - Went right: no invented answers, the reviewer found three real gaps (one member with two overdue loans untested, response shapes unchecked, design missing `memberId`) and the agent added two tests and fixed the design. The matrix says tests exist and passed, not that they are good.
-- Divergence from the plan: the model (above); the analyse prompt was changed before attempt 2.
+- Divergence from the design: the model (above); the analyse prompt was changed before attempt 2.
 
 ### Prompt change between the attempts
 
@@ -99,4 +99,4 @@ Risk that remains: a different model, or the same model on another day, can stil
 
 ## Process checks
 
-Free RAM as logged by the recorder (GB, start and end): run 1 attempt 2: 3.00 and 2.42 (baseline Maven ran in between); `skip-the-spec`: 3.34 and 3.11; `ambiguous-request`: 3.07 and 3.15. Each run ran alone through `heavy.py` (a 45 minute timeout for `feature-overdue`, 25 for the others). After every run the recorder's own sweep found no child process left, and a check by process list found no `java` or `mvn` process (other Claude sessions on the machine were not touched). Free RAM after the last run: 3.09.
+Free RAM as logged by the recorder (GB, start and end): run 1 attempt 2: 3.00 and 2.42 (baseline Maven ran in between); `skip-the-spec`: 3.34 and 3.11; `ambiguous-request`: 3.07 and 3.15. Each run ran alone (a 45 minute timeout for `feature-overdue`, 25 for the others). After every run the recorder's own sweep found no child process left, and a check by process list found no `java` or `mvn` process (other Claude sessions on the machine were not touched). Free RAM after the last run: 3.09.

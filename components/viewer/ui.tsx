@@ -1,5 +1,5 @@
 'use client';
-// Shared pieces for the run viewer and the Plugin page. Lamp states are shape plus word plus colour (plan 5.3):
+// Shared pieces for the run viewer and the Plugin page. Lamp states are shape plus word plus colour:
 // HELD = filled square (red), CLEAR = outlined square with a tick (green), CHECK = square split on the diagonal (amber).
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
 import s from './ui.module.css';
@@ -52,10 +52,6 @@ export function Chip({ label, children, title }: { label: string; children: Reac
 
 export function Mono({ children }: { children: ReactNode }) {
   return <span className={s.mono}>{children}</span>;
-}
-
-export function SrOnly({ children }: { children: ReactNode }) {
-  return <span className={s.srOnly}>{children}</span>;
 }
 
 export function Notice({ kind = 'empty', title, children, onRetry }: { kind?: 'empty' | 'error' | 'check'; title?: string; children?: ReactNode; onRetry?: () => void }) {

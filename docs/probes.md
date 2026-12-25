@@ -1,6 +1,6 @@
-# Probes (plan slice 3)
+# Probes
 
-Small, capped runs of the real Claude Code CLI against the real plugin, to check the plan's assumptions before the
+Small, capped runs of the real Claude Code CLI against the real plugin, to check design assumptions before the
 recorder relies on them. Script: `scripts/probe.mjs`. Every call is logged in `evals/results/spend.json`. All probes ran
 on 2026-12-24, Windows 11 plus Git Bash, Claude Code 2.1.358, one run each (n=1). Raw logs hold personal paths and stay
 outside the repo; the fixtures in `test/fixtures/tools/` and `test/fixtures/hooks/` are the scrubbed captures.
@@ -39,7 +39,7 @@ Decision:
 
 Probe A used a cheaper model on purpose: the hook input shape does not depend on the model. Costs are the `total_cost_usd`
 of each result event. Every probe ran in a fresh workspace copied from `sample-app` with the real plugin, under
-`heavy.py`, one at a time; the claude process tree was killed and checked by `runProcess`, and the workspaces and the
+one at a time; the claude process tree was killed and checked by `runProcess`, and the workspaces and the
 plugin copy (path with a space) were deleted afterwards.
 
 ## Answers
@@ -120,7 +120,7 @@ Decision rule: see above, written before the runs.
   trivial assertions. `AC-1` and `AC-3` tests were flagged `noAssertion` by the trace heuristic, which is a false
   positive: they call a private helper in the same class that holds the `andExpect` calls. The test-first skill now says
   to keep the assertion call inside the test method; the trace heuristic itself (not changed here) still does not follow
-  helper methods. Reported to the lead.
+  helper methods. Reported in the notes.
 
 Both runs completed with no loop and no placeholder test, so by the rule the mode stays `all`. What this does not show:
 other models, longer specs, a model that has written some tests and then edits main, or a denial when the recorder's
@@ -148,7 +148,7 @@ old_string, new_string, replace_all}`, `Glob {pattern, path?}`, `Grep {pattern, 
 - The raw hook logs from the probes held the user's home path and session ids. They are not in the repo. The fixtures'
   `transcript_path` and `scratchpad_dir` are replaced by `<redacted>` after scrubbing: the scrubber keeps a sensitive-key
   value that starts with a placeholder, and `transcript_path` still held an encoded user name after the home folder was
-  replaced. That is a gap in `record/scrub.mjs` (reported to the lead); recordings do not store hook stdin, so it does not
+  replaced. That is a gap in `record/scrub.mjs` (reported in the notes); recordings do not store hook stdin, so it does not
   reach a recording today.
 - The stream parser's fixtures for a subagent were hand-written; this run's stream (with a real subagent) was not used to
   re-check the parser, the raw stream is not kept in the repo.

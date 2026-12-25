@@ -1,4 +1,4 @@
-// Hand-written tool inputs (not captured fixtures: those come with the hook probes in a later wave).
+// Hand-written tool inputs (not captured fixtures).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { toAction, ALLOWED_TOOLS } from '../plugin/gate/shapes.mjs';

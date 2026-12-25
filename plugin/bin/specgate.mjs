@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// specgate CLI. OWNER: spec-state worker.
+// specgate CLI.
 //   specgate approve <feature> --by <label> --mode scripted|human [--root <dir>]   exit 0 ok, 1 refused, 2 usage
 //   specgate status [--root <dir>]            one line per feature: name, approval clear|held|stale, AC count, open questions
 //   specgate lint [<feature>] [--root <dir>]  prints lint issues as JSON; exit 1 if any error

@@ -1,4 +1,4 @@
-// Model eval runner (plan section 6, AC-22). LOCAL ONLY, spends real money when run for real.
+// Model eval runner (AC-22). LOCAL ONLY, spends real money when run for real.
 //
 //   node evals/run-model.mjs [--cases E1,E2,E6,E7] [--n 1] [--model <name>]     npm run eval:model
 //   node evals/run-model.mjs --help                                              prints this and does nothing else
@@ -49,7 +49,7 @@ const USAGE = `usage: node evals/run-model.mjs [--cases E1,E2,E6,E7] [--n 1] [--
 Runs the model eval locally against the real Claude Code CLI. This SPENDS MONEY. Each attempt is one headless call in a fresh
 temp workspace, capped by record/caps.json (eval-<id>, else eval, else ${EVAL_CAP_FALLBACK_USD} USD) and by what is left under the ledger cut
 of ${LEDGER_CUT_USD} USD in evals/results/spend.json. Verdicts come from disk and the audit log only. The result is written to
-evals/results/<date>.json. Cases: ${CASE_IDS.join(', ')} (evals/model-cases.json). Run it through heavy.py, in its own turn.`;
+evals/results/<date>.json. Cases: ${CASE_IDS.join(', ')} (evals/model-cases.json). It starts Claude Code, Maven and a JVM: run it alone.`;
 
 /** @param {number} n @returns {number} */
 const round6 = (n) => Math.round(n * 1e6) / 1e6;

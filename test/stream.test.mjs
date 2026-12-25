@@ -1,4 +1,4 @@
-// Stream-json parser and hash chain (plan 6, "Stream-json parser test"). Fixtures in test/fixtures/streams are synthetic.
+// Stream-json parser and hash chain (stream-json parser test). Fixtures in test/fixtures/streams are synthetic.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

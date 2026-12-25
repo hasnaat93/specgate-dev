@@ -1,5 +1,5 @@
-// Deterministic gate cases (plan section 6, AC-3 to AC-7): every row of evals/gate-cases.json is one subtest.
-// The expected values in the case file are written from the plan; this test only compares them with the gate.
+// Deterministic gate cases (AC-3 to AC-7): every row of evals/gate-cases.json is one subtest.
+// The expected values in the case file are written from the acceptance criteria; this test only compares them with the gate.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';

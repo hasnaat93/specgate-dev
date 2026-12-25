@@ -1,4 +1,4 @@
-// Node fs loader: builds GateConfig and GateState from a workspace on disk. OWNER: spec-state worker.
+// Node fs loader: builds GateConfig and GateState from a workspace on disk.
 // (The recorder's record/derive-state.mjs is a deliberately separate implementation and must not import this file.)
 //
 // Layout read: <root>/.specgate/config.json (merged over DEFAULT_CONFIG, root added), <root>/.specgate/approvals.json,

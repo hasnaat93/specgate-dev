@@ -1,4 +1,4 @@
-// Protected-tree hashing (plan 3.7). Node fs. OWNER: recorder-modules worker. (AC-15)
+// Protected-tree hashing (AC-15). Node fs.
 //
 // hashProtectedTree(workspaceDir, label) hashes these files by content (sha256 of the bytes), keyed by relative path with
 // forward slashes: `.specgate/**` EXCEPT audit.jsonl (the hook appends to it on purpose), pom.xml, `.mvn/**`, `mvnw*` in the

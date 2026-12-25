@@ -1,4 +1,4 @@
-// Bash classification. PURE. OWNER: gate-core worker. Contract: types.d.ts (BashVerdict). Spec: plan AC-5, 3.4 rules 4 and 5.
+// Bash classification. PURE. Contract: types.d.ts (BashVerdict). Rules 4 and 5 of the gate (docs/acceptance.md AC-5).
 //
 // classifyBash(command) decides in this order:
 //  1. git-write: the command starts with `git`, `Git` or `git.exe` (leading blanks ignored; Windows ignores case) and (a) its subcommand is one of

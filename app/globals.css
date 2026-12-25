@@ -1,4 +1,4 @@
-/* Design tokens from plan 5.3 (railway block signalling). Workers add component styles in their own CSS files
+/* Design tokens (railway block signalling). Component styles live in their own CSS files
    (components/<area>/*.module.css) and may extend, not change, these tokens. */
 :root {
   --paper: #F3F5F6;

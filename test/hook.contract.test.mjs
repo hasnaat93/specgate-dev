@@ -17,12 +17,11 @@ import { PRESET_NAMES, presetState, testConfig } from '../plugin/gate/presets.mj
 import { realPathOf } from '../plugin/hooks/hook-core.mjs';
 import { expand, loadCases } from '../scripts/eval-gate.mjs';
 import {
-  PLUGIN_DIR, cleanEnv, envWith, materialisePreset, optIn, pretoolPath, runHook, shapeProblem, stopPath, tempDir,
+  PLUGIN_DIR, envWith, materialisePreset, optIn, pretoolPath, runHook, shapeProblem, tempDir,
 } from './fixtures/hooks/project.mjs';
 
 const parent = tempDir('specgate contract');
 const pluginCopy = join(parent, 'plugin dir with space');
-const realParent = realPathOf(parent);
 after(() => rmSync(parent, { recursive: true, force: true }));
 
 /** @type {Record<string, string>} one project per preset */
@@ -147,7 +146,7 @@ for (const [label, preset, tool, input, decision, rule] of rows) {
 }
 
 // The committed gate-case table (evals/gate-cases.json), the rows that do not depend on the virtual root: no absolute path, no
-// "$repeat" marker, a string tool_name. Their expectations were written from the plan, so this is a wiring check of the real
+// "$repeat" marker, a string tool_name. Their expectations were written from the acceptance criteria, so this is a wiring check of the real
 // process against an independent table, not a second opinion on the gate.
 /** @param {any} call @returns {boolean} */
 function portable(call) {
@@ -272,7 +271,7 @@ test('the command in hooks.json runs from a plugin dir with a space (shell expan
 test('the project dir given as CLAUDE_PROJECT_DIR in one spelling and a tool path in another gives the same decision', () => {
   const root = projects['approved-all-tests'];
   const real = realPathOf(root);
-  const spellings = [root, real, real.replace(/\\/g, '/'), real.toUpperCase().replace(/\\/g, '/'), real.replace(/^([A-Za-z]):/, (m, d) => `${d === d.toUpperCase() ? d.toLowerCase() : d.toUpperCase()}:`)];
+  const spellings = [root, real, real.replace(/\\/g, '/'), real.toUpperCase().replace(/\\/g, '/'), real.replace(/^([A-Za-z]):/, (_m, d) => `${d === d.toUpperCase() ? d.toLowerCase() : d.toUpperCase()}:`)];
   for (const projectDir of spellings) {
     for (const pathForm of spellings) {
       const sep = pathForm.includes('\\') ? '\\' : '/';

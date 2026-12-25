@@ -1,8 +1,8 @@
-// Spawn wrapper for the Claude Code CLI, process-tree kill, RAM log, spend ledger. OWNER: recorder-modules worker.
+// Spawn wrapper for the Claude Code CLI, process-tree kill, RAM log, spend ledger.
 // Windows plus Git Bash only (tested there); the POSIX branches use process groups and `ps`. Never uses a shell, never
 // kills by name: only by a pid this module started or found as a descendant of one.
 //
-// buildPhaseArgs(opts): the exact flag list from plan 3.6, in one place, covered by test/recorder.args.test.mjs.
+// buildPhaseArgs(opts): the exact flag list, in one place, covered by test/recorder.args.test.mjs.
 // runClaude({ args, prompt, cwd, env, timeoutMs, maxTurns, onLine, command, commandArgs, log }): spawn the CLI (CLAUDE_BIN or
 //   "claude") without a shell, with CLAUDECODE removed from the environment (any letter case), the prompt on stdin, and
 //   every stdout line passed to onLine. On timeout, or when onLine returns 'abort', or when more than maxTurns assistant
@@ -27,7 +27,7 @@ import path from 'node:path';
 export const DEFAULT_TOOLS = 'Read,Glob,Grep,Write,Edit,Bash,Skill,Agent';
 
 /**
- * Flags for one headless phase (plan 3.6). The prompt is NOT in the list: it goes on stdin.
+ * Flags for one headless phase. The prompt is NOT in the list: it goes on stdin.
  * @param {{ plugin: string, model: string, effort: string, maxBudgetUsd: number, tools?: string, appendSystemPrompt?: string }} opts
  * @returns {string[]}
  */

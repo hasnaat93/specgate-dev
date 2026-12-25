@@ -1,5 +1,5 @@
 // state.mjs: config and state loading from temp workspaces whose path contains a space. Fixtures are synthetic.
-import { test, before, after } from 'node:test';
+import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
