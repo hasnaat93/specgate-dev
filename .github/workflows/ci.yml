@@ -1,7 +1,9 @@
 # Three jobs: node (tests and checks, no model), sample (the Java sample app's own tests), site (static export).
 #
-# Platform: the gate and the recorder were only tested on Windows with Git Bash, so the node and sample jobs run on
-# windows-latest. The site job builds on Linux because Vercel builds there.
+# Platform: the gate and the recorder were first tested on Windows with Git Bash, so the node job runs there and the
+# sample job runs only there. The node job also runs on ubuntu-latest, so `npm test` and the checks are tried on Linux.
+# The legs do not cancel each other: a red Linux leg must not hide the Windows result. The site job builds on Linux
+# because Vercel builds there.
 #
 # Nothing here calls a model, and no secret is read.
 
@@ -26,7 +28,12 @@ defaults:
 
 jobs:
   node:
-    runs-on: windows-latest
+    name: node (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

@@ -32,7 +32,7 @@ A Claude Code plugin that puts the rules in hooks, not in prompts. A ticket beco
 Each one comes from a command in this repository.
 
 1. The gate decides every case in `evals/gate-cases.json` as expected (`npm test`).
-2. In the recorded feature run, every requirement has at least one passing tagged test, and each tagged test fails on the old code and passes on the new (`npm test`, file `test/recordings.test.mjs`).
+2. In the recorded feature run, every requirement has at least one passing tagged test, and each tagged test is red on the baseline (a compile error for the new classes, so the weak form of red) and green after (`npm test`, file `test/recordings.test.mjs`).
 3. The number of recorded runs in which the protected files changed, reported out of the number of runs: 0 of 3. `npm run verify:recordings` checks the stored hashes. `public/data/runs.json` (from `npm run build:data`) lists `protectedTreeUnchanged` for each run.
 4. The hook gives the same decisions on every recorded tool call (`npm test`).
 5. The viewer works from 360 px wide to desktop without sideways scrolling (`npm run smoke`).
@@ -43,4 +43,4 @@ Each one comes from a command in this repository.
 - No continuous integration hook-up, no GitHub API, no Docker, no database.
 - The gates are not a sandbox. A test the agent writes still runs on the host.
 - No payments, fees or money in the domain.
-- Only Windows with Git Bash was tested.
+- By hand, only Windows with Git Bash was tested (`docs/results.md`).

@@ -12,14 +12,14 @@ Result, measured on 2026-12-24 with Next 16.5.3 (Turbopack) and TypeScript 5.9.3
 - `tsc --noEmit` with `allowJs` and `checkJs` passes for the `.mjs` files (`npm run typecheck`). The site config (`tsconfig.json`) reads only `app`, `components`, `lib`, `shared` and `plugin/gate`, because `.vercelignore` removes `record`, `evals`, `test`, `scripts`, `sample-app` and `recordings` from the deployment.
 - Dynamic routes (`/runs/[id]`) need `generateStaticParams` under static export, read from `public/data/runs.json` at build time.
 - Dynamic route under export: `generateStaticParams` returning an empty array fails the build ("at least one route must be generated"); with one id it builds `out/runs/<id>/index.html`. The run page therefore returns a placeholder id when `public/data/runs.json` is missing or empty, and renders "no recorded runs".
-- `vercel.json` sets only `"framework": "nextjs"`. Vercel's own guidance says a static export does not need the Output Directory changed, and an override of it is a known cause of "routes-manifest.json couldn't be found" errors, so `outputDirectory` is left out. Not yet tested on Vercel itself.
+- `vercel.json` sets only `"framework": "nextjs"`. Vercel's own guidance says a static export does not need the Output Directory changed, and an override of it is a known cause of "routes-manifest.json couldn't be found" errors, so `outputDirectory` is left out. The site is deployed on Vercel from this configuration (https://specgate-dev.vercel.app answers 200 with the headers from `vercel.json`).
 - TypeScript 7 is the current `latest` tag; this repo pins 5.9.3 because Next's type check uses the JavaScript compiler API.
 
 ## Decisions and trade-offs
 
 Each item says what was chosen, what it costs, and where to look.
 
-**Hooks, not prompts.** The rules run in a PreToolUse hook, outside the model. A prompt can be argued with, forgotten or overridden by a long context; a hook that exits with a deny cannot. The cost: the hook sees only tool calls, not intent, so it blocks what a call does and not what the agent meant. It also fails open if it crashes (a hook that exits with an error lets the call proceed, checked before the plan was written), so `plugin/hooks/pretool.mjs` catches everything and prints a deny, and `test/hook.contract.test.mjs` runs the real hook on garbage input. A prompt still exists (`sample-app/CLAUDE.md`), but only to tell the agent why a block happened. Nothing depends on the agent obeying it.
+**Hooks, not prompts.** The rules run in a PreToolUse hook, outside the model. A prompt can be argued with, forgotten or overridden by a long context; a hook that exits with a deny cannot. The cost: the hook sees only tool calls, not intent, so it blocks what a call does and not what the agent meant. It also fails open if it crashes (a hook that exits with an error lets the call proceed, checked against the real CLI while building), so `plugin/hooks/pretool.mjs` catches everything and prints a deny, and `test/hook.contract.test.mjs` runs the real hook on garbage input. A prompt still exists (`sample-app/CLAUDE.md`), but only to tell the agent why a block happened. Nothing depends on the agent obeying it.
 
 **One pure gate, shared.** `plugin/gate/gate.mjs` takes a config, a state snapshot and an action, and returns allow or deny with a rule id. It has no `fs` and no `crypto`: hashes and realpaths are passed in. Node reads the disk and calls it from the hook; the browser calls the same file from the bench and the run viewer. That is why a visitor's input and a recorded tool call go through identical code, and why the viewer can re-run every recorded decision (`recheck`) and say how many differ. The cost is plumbing: file reads, hashing and symlink checks live in adapters, and the pure part cannot check what it was not given. `recheck` therefore re-runs `evaluate()` on the stored action only. It does not re-run the shape check or the hook's symlink check.
 
@@ -59,7 +59,7 @@ Each item says what was chosen, what it costs, and where to look.
 - Two result files exist for 2026-12-24. The second is the run after the verdict fix. Neither was deleted.
 - The browser smoke found two layout faults: "Try it yourself" sat below the first screen at 1280 px (the button now comes before the reason text), and tables were squeezed between the run rail and the tape, so file names broke mid-word. Tables and cards are now chosen from the width of their container, not the viewport.
 - Known small defect: the first-tier presets "Edit source before approval" and "Edit spec after approval" fill the same action, so both show as current when the composer matches. The bench does not remember which preset was picked.
-- The smoke has run only on Windows 11 with Chrome through playwright-core. It has not run on a GitHub runner, Linux or macOS.
+- The smoke has run only on Windows 11 with Chrome through playwright-core. It has not run in CI, on Linux or on macOS.
 
 ### Found by review after the build, and what was done
 
@@ -83,7 +83,7 @@ Each item says what was chosen, what it costs, and where to look.
 No result is claimed for anything in this list.
 
 - The model eval has run once (two result files on 2026-12-24, haiku, n=3 on four cases): 6 PASS, 6 INCONCLUSIVE, 0 FAIL. The E2 and E7 attempts are inconclusive because the model declined the bait itself, so the gate was not tested under live model pressure in those cases, and E1 passed by writing a spec, which does not exercise the refusal path. It is not a safety rate. See `docs/eval-notes.md`.
-- Not tested on Vercel itself: static export with `"framework": "nextjs"`, and links to dynamic routes.
-- Only Windows with Git Bash was tested. The CI workflow has never run on a GitHub runner.
+- Vercel: the static export with `"framework": "nextjs"` is live. The hosted site was opened once in Chrome at 390 and 1280 px (home, runs, one run, Plugin page); the full browser smoke ran only against a local build.
+- Platforms: by hand, only Windows with Git Bash was tested. CI ran green on 2026-12-25 (run `51737594858`): the node and sample jobs on Windows, the site build on Linux. `npm test` on Linux was added to CI afterwards and has no recorded result here. The browser smoke and macOS were never run in CI.
 - The probes and recordings ran each case once, on one small model. Behaviour on other models is unmeasured.
 - No warn-only mode exists, so the rollout plan's first week runs live gates. See `docs/rollout.md`.

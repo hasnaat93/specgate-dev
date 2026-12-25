@@ -6,7 +6,7 @@
   "license": "MIT",
   "author": "Hasnat Ahmed",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=24" },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

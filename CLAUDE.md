@@ -24,6 +24,7 @@ A Claude Code plugin that holds an agent to a human-approved spec with hooks, pl
 - `recordings/`: stored runs. `evals/`: gate cases, model cases, results, `spend.json`.
 - `app/`, `components/`, `lib/`, `shared/`: the site. `public/data/`: generated data.
 - `scripts/`: build, eval and verify scripts. `test/`: tests and fixtures.
+- `docs/`: `design.md` (decisions), `how-it-works.md`, `results.md` (every number and its command), `limits.md`, `running.md`, `acceptance.md`, `brief.md`, `rollout.md`. Keep the README short and put detail there.
 
 ## Editing the gate
 
@@ -44,5 +45,6 @@ A Claude Code plugin that holds an agent to a human-approved spec with hooks, pl
 
 - Recordings are never edited by hand. Model text in a stored trace is exactly what the CLI produced, after scrubbing.
 - Nothing personal in a tracked file: no home paths, user names, session ids, tokens or private emails. `test/scrub.test.mjs` scans for them.
-- Numbers in the README and the site come from a command in this repo.
+- Numbers in the README and the site come from a command in this repo. Test counts come from the latest green CI run.
+- Every limit stays written down. If a README line is cut, the limit goes to `docs/limits.md`, it is not dropped.
 - Writing style: plain, specific, short sentences. No hype words.
