@@ -89,6 +89,7 @@
 .reason { margin: 0 0 12px; overflow-wrap: anywhere; }
 .detailsBox summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
 .pre { margin: 0; padding: 10px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); overflow: auto; max-height: 260px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.panelTitle:focus-visible { outline-offset: 4px; }
 .link { display: inline-flex; align-items: center; min-height: 44px; }
 .empty { margin: 0; font-weight: 600; }
 

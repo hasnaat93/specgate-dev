@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { HomeData } from '../../shared/types';
 import { testConfig } from '../../plugin/gate/presets.mjs';
 import { DATA_BASE, loadHome } from '../../lib/data';
+import { REPO_URL } from '../../lib/bench/logic.mjs';
 import { useBench } from '../../lib/bench/state';
 import Bench from '../bench/Bench';
 import benchStyles from '../bench/bench.module.css';
@@ -51,7 +52,31 @@ export default function HomeView() {
   const tryIt = home?.blocked ? () => { void b.tryRecorded(home.blocked!).then(focusBench); } : null;
   const loadOverdue = home?.featureOverdue ? () => { b.loadOverdue(home.featureOverdue!); setEditorsOpen(true); } : null;
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
-  const onPreset = useCallback((id: string) => { void b.preset(id); }, [b]);
+  // The verdict sits below the presets on narrow screens. After a pick, bring it into view and move focus to it,
+  // so the result is visible and read out. On wide screens the verdict is sticky and already in view.
+  const onPreset = useCallback((id: string) => {
+    void b.preset(id).then(() => {
+      requestAnimationFrame(() => {
+        const heading = document.getElementById('verdict-h');
+        if (!heading) return;
+        const top = heading.getBoundingClientRect().top;
+        if (top >= 0 && top < window.innerHeight - 80) return;
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+      });
+    });
+  }, [b]);
+
+  // First load: put the recorded denied call into the bench and evaluate it, so the verdict is not empty.
+  const preloaded = useRef(false);
+  const blockedCall = home?.blocked ?? null;
+  const { tryRecorded } = b;
+  useEffect(() => {
+    if (!blockedCall || preloaded.current) return;
+    preloaded.current = true;
+    void tryRecorded(blockedCall);
+  }, [blockedCall, tryRecorded]);
 
   const tryButton = (
     <div>
@@ -80,8 +105,8 @@ export default function HomeView() {
   return (
     <div className={`wrap ${styles.page}`}>
       <div className={styles.intro}>
-        <h1>For a Claude Code team that wants the agent held to a human-approved spec, with the rules enforced by hooks and not by prompts.</h1>
-        <p className={styles.sub}>Below: a real call the gate denied in a recorded agent run, then a bench that runs the same gate on whatever you build.</p>
+        <h1>For a Claude Code team: specgate-dev is a plugin whose hooks deny the agent&apos;s edits until a human has approved a spec.</h1>
+        <p className={styles.sub}>The gate is the rule check those hooks run. Below: a call it denied in a recorded agent run, then a bench that runs the same gate on whatever you build. <a href={REPO_URL} target="_blank" rel="noopener noreferrer">Source and README on GitHub</a>.</p>
       </div>
       {fixture && (
         <p className={styles.banner} role="note">
@@ -94,7 +119,7 @@ export default function HomeView() {
         <div className={styles.left}>
           <Tape state={load} onRetry={retry} action={tryButton} />
           {!home && tryButton}
-          <Presets bench={b.bench} busy={b.busy} onPick={onPreset} />
+          <Presets currentId={b.presetId} busy={b.busy} onPick={onPreset} />
         </div>
 
         <div className={styles.right}>

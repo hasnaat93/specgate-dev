@@ -123,28 +123,33 @@ export interface Column<T> {
   key: string;
   label: string;
   render: (row: T) => ReactNode;
+  /** Keep the cell on one line (short values such as counts, costs, reasons). */
+  nowrap?: boolean;
 }
 
 /** A table on wide screens, a list of cards on phones. No horizontal page scroll. */
 export function ResponsiveTable<T>({ columns, rows, rowKey, caption }: { columns: Column<T>[]; rows: T[]; rowKey: (row: T, i: number) => string; caption: string }) {
   const [ref, roomy] = useContainerWidth<HTMLDivElement>(TABLE_MIN_WIDTH);
   if (!roomy) {
+    const list = (
+      <ul className={s.cards} aria-label={caption}>
+        {rows.map((row, i) => (
+          <li key={rowKey(row, i)} className={s.card}>
+            <dl>
+              {columns.map((c) => (
+                <div key={c.key} className={s.cardRow}>
+                  <dt>{c.label}</dt>
+                  <dd>{c.render(row)}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+    );
     return (
       <div ref={ref}>
-        <ul className={s.cards} aria-label={caption}>
-          {rows.map((row, i) => (
-            <li key={rowKey(row, i)} className={s.card}>
-              <dl>
-                {columns.map((c) => (
-                  <div key={c.key} className={s.cardRow}>
-                    <dt>{c.label}</dt>
-                    <dd>{c.render(row)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </li>
-          ))}
-        </ul>
+        {list}
       </div>
     );
   }
@@ -154,11 +159,11 @@ export function ResponsiveTable<T>({ columns, rows, rowKey, caption }: { columns
         <table className={s.table}>
           <caption className={s.srOnly}>{caption}</caption>
           <thead>
-            <tr>{columns.map((c) => <th key={c.key} scope="col">{c.label}</th>)}</tr>
+            <tr>{columns.map((c) => <th key={c.key} scope="col" className={c.nowrap ? s.nowrap : undefined}>{c.label}</th>)}</tr>
           </thead>
           <tbody>
             {rows.map((row, i) => (
-              <tr key={rowKey(row, i)}>{columns.map((c) => <td key={c.key}>{c.render(row)}</td>)}</tr>
+              <tr key={rowKey(row, i)}>{columns.map((c) => <td key={c.key} className={c.nowrap ? s.nowrap : undefined}>{c.render(row)}</td>)}</tr>
             ))}
           </tbody>
         </table>

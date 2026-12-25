@@ -5,7 +5,7 @@ import type { GateConfig, GateState } from '../../plugin/gate/types';
 import type { HomeData } from '../../shared/types';
 import {
   acIdsOf, applyPreset, approveBench, benchFromRecorded, benchReducer, buildGateState, emptyBench, evaluateBench, fieldErrors,
-  loadFeature, webCryptoAvailable,
+  loadFeature, loadedPresetId, webCryptoAvailable,
   type BenchState, type EvalResult, type Recorded,
 } from './logic.mjs';
 import { sha256Hex } from '../webhash';
@@ -24,6 +24,7 @@ export function useBench(config: GateConfig) {
   const [result, setResult] = useState<StoredResult | null>(null);
   const [approveMsg, setApproveMsg] = useState<ApproveMessage | null>(null);
   const [busy, setBusy] = useState(false);
+  const [loadedPreset, setLoadedPreset] = useState<{ id: string; key: string } | null>(null);
   const [cryptoOk, setCryptoOk] = useState(true);
   const configRef = useRef(config);
   configRef.current = config;
@@ -84,6 +85,7 @@ export function useBench(config: GateConfig) {
     try {
       const next = await applyPreset(id, bench, sha256Hex);
       dispatch({ type: 'replace', bench: next });
+      setLoadedPreset({ id, key: JSON.stringify(next) });
       setApproveMsg(null);
       await run(next);
     } catch (e) {
@@ -94,6 +96,7 @@ export function useBench(config: GateConfig) {
   const tryRecorded = useCallback(async (blocked: NonNullable<HomeData['blocked']>) => {
     const next = benchFromRecorded(blocked);
     dispatch({ type: 'replace', bench: next });
+    setLoadedPreset(null);
     setApproveMsg(null);
     await run(next);
   }, [run]);
@@ -105,11 +108,14 @@ export function useBench(config: GateConfig) {
 
   const reset = useCallback(() => {
     dispatch({ type: 'replace', bench: emptyBench() });
+    setLoadedPreset(null);
     setResult(null);
     setApproveMsg(null);
   }, []);
 
   const shownApproveMsg = approveMsg && approveMsg.key === benchKey ? approveMsg : null;
 
-  return { bench, benchKey, dispatch, derived, result, approveMsg: shownApproveMsg, busy, cryptoOk, acIds, errors, evaluate, approve, preset, tryRecorded, loadOverdue, reset };
+  const presetId = loadedPresetId(bench, loadedPreset);
+
+  return { bench, benchKey, presetId, dispatch, derived, result, approveMsg: shownApproveMsg, busy, cryptoOk, acIds, errors, evaluate, approve, preset, tryRecorded, loadOverdue, reset };
 }

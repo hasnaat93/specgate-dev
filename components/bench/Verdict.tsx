@@ -16,7 +16,7 @@ export default function Verdict({ result, benchKey, busy }: Props) {
 
   return (
     <section className={`${styles.panel} ${styles.verdict} ${cls} ${styles.stickyVerdict} fade`} aria-labelledby="verdict-h" aria-busy={busy}>
-      <h3 id="verdict-h" className={styles.panelTitle}>Verdict</h3>
+      <h3 id="verdict-h" className={styles.panelTitle} tabIndex={-1}>Verdict</h3>
       <div aria-live="polite">
         {!value && (
           <>

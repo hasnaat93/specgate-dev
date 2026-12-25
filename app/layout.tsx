@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { REPO_URL } from '../lib/bench/logic.mjs';
 import './globals.css';
 
 const title = 'specgate-dev: hold a Claude Code agent to an approved spec';
@@ -25,12 +26,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/" prefetch={false}>Try the gate</Link>
               <Link href="/runs/" prefetch={false}>Recorded runs</Link>
               <Link href="/plugin/" prefetch={false}>Plugin and evals</Link>
+              <a href={REPO_URL} target="_blank" rel="noopener noreferrer">Source (GitHub)</a>
             </nav>
           </div>
         </header>
         <main id="main">{children}</main>
         <footer className="site-foot">
-          <div className="wrap">Portfolio project by Hasnat Ahmed · synthetic data · source on GitHub</div>
+          <div className="wrap">Portfolio project by Hasnat Ahmed · synthetic data · source on <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a></div>
         </footer>
       </body>
     </html>

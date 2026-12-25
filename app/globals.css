@@ -50,6 +50,16 @@ code, pre, kbd { font-family: var(--font-mono); font-size: .92em; }
   .fade { transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.page-pad { padding-top: 24px; }
+.site-foot a { color: inherit; }
+/* Open/close indicator for every details element (summary { display: flex } removes the native marker). */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: ""; flex: none; display: inline-block; width: 0; height: 0; margin-right: 10px;
+  border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor;
+}
+details[open] > summary::before { transform: rotate(90deg); }
 .skip { min-height: 44px; display: inline-flex; align-items: center; }
 @media (max-width: 480px) {
   .site-head .wrap { gap: 0 8px; }

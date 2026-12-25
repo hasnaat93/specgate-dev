@@ -42,10 +42,12 @@
 .tableWrap { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .table th, .table td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.table th.nowrap, .table td.nowrap { white-space: nowrap; overflow-wrap: normal; }
 .table th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--muted); }
 .cards { list-style: none; margin: 0; padding: 0; }
-.card { border-top: 1px solid var(--rule); padding: 12px 0; }
+.card { border-top: 1px solid var(--rule); padding: 8px 0; }
 .card:last-child { border-bottom: 1px solid var(--rule); }
-.cardRow { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 8px; margin: 0 0 4px; }
+.cardRow { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 8px; margin: 0 0 2px; font-size: 15px; }
+.card dl { margin: 0; }
 .cardRow dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--muted); padding-top: 2px; }
 .cardRow dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }

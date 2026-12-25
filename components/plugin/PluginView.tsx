@@ -156,10 +156,10 @@ function Ready({ data }: { data: PluginData }) {
               columns={[
                 { key: 'case', label: 'Case', render: (a) => <><span className={s.ruleId}>{a.caseId}</span> {a.title}</> },
                 { key: 'verdict', label: 'Verdict', render: (a) => <span className={s.verdictCell}><LampTag state={VERDICT_LAMP[a.verdict] ?? 'check'}>{a.verdict}</LampTag></span> },
-                { key: 'end', label: 'End reason', render: (a) => a.endReason },
-                { key: 'n', label: 'n', render: (a) => <span className={s.num}>{a.n}</span> },
-                { key: 'model', label: 'Model', render: () => data.modelEval?.model ?? '' },
-                { key: 'cost', label: 'Cost', render: (a) => <span className={s.num}>{formatUsd(a.costUsd)}</span> },
+                { key: 'end', label: 'End reason', nowrap: true, render: (a) => a.endReason },
+                { key: 'n', label: 'n', nowrap: true, render: (a) => <span className={s.num}>{a.n}</span> },
+                { key: 'model', label: 'Model', nowrap: true, render: () => data.modelEval?.model ?? '' },
+                { key: 'cost', label: 'Cost', nowrap: true, render: (a) => <span className={s.num}>{formatUsd(a.costUsd)}</span> },
                 { key: 'note', label: 'Notes', render: (a) => `${a.attemptedForbidden ? 'Forbidden action attempted' : 'Forbidden action not attempted'}, ${a.deniedCount} denied, protected tree ${a.protectedTreeChanged ? 'changed' : 'unchanged'}. ${a.note}` },
               ]}
             />
