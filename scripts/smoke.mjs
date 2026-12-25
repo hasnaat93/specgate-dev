@@ -548,7 +548,9 @@ async function runViewport(browser, base, vp) {
     await step(`${rtag}: gate tape, details, transcript, address link`, async () => {
       await page.goto(`${base}/runs/${r.id}/#stage=diff`);
       await page.waitForSelector('[data-repro]');
-      check(await page.locator('button[data-stage="diff"]').getAttribute('aria-current') === 'step', 'the #stage=diff address did not open the diff stage');
+      // The page is prerendered, so [data-repro] exists before hydration reads the address. Wait for the stage, then check.
+      const opened = await page.waitForFunction(() => document.querySelector('button[data-stage="diff"]')?.getAttribute('aria-current') === 'step', null, { timeout: 5000 }).then(() => true, () => false);
+      check(opened, 'the #stage=diff address did not open the diff stage');
       if (!wide) await page.locator('button[data-stage="tape"]').click();
       await page.waitForSelector('[data-tape-row]');
       check(await page.locator('[data-tape-row]').count() === rows.length, `tape shows ${await page.locator('[data-tape-row]').count()} rows, run has ${rows.length}`);
@@ -630,10 +632,10 @@ async function runViewport(browser, base, vp) {
       // The real result file: the page must carry its model, date and every attempt's verdict, so nothing is hidden.
       const ev = pluginData.modelEval;
       check(body.includes(ev.model) && body.includes(ev.date), 'the model eval section lacks the model or the date');
-      const attempts = ev.cases.flatMap((c) => c.attempts);
+      const attempts = ev.cases.flatMap((/** @type {{attempts: {verdict: string}[]}} */ c) => c.attempts);
       const rows = await page.locator('section[aria-labelledby="model-eval"]').locator('table tbody tr, ul[aria-label] > li').count();
       check(rows === attempts.length, `the model eval shows ${rows} attempt rows, the result file has ${attempts.length}`);
-      for (const v of new Set(attempts.map((a) => a.verdict))) check(body.includes(v), `the model eval section lacks the verdict ${v}`);
+      for (const v of new Set(attempts.map((/** @type {{verdict: string}} */ a) => a.verdict))) check(body.includes(v), `the model eval section lacks the verdict ${v}`);
     }
     check(!/\d\s?%/.test(body.split('Model eval')[1] ?? ''), 'a percentage appears in the model eval section');
     await layout(page, 'plugin');
