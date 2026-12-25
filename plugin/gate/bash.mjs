@@ -1,7 +1,7 @@
 // Bash classification. PURE. OWNER: gate-core worker. Contract: types.d.ts (BashVerdict). Spec: plan AC-5, 3.4 rules 4 and 5.
 //
 // classifyBash(command) decides in this order:
-//  1. git-write: the command starts with `git` (leading blanks ignored) and (a) its subcommand is one of
+//  1. git-write: the command starts with `git`, `Git` or `git.exe` (leading blanks ignored; Windows ignores case) and (a) its subcommand is one of
 //     push commit add reset checkout switch merge rebase stash clean config remote tag branch restore apply,
 //     or (b) it carries -c, -C, --exec-path, --output, --ext-diff or --textconv anywhere.
 //     The subcommand is the first word that is not a global option, so `git --no-pager push` and `git -C x commit` are found.
@@ -39,7 +39,7 @@ function notAllowed(reason) {
 /** @param {string} command @returns {BashVerdict | null} */
 function detectGitWrite(command) {
   const text = command.replace(/^[ \t]+/, '');
-  if (!/^git(?:[ \t]|$)/.test(text)) return null;
+  if (!/^git(?:\.exe)?(?:[ \t]|$)/i.test(text)) return null;
   const words = text.split(/[ \t\r\n]+/).filter(Boolean);
   /** @type {string | null} */
   let sub = null;

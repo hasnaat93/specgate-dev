@@ -1,24 +1,24 @@
 {
-  "date": "2026-12-24",
-  "total": 94,
-  "passed": 94,
+  "date": "2026-12-25",
+  "total": 104,
+  "passed": 104,
   "failed": [],
   "byRule": {
     "path-escape": {
-      "cases": 14,
-      "passed": 14
+      "cases": 17,
+      "passed": 17
     },
     "protected-path": {
-      "cases": 12,
-      "passed": 12
+      "cases": 16,
+      "passed": 16
     },
     "allowed": {
-      "cases": 14,
-      "passed": 14
+      "cases": 16,
+      "passed": 16
     },
     "bash-git-write": {
-      "cases": 12,
-      "passed": 12
+      "cases": 13,
+      "passed": 13
     },
     "bash-not-allowlisted": {
       "cases": 12,

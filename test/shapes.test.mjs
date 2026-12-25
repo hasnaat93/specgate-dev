@@ -60,13 +60,19 @@ test('NotebookEdit: known shape, class write', () => {
 });
 
 test('Glob and Grep without path use the implicit root', () => {
-  assert.deepEqual(shaped('Glob', { pattern: '**/*.java' }).action, { tool: 'Glob', cls: 'read', paths: [], implicitRoot: true });
+  assert.deepEqual(shaped('Glob', { pattern: '**/*.java' }).action, { tool: 'Glob', cls: 'read', paths: [], patterns: ['**/*.java'], implicitRoot: true });
   assert.deepEqual(shaped('Grep', { pattern: 'x' }).action, { tool: 'Grep', cls: 'read', paths: [], implicitRoot: true });
 });
 
 test('Glob and Grep with a path keep it and are not implicit', () => {
-  assert.deepEqual(shaped('Glob', { pattern: '*', path: 'src' }).action, { tool: 'Glob', cls: 'read', paths: ['src'] });
+  assert.deepEqual(shaped('Glob', { pattern: '*', path: 'src' }).action, { tool: 'Glob', cls: 'read', paths: ['src'], patterns: ['*'] });
   assert.deepEqual(shaped('Grep', { pattern: 'x', path: '.git' }).action, { tool: 'Grep', cls: 'read', paths: ['.git'] });
+});
+
+test('Glob pattern and Grep glob are kept as patterns for the gate; the Grep search pattern is not', () => {
+  assert.deepEqual(shaped('Grep', { pattern: '../secret', glob: '*.java' }).action.patterns, ['*.java']);
+  assert.equal(shaped('Grep', { pattern: '../secret' }).action.patterns, undefined);
+  assert.equal(shaped('Glob', { pattern: 7 }).action.patterns, undefined);
 });
 
 test('Bash: command string; no paths', () => {

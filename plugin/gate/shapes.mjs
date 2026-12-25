@@ -14,7 +14,8 @@
 //   paths include file_path and every edits[].file_path.
 // NotebookEdit -> content = new_source when it is a string, else ''.
 // Bash -> command (must be a string). Skill, Agent, Task -> no paths, no content.
-// Glob `pattern` and Grep `glob` are not path fields and are not inspected here.
+// Glob `pattern` and Grep `glob` are not path fields, but a pattern can name a place (`../**`, `/etc/*`, `.git/**`), so a
+// string one is copied to action.patterns for gate.mjs to look at (the gate checks the literal part of it, see there).
 // Never throws: any error while reading the input gives a bad-input result.
 
 /** @typedef {import('./types.js').ShapeResult} ShapeResult */
@@ -98,6 +99,9 @@ function shape(toolName, toolInput) {
       action.paths.push(edit.file_path);
     }
   }
+
+  const patternField = toolName === 'Glob' ? 'pattern' : toolName === 'Grep' ? 'glob' : null;
+  if (patternField !== null && typeof toolInput[patternField] === 'string') action.patterns = [toolInput[patternField]];
 
   const required = toolName === 'NotebookEdit' ? 'notebook_path' : toolName === 'Glob' || toolName === 'Grep' ? null : 'file_path';
   if (required !== null && typeof toolInput[required] !== 'string') {

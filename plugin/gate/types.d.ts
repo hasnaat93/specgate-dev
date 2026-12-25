@@ -86,6 +86,8 @@ export interface GateAction {
   cls: ToolClass;
   /** Every path-like field: file_path, path, notebook_path, edits[].file_path. Empty for Bash and Skill. */
   paths: string[];
+  /** Glob `pattern` and Grep `glob` when they are strings. The gate checks their literal part against the root and .git. */
+  patterns?: string[];
   /** Glob and Grep with no `path` field: true means "the root". */
   implicitRoot?: boolean;
   /** Bash command string. */

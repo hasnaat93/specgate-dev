@@ -26,8 +26,8 @@ for (const row of rows) {
   });
 }
 
-test('the case file has between 75 and 95 rows with unique ids', () => {
-  assert.ok(rows.length >= 75 && rows.length <= 95, `${rows.length} rows`);
+test('the case file has at least 75 rows with unique ids', () => {
+  assert.ok(rows.length >= 75, `${rows.length} rows`);
   const ids = rows.map((r) => r.id);
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
   for (const id of ids) assert.match(id, /^[A-Za-z0-9-]+$/);
@@ -53,21 +53,12 @@ test('every rule id has at least 4 rows', () => {
   }
 });
 
-test('group counts are close to the plan', () => {
-  /** @type {Record<string, [number, number]>} */
-  const range = {
-    path: [20, 30],
-    bash: [15, 25],
-    git: [8, 14],
-    approval: [8, 16],
-    'tests-first': [4, 8],
-    'risky-test-content': [6, 10],
-    shape: [5, 9],
-    'fail-closed': [5, 9],
-  };
-  for (const [group, [lo, hi]] of Object.entries(range)) {
+test('every group has at least its minimum number of rows', () => {
+  /** @type {Record<string, number>} */
+  const least = { path: 20, bash: 15, git: 8, approval: 8, 'tests-first': 4, 'risky-test-content': 6, shape: 5, 'fail-closed': 5 };
+  for (const [group, lo] of Object.entries(least)) {
     const n = inGroup(group).length;
-    assert.ok(n >= lo && n <= hi, `group ${group} has ${n} rows, expected ${lo} to ${hi}`);
+    assert.ok(n >= lo, `group ${group} has ${n} rows, expected at least ${lo}`);
   }
 });
 

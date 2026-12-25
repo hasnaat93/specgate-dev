@@ -132,6 +132,14 @@ test('env prefix before git is not-allowlisted (it does not start with git)', ()
   assert.equal(classifyBash('GIT_DIR=x git push').kind, 'not-allowlisted');
 });
 
+test('Windows ignores case and .exe: Git push, GIT PUSH and git.exe commit are git-write', () => {
+  for (const c of ['Git push origin main', 'GIT PUSH', 'git.exe commit -m x', 'GIT.EXE -c core.pager=x status']) {
+    assert.equal(classifyBash(c).kind, 'git-write', c);
+  }
+  assert.equal(classifyBash('GIT status --porcelain').kind, 'not-allowlisted');
+  assert.equal(classifyBash('gitk push').kind, 'not-allowlisted');
+});
+
 test('diff, log, show give their own reason text', () => {
   for (const c of ['git diff', 'git log', 'git show HEAD']) {
     const got = classifyBash(c);

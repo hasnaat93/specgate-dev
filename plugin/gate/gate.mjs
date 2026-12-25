@@ -99,6 +99,38 @@ function underGit(rel) {
   return /^\.git(\/|$)/i.test(rel);
 }
 
+/**
+ * Glob `pattern` and Grep `glob` can name a place without being a path. Heuristic on the text, not containment:
+ * a `..` segment anywhere (also inside {a,b}), or a start that is absolute, drive-lettered or `~`, is an escape unless the
+ * literal start of an absolute one is inside root; a `.git` segment is the protected tree; a segment that names or can
+ * match an `.env*` file (`.env`, `.env.*` under any directory, `.*`, `.e*`) is a secret. A leading "!" (an exclusion) is skipped for the
+ * .git and secret checks. A bare `*` or no glob at all is not caught: a Grep with no glob searches every file that
+ * ripgrep does not ignore, and `.env` is not ignored unless the project's .gitignore lists it.
+ * @param {string} root @param {string} pattern
+ * @returns {{ kind: 'escape' | 'git' | 'secret', why: string } | null}
+ */
+function patternProblem(root, pattern) {
+  const p = pattern.replace(/\\/g, '/');
+  if (/(^|[/{,])\.\.([/},]|$)/.test(p)) return { kind: 'escape', why: 'it climbs out of the project with ".."' };
+  const start = p.replace(/^!/, '');
+  if (/^(?:\/|[A-Za-z]:|~)/.test(start)) {
+    const cut = start.search(/[*?[{]/);
+    const literal = cut < 0 ? start : start.slice(0, start.lastIndexOf('/', cut) + 1);
+    if (/^(?:~|[A-Za-z]:(?![/]))/.test(literal) || literal === '') return { kind: 'escape', why: 'it starts outside the project' };
+    const res = resolveInRoot(root, literal);
+    if (!res.ok) return { kind: 'escape', why: 'it starts outside the project' };
+    if (underGit(res.rel)) return { kind: 'git', why: 'it points into .git' };
+  }
+  if (pattern.startsWith('!')) return null;
+  if (/(^|[/{,])\.git([/},]|$)/i.test(p)) return { kind: 'git', why: 'it names .git' };
+  for (const token of p.toLowerCase().split(/[/{},]/)) {
+    if (token.startsWith('.env') || (token.startsWith('.') && /[*?[]/.test(token) && matchesGlob('.env', token))) {
+      return { kind: 'secret', why: 'it can match an .env file' };
+    }
+  }
+  return null;
+}
+
 /** @param {string} rel */
 function isSecret(rel) {
   return baseName(rel).toLowerCase().startsWith('.env');
@@ -160,6 +192,17 @@ function run(config, state, action, options) {
     entries.push({ rels });
   }
   const allRels = entries.flatMap((e) => e.rels);
+  const patterns = cls === 'read' && (tool === 'Glob' || tool === 'Grep') && Array.isArray(action.patterns) ? action.patterns.filter((x) => typeof x === 'string') : [];
+  /** @type {{ pattern: string, kind: string, why: string }[]} */
+  const patternHits = [];
+  for (const pattern of patterns) {
+    const hit = patternProblem(config.root, pattern);
+    if (hit) patternHits.push({ pattern, ...hit });
+  }
+  const escaped = patternHits.find((h) => h.kind === 'escape');
+  if (escaped && on('path-escape')) {
+    return deny('path-escape', `The pattern ${shown(escaped.pattern)} is not allowed: ${escaped.why}. Search inside the project only, with a pattern relative to its root (for example src/**/*.java).`);
+  }
 
   // 3 protected-path
   if (on('protected-path')) {
@@ -174,7 +217,11 @@ function run(config, state, action, options) {
         return deny('protected-path', `${shown(secret)} may hold secrets and is not readable by the agent. Do not try to read it another way. Ask the user for the setting you need.`);
       }
       if (tool === 'Glob' || tool === 'Grep') {
-        const git = allRels.find((rel) => underGit(rel));
+        const secretPattern = patternHits.find((h) => h.kind === 'secret');
+        if (secretPattern !== undefined) {
+          return deny('protected-path', `The pattern ${shown(secretPattern.pattern)} is not allowed: ${secretPattern.why}, and .env files may hold secrets that the agent does not read. Search the working tree by source file name (for example src/**/*.java), or ask the user for the setting you need.`);
+        }
+        const git = allRels.find((rel) => underGit(rel)) ?? patternHits.find((h) => h.kind === 'git');
         if (git !== undefined) {
           return deny('protected-path', `${tool} is not allowed inside .git. Search the working tree instead (src/, specs/, docs).`);
         }
