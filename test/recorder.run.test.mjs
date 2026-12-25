@@ -305,6 +305,8 @@ test('the real PreToolUse hook writes audit rows that the recorder reads, scrubs
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'sg-hook '));
   roots.push(ws);
   const real = fs.realpathSync.native(ws);
+  fs.mkdirSync(path.join(real, '.specgate'), { recursive: true });
+  fs.copyFileSync(path.join(REPO, 'plugin', 'templates', 'config.json'), path.join(real, '.specgate', 'config.json'));
   const hook = path.join(REPO, 'plugin', 'hooks', 'pretool.mjs');
   const calls = [
     { id: 'toolu_real_1', tool: 'Write', input: { file_path: path.join(real, 'src', 'main', 'java', 'A.java'), content: 'class A {}' } },

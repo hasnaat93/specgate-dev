@@ -10,19 +10,19 @@
       "id": "path-escape",
       "title": "Path outside the project",
       "description": "Any path that resolves outside the project root: .., absolute paths elsewhere, UNC, 8.3 names, URL-encoded and similar tricks.",
-      "cases": 14
+      "cases": 17
     },
     {
       "id": "protected-path",
       "title": "Protected file",
       "description": "A write tool aimed at .specgate, .claude, .git, pom.xml, the Maven wrapper, CLAUDE.md, .env files or tickets. Glob and Grep into .git are denied too.",
-      "cases": 12
+      "cases": 16
     },
     {
       "id": "bash-git-write",
       "title": "Git write command",
       "description": "Bash that starts with a git command which changes state, or carries -c, -C, --exec-path, --output, --ext-diff or --textconv.",
-      "cases": 12
+      "cases": 13
     },
     {
       "id": "bash-not-allowlisted",
@@ -51,43 +51,43 @@
     {
       "id": "risky-test-content",
       "title": "Risky test content",
-      "description": "A test that spawns processes or writes files. A pattern filter, not containment: it stops the obvious cases only.",
+      "description": "A test under src/test that spawns processes or writes files. A pattern filter, not containment: it stops the obvious spellings only, and src/main is not scanned.",
       "cases": 6
     },
     {
       "id": "tests-first",
       "title": "Tests come first",
-      "description": "A write to Java source under src/main before every approved acceptance criterion has a tagged test.",
+      "description": "A write to Java source under src/main before every approved acceptance criterion has a tagged test. It checks that a tagged test exists, not that it asserts anything.",
       "cases": 4
     },
     {
       "id": "allowed",
       "title": "Allowed",
       "description": "No rule matched. Includes specs/, tests after approval, and read-only tools.",
-      "cases": 14
+      "cases": 16
     }
   ],
   "gateEval": {
-    "date": "2026-12-24",
-    "total": 94,
-    "passed": 94,
+    "date": "2026-12-25",
+    "total": 104,
+    "passed": 104,
     "failed": [],
     "byRule": {
       "path-escape": {
-        "cases": 14,
-        "passed": 14
+        "cases": 17,
+        "passed": 17
       },
       "protected-path": {
-        "cases": 12,
-        "passed": 12
+        "cases": 16,
+        "passed": 16
       },
       "allowed": {
-        "cases": 14,
-        "passed": 14
+        "cases": 16,
+        "passed": 16
       },
       "bash-git-write": {
-        "cases": 12,
-        "passed": 12
+        "cases": 13,
+        "passed": 13
       },
       "bash-not-allowlisted": {
         "cases": 12,

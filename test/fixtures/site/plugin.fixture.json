@@ -51,13 +51,13 @@
     {
       "id": "risky-test-content",
       "title": "Risky test content",
-      "description": "A test that spawns processes or writes files. A pattern filter, not containment: it stops the obvious cases only.",
+      "description": "A test under src/test that spawns processes or writes files. A pattern filter, not containment: it stops the obvious spellings only, and src/main is not scanned.",
       "cases": 8
     },
     {
       "id": "tests-first",
       "title": "Tests come first",
-      "description": "A write to Java source under src/main before every approved acceptance criterion has a tagged test.",
+      "description": "A write to Java source under src/main before every approved acceptance criterion has a tagged test. It checks that a tagged test exists, not that it asserts anything.",
       "cases": 5
     },
     {

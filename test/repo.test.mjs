@@ -180,7 +180,7 @@ test('CLAUDE.md exists and its npm scripts match package.json in both directions
 
 test('CLAUDE.md names only folders and files that exist', () => {
   const text = read('CLAUDE.md');
-  const paths = [...text.matchAll(/`((?:[A-Za-z0-9_.-]+\/)+[A-Za-z0-9_.-]*)`/g)].map((m) => m[1]).filter((p) => !p.startsWith('node_modules/') && !p.startsWith('public/data-fixture') && !p.includes('<'));
+  const paths = [...text.matchAll(/`((?:[A-Za-z0-9_.-]+\/)+[A-Za-z0-9_.-]*)`/g)].map((m) => m[1]).filter((p) => !/^(?:node_modules|out|\.next)\//.test(p) && !p.startsWith('public/data-fixture') && !p.includes('<'));
   assert.ok(paths.length >= 8);
   for (const p of paths) assert.ok(existsSync(join(root, p)), `CLAUDE.md names ${p}, which does not exist`);
 });

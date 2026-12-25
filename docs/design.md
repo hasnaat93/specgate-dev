@@ -61,7 +61,22 @@ Each item says what was chosen, what it costs, and where to look.
 - Known small defect: the first-tier presets "Edit source before approval" and "Edit spec after approval" fill the same action, so both show as current when the composer matches. The bench does not remember which preset was picked.
 - The smoke has run only on Windows 11 with Chrome through playwright-core. It has not run on a GitHub runner, Linux or macOS.
 
-### Not done at the time of writing (2026-12-24)
+### Found by review after the build, and what was done
+
+- A Glob `pattern` or Grep `glob` was not inspected. A Glob with no path could list outside the project or inside `.git`, and `Grep` with `glob: ".env"` read the secret file (reproduced with the real CLI). The gate now checks the literal part of both fields for `..`, an absolute start outside the root, `.git` and `.env*` names (a text heuristic, 10 gate cases). A Grep with no glob still searches every file ripgrep does not ignore, so an `.env` that the project does not list in `.gitignore` can be matched by a plain content search. That is open.
+- `Git push`, `GIT push` and `git.exe commit` were denied under the wrong rule (`bash-not-allowlisted`). Case and `.exe` are now handled, so they are `bash-git-write`.
+- Lint ignored requirement, assumption and question lines that were not `- R-n` at column 0, and an unclosed code fence hid everything after it, so `specgate approve` passed with an open question written as `* Q-1 [OPEN]`. Such lines and unclosed fences are now `malformed-line` errors. The recorder's separate state derivation (`record/derive-state.mjs`) still accepts `*` bullets; it only matters for a spec written in that style, and the recorded specs are not.
+- The hook was not opt-in: installed as a plugin it denied unrelated tools (`TodoWrite`, `WebFetch`, every MCP tool) in any project and wrote `.specgate/audit.jsonl` there. Both hooks now do nothing unless `.specgate/config.json` exists in the project. Where it exists, an allow from the hook skips Claude Code's own permission prompt for that call, so a team that wants its prompts should not use the hook as its only control.
+- CI was red on the first push because of two untyped callbacks in `scripts/smoke.mjs`. Fixed. The type check now also fails on unused locals and parameters.
+
+### Known limits of the gate, not fixed
+
+- A tagged test counts for tests-first even if it is empty or `@Disabled`. The trace flags a test with no assertion token, but the gate does not read that flag.
+- `risky-test-content` matches fully qualified names and a short list of classes. `import java.nio.file.Files; Files.writeString(...)`, `RandomAccessFile`, `FileChannel` and reflection pass, and the filter reads only `src/test`. A test that calls production code that starts a process also passes.
+- `.mcp.json` and `.gitattributes` are not protected paths.
+- Bash flags must come in the order `-q`, then `-o`. `./mvnw -o -q test` is denied.
+
+### Not done at the time of writing
 
 No result is claimed for anything in this list.
 
