@@ -232,6 +232,17 @@ test('vercel.json is a Next.js project and does not override the output director
   assert.equal(v.outputDirectory, undefined);
 });
 
+test('vercel.json sends the basic security headers and a CSP that forbids framing and plugins', () => {
+  const v = JSON.parse(read('vercel.json'));
+  const all = Object.fromEntries(v.headers.flatMap((/** @type {any} */ h) => h.headers.map((/** @type {any} */ x) => [x.key, x.value])));
+  assert.equal(all['X-Content-Type-Options'], 'nosniff');
+  assert.equal(all['X-Frame-Options'], 'DENY');
+  assert.ok(all['Referrer-Policy']);
+  assert.match(all['Content-Security-Policy'], /default-src 'self'/);
+  assert.match(all['Content-Security-Policy'], /frame-ancestors 'none'/);
+  assert.match(all['Content-Security-Policy'], /object-src 'none'/);
+});
+
 test('.vercelignore does not remove anything the build reads', () => {
   const needed = ['app', 'components', 'lib', 'shared', 'plugin', 'public', 'package.json', 'package-lock.json', 'tsconfig.json', 'next.config.ts'];
   for (const n of needed) assert.ok(!vercelIgnored.some((i) => i.replace(/\/$/, '') === n), `${n} is ignored but needed`);

@@ -112,6 +112,11 @@ const TYPES = /** @type {Record<string, string>} */ ({
   '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.png': 'image/png', '.map': 'application/json',
 });
 
+/** The headers vercel.json sends, so the smoke proves the pages work under the same Content-Security-Policy. */
+const SITE_HEADERS = /** @type {Record<string, string>} */ (Object.fromEntries(
+  JSON.parse(fs.readFileSync(path.join(REPO, 'vercel.json'), 'utf8')).headers.flatMap((/** @type {{ headers: { key: string, value: string }[] }} */ h) => h.headers.map((x) => [x.key.toLowerCase(), x.value])),
+));
+
 function startServer() {
   const server = http.createServer((req, res) => {
     try {
@@ -123,10 +128,10 @@ function startServer() {
       if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
       if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
         const body = fs.readFileSync(path.join(OUT, '404.html'));
-        res.writeHead(404, { 'content-type': TYPES['.html'] }).end(body);
+        res.writeHead(404, { ...SITE_HEADERS, 'content-type': TYPES['.html'] }).end(body);
         return;
       }
-      res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
+      res.writeHead(200, { ...SITE_HEADERS, 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
       fs.createReadStream(file).pipe(res);
     } catch (e) {
       res.writeHead(500).end(String(e));
