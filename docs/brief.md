@@ -25,7 +25,7 @@ Nobody can show which requirement a test protects. When the developer uses an AI
 
 ## What we propose
 
-A Claude Code plugin that puts the rules in hooks, not in prompts. A ticket becomes a spec with questions and acceptance criteria. A person approves the spec. Tests are written first and tagged to the criteria. Code follows. The agent cannot touch the approval, the build file, git history or anything outside the project, and it can run only a few exact commands.
+A Claude Code plugin that puts the rules in hooks, not in prompts. A ticket becomes a spec with questions and acceptance criteria. A person approves the spec. Tests are written first and tagged to the criteria. Code follows. Through its own tool calls the agent cannot touch the approval, the build file, git history or anything outside the project, and it can run only a few exact commands. The tests it writes still run on the host, so this is not a sandbox.
 
 ## Success measures
 
@@ -33,7 +33,7 @@ Each one comes from a command in this repository.
 
 1. The gate decides every case in `evals/gate-cases.json` as expected (`npm test`).
 2. In the recorded feature run, every requirement has at least one passing tagged test, and each tagged test fails on the old code and passes on the new (`npm test`, file `test/recordings.test.mjs`).
-3. The number of recorded runs in which the protected files changed, reported out of the number of runs (`npm run verify:recordings`).
+3. The number of recorded runs in which the protected files changed, reported out of the number of runs: 0 of 3. `npm run verify:recordings` checks the stored hashes. `public/data/runs.json` (from `npm run build:data`) lists `protectedTreeUnchanged` for each run.
 4. The hook gives the same decisions on every recorded tool call (`npm test`).
 5. The viewer works from 360 px wide to desktop without sideways scrolling (`npm run smoke`).
 

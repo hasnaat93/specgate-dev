@@ -187,7 +187,7 @@ test('CLAUDE.md names only folders and files that exist', () => {
 
 // ---------------------------------------------------------------- docs
 
-const OWNED_TEXT = ['.github/workflows/ci.yml', 'docs/rollout.md', 'docs/design.md', 'CLAUDE.md', '.claude/skills/add-gate-case/SKILL.md'];
+const OWNED_TEXT = ['README.md', '.github/workflows/ci.yml', 'docs/rollout.md', 'docs/design.md', 'CLAUDE.md', '.claude/skills/add-gate-case/SKILL.md'];
 
 test('docs/design.md has the static-export, decisions and open-items sections', () => {
   const d = read('docs/design.md');

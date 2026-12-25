@@ -60,7 +60,7 @@ function Ready({ data }: { data: PluginData }) {
     <>
       <section className={s.section} aria-labelledby="install">
         <h2 id="install">Install and flags</h2>
-        <p className={s.note}>The plugin is plain Node files: hooks run with node, with no build step.</p>
+        <p className={s.note}>The plugin is plain Node files: hooks run with node, with no build step. The hooks act only in a project that has <code>.specgate/config.json</code>; elsewhere they print nothing and write nothing.</p>
         <h3>Load the plugin</h3>
         <pre className={s.pre}>{data.install.pluginFlags}</pre>
         <h3>Flags the recorder uses for each phase</h3>
