@@ -37,10 +37,9 @@ test('no document says the CI never ran or that the Vercel deploy was never trie
   for (const file of ['README.md', 'CLAUDE.md', ...docs.map((d) => `docs/${d}`)]) assert.doesNotMatch(read(file), stale, `${file} has a stale statement`);
 });
 
-test('docs name the CI run that the test count comes from, and the same run in every place', () => {
-  const runs = new Set();
-  for (const file of ['README.md', ...docs.map((d) => `docs/${d}`)]) for (const m of read(file).matchAll(/run `?(\d{11})`?/g)) runs.add(m[1]);
-  assert.equal(runs.size, 1, `documents cite different CI runs: ${[...runs].join(', ')}`);
+test('docs link the CI workflow and never one run, whose number goes stale', () => {
+  for (const file of ['README.md', ...docs.map((d) => `docs/${d}`)]) assert.doesNotMatch(read(file), /\brun `?\d{9,}|actions\/runs\/\d/, `${file} cites a single CI run`);
+  assert.match(readme, /actions\/workflows\/ci\.yml/);
 });
 
 test('the Node version in package.json engines is one that CI runs', () => {
