@@ -27,7 +27,7 @@ What the gate and the evidence do not give you. The README lists the short form.
 ## The site
 
 - **The bench takes test presence on trust.** The browser cannot run Java or follow symlinks. The Plugin page says so.
-- **Known small defect.** The first-tier presets "Edit source before approval" and "Edit spec after approval" fill the same action, so both show as current when the composer matches (`docs/design.md`).
+- **The Plugin page is long on a phone.** The two eval tables become stacked rows, so the page is about 4,500 px tall at 1280 px wide and over 11,000 px at 390 px.
 
 ## Platforms
 

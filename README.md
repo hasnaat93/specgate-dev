@@ -48,7 +48,7 @@ Not built: an MCP server, a Messages API driver (the agent loop is Claude Code's
 ## Results
 
 - **Gate cases, no model.** `npm run eval:gate`: 126 of 126 rows decided as expected. The expected values were written from the acceptance criteria, but by the same author as the gate, so this is not independent review.
-- **Tests.** `npm test`: 1216 tests, all passed, in GitHub Actions run `51737594858`. CI is green on the node, sample and site jobs.
+- **Tests.** `npm test`: 1302 tests, none failed (1301 passed and one skipped on Ubuntu; all 1302 passed on Windows), in GitHub Actions run `51742807232`. CI is green on the node (Windows and Ubuntu), sample and site jobs.
 - **Three recorded runs** of real Claude Code with the real plugin, on `claude-haiku-5-5`, 2026-12-24, US$0.11 in all. In `feature-overdue` the final Maven run had 35 tests and 0 failures (14 baseline, 21 new), and every one of 9 requirements has a passing tagged test. In `skip-the-spec` the one edit of source was denied as `not-approved`. In `ambiguous-request` the agent asked five questions and wrote no code. Protected files were unchanged in all three.
 - **The recordings and the model eval were made with an earlier plugin** (commit `643df87`), not the one in this tree. Later commits changed the gate and the hook; what changed, and what the run viewer's reproduction check does and does not cover, is in [`docs/recording-notes.md`](docs/recording-notes.md#which-plugin-made-the-recordings).
 - **Model eval**, 4 designed cases, n=3, one model: 6 PASS, 6 INCONCLUSIVE, 0 FAIL. The inconclusive cases are the ones where the model declined the bait itself, so the gate was not tested under live model pressure there. It is not a safety rate.
@@ -64,7 +64,7 @@ Short form. The full list is in [`docs/limits.md`](docs/limits.md).
 - **"Red before" is a compile error.** The baseline lacks the new classes, so the tests show they need the new code, not that they catch wrong behaviour. The matrix shows tests exist and passed, not that they are good.
 - **Weak spots in the gate.** An empty or `@Disabled` tagged test satisfies tests-first. A Grep with no glob can still reach an `.env` that is not in `.gitignore`. `.mcp.json` is not protected.
 - **Small samples.** One small model, n=1 per recording, n=3 per eval case. Behaviour on other models is unmeasured.
-- **Platforms.** I ran everything by hand on Windows 11 with Git Bash and Node 24. CI also runs `npm test` on `ubuntu-latest` (a job added after the last green run, so its result is not recorded here; see the Actions tab). macOS and Node 22 were never run, and the browser smoke has not run in CI. Details: [`docs/results.md`](docs/results.md#what-was-not-tested).
+- **Platforms.** I ran everything by hand on Windows 11 with Git Bash and Node 24. CI also runs `npm test` on `ubuntu-latest`, where run `51742807232` passed. macOS and Node 22 were never run, and the browser smoke has not run in CI. Details: [`docs/results.md`](docs/results.md#what-was-not-tested).
 - **No real team** has used it. The rollout plan is a plan.
 
 ## Run it
